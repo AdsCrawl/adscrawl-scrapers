@@ -10,9 +10,11 @@
 | AdsCrawl 套餐 | 价格（美元） | 包含额度 |
 | --- | ---: | ---: |
 | Free | $0 | 每个账户一次性获得 500 credits |
-| Hobby | $9/月 | 每月 10,000 credits |
-| Starter | $49/月 | 每月 100,000 credits |
-| Pro | $199/月 | 每月 500,000 credits |
+| Hobby | ~~$12/月~~ **$9/月** | 每月 10,000 credits |
+| Starter | ~~$69/月~~ **$49/月** | 每月 100,000 credits |
+| Pro | ~~$239/月~~ **$199/月** | 每月 500,000 credits |
+
+划线为原月价，加粗为当前优惠月价：Hobby 省 25%、Starter 约省 29%、Pro 约省 17%。
 
 基础获取每页 1 积分，渲染提取每页 5 积分，视口截图每张 5 积分，全页截图每张 10 积分，标准模板每任务 10 积分。托管任务预留积分后按交付结算，平台失败未交付时释放预留，约定内重试与内部 CDP 不重复收费。Remote CDP 每分钟 2 积分，Cloud Browser 每分钟 20 积分，按实例从就绪到停止并释放资源向上取整。标准动态代理已包含；所有 API Key 共享账号并发，Cloud 使用独立运行池。实际用量可在控制台的 Billing & Usage 查看。[官方定价](https://www.adscrawl.net/pricing/) · [计费规则](https://docs.adscrawl.net/zh/credits-and-limits)
 

@@ -17,9 +17,11 @@ Pricing updated on December 7, 2026. The scraper examples are free to download. 
 | AdsCrawl plan | Price (USD) | Included credits |
 | --- | ---: | ---: |
 | Free | $0 | 500 once per account |
-| Hobby | $9/month | 10,000 per month |
-| Starter | $49/month | 100,000 per month |
-| Pro | $199/month | 500,000 per month |
+| Hobby | ~~$12/month~~ **$9/month** | 10,000 per month |
+| Starter | ~~$69/month~~ **$49/month** | 100,000 per month |
+| Pro | ~~$239/month~~ **$199/month** | 500,000 per month |
+
+Struck-through prices are original monthly prices; bold prices are current discounts (Hobby 25%, Starter approximately 29%, Pro approximately 17%).
 
 Basic web fetch costs 1 credit per page, rendered extraction 5, viewport screenshots 5 per image, full-page screenshots 10, and standard automation templates 10 per task. Complex templates are quoted separately. Managed tasks reserve credits before execution and settle against delivery; a platform failure with no agreed result releases the reservation. Included internal CDP and retries are not charged again. Remote CDP costs 2 credits per minute and Cloud Browser costs 20, rounded up per instance from readiness until stop and resource release. Standard rotating proxies are included without extra traffic credits. All API keys share account limits: API tasks and temporary Remote CDP use one execution pool, while Cloud Browser has a separate pool. Connecting to Cloud Browser over CDP is billed once at the Cloud rate. Check your account's Billing & Usage for actual usage. [Official prices](https://www.adscrawl.net/pricing/) · [Credit rules](https://docs.adscrawl.net/credits-and-limits)
 
