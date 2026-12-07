@@ -12,20 +12,20 @@ content using remote browsers, HTML/JSON parsers and bounded concurrency.
 
 ## Pricing
 
-Prices checked on November 6, 2026. The scraper examples are free to download. Running them against live websites uses your AdsCrawl account. One run can open several browser sessions or fetch several pages.
+Pricing updated on December 7, 2026. The scraper examples are free to download. Running them against live websites uses your AdsCrawl account. One run can open several browser sessions or fetch several pages.
 
 | AdsCrawl plan | Price (USD) | Included credits |
 | --- | ---: | ---: |
 | Free | $0 | 500 once per account |
-| Hobby | $9/month | 3,000 per month |
+| Hobby | $9/month | 10,000 per month |
 | Starter | $49/month | 100,000 per month |
 | Pro | $199/month | 500,000 per month |
 
-AdsCrawl charges 1 credit per validated HTML, screenshot or SPA extraction request, including requests that later fail during execution. Most examples open billed remote CDP sessions. Check your account's Billing & Usage for actual usage. [Official prices](https://www.adscrawl.net/pricing/) · [Credit rules](https://docs.adscrawl.net/credits-and-limits)
+Basic web fetch costs 1 credit per page, rendered extraction 5, viewport screenshots 5 per image, full-page screenshots 10, and standard automation templates 10 per task. Complex templates are quoted separately. Managed tasks reserve credits before execution and settle against delivery; a platform failure with no agreed result releases the reservation. Included internal CDP and retries are not charged again. Remote CDP costs 2 credits per minute and Cloud Browser costs 20, rounded up per instance from readiness until stop and resource release. Standard rotating proxies are included without extra traffic credits. All API keys share account limits: API tasks and temporary Remote CDP use one execution pool, while Cloud Browser has a separate pool. Connecting to Cloud Browser over CDP is billed once at the Cloud rate. Check your account's Billing & Usage for actual usage. [Official prices](https://www.adscrawl.net/pricing/) · [Credit rules](https://docs.adscrawl.net/credits-and-limits)
 
 ## Limits
 
-- The shared scraper client defaults to two concurrent browser sessions. Set `ADSCRAWL_CONCURRENCY=1` for a first run. Free includes one API key and allows two concurrent browsers. Your key's CDP limit also applies. HTTP 429 can indicate a rate or session limit.
+- The shared scraper client defaults to two concurrent browser sessions. Set `ADSCRAWL_CONCURRENCY=1` for a first run. Free includes one API key, two shared API / temporary CDP execution slots, and one separate Cloud Browser slot. All keys share account limits. HTTP 429 can indicate a rate or session limit.
 - Requests default to the US route. A site's explicit `countryCode` takes precedence. If you supply a custom proxy, omit the country route.
 - Site access depends on login requirements, verification pages, region and current page structure. The full October 27, 2026 audit recorded 15 complete passes, 11 partial passes and 55 failures across 81 sites. [Per-site results and evidence](docs/live-verification/2026-10-27.md)
 

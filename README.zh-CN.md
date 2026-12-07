@@ -5,20 +5,20 @@
 
 ## 定价
 
-价格核对日期为 2026 年 11 月 6 日。AdsCrawl 爬虫示例可免费下载。在线运行使用你的 AdsCrawl 账户额度。一个脚本可能打开多个浏览器会话或抓取多页数据，费用取决于实际调用。
+价格更新日期为 2026 年 12 月 7 日。AdsCrawl 爬虫示例可免费下载。在线运行使用你的 AdsCrawl 账户额度。一个脚本可能打开多个浏览器会话或抓取多页数据，费用取决于实际调用。
 
 | AdsCrawl 套餐 | 价格（美元） | 包含额度 |
 | --- | ---: | ---: |
 | Free | $0 | 每个账户一次性获得 500 credits |
-| Hobby | $9/月 | 每月 3,000 credits |
+| Hobby | $9/月 | 每月 10,000 credits |
 | Starter | $49/月 | 每月 100,000 credits |
 | Pro | $199/月 | 每月 500,000 credits |
 
-HTML、截图或 SPA 提取请求每次通过参数校验后扣 1 credit，随后执行失败也会消耗这笔额度。多数爬虫会创建计费的远程 CDP 会话，实际用量可在控制台的 Billing & Usage 查看。[官方定价](https://www.adscrawl.net/pricing/) · [计费规则](https://docs.adscrawl.net/zh/credits-and-limits)
+基础获取每页 1 积分，渲染提取每页 5 积分，视口截图每张 5 积分，全页截图每张 10 积分，标准模板每任务 10 积分。托管任务预留积分后按交付结算，平台失败未交付时释放预留，约定内重试与内部 CDP 不重复收费。Remote CDP 每分钟 2 积分，Cloud Browser 每分钟 20 积分，按实例从就绪到停止并释放资源向上取整。标准动态代理已包含；所有 API Key 共享账号并发，Cloud 使用独立运行池。实际用量可在控制台的 Billing & Usage 查看。[官方定价](https://www.adscrawl.net/pricing/) · [计费规则](https://docs.adscrawl.net/zh/credits-and-limits)
 
 ## 限制
 
-- 共用客户端默认最多同时打开两个浏览器会话。首次运行可设置 `ADSCRAWL_CONCURRENCY=1`。Free 支持一个 API key 和两个并发浏览器。密钥自身的 CDP 并发上限也适用，HTTP 429 可能表示触发了频率或会话限制。
+- 共用客户端默认最多同时打开两个浏览器会话。首次运行可设置 `ADSCRAWL_CONCURRENCY=1`。Free 包含一个 API Key、两个 API / 临时 CDP 共享执行名额及一个独立 Cloud 运行名额；所有 Key 共享账号上限，HTTP 429 可能表示触发了频率或会话限制。
 - 请求默认走美国线路，站点显式设置的 `countryCode` 优先。使用自定义代理时请省略国家参数。
 - 登录要求、验证页、地区和页面结构都会影响抓取。2026 年 10 月 27 日的全站实测覆盖 81 个站点，其中 15 个整套通过、11 个部分通过、55 个未通过。[逐站结果与证据](docs/live-verification/2026-10-27.md)
 
