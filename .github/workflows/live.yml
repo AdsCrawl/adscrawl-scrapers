@@ -3,13 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       scraper:
-        description: 'One directory, for example amazon-scraper'
+        description: 'One directory, for example amazon-scraper, or cdp for a US browser check'
         required: true
         type: string
 permissions:
   contents: read
 jobs:
   live:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,4 +24,9 @@ jobs:
           ADSCRAWL_API_KEY: ${{ secrets.ADSCRAWL_API_KEY }}
           ADSCRAWL_DEFAULT_COUNTRY: US
           SELECTED_SCRAPER: ${{ inputs.scraper }}
-        run: python scripts/live_test.py
+        run: |
+          if [ "$SELECTED_SCRAPER" = cdp ]; then
+            python scripts/cdp_check.py
+          else
+            python scripts/live_test.py
+          fi
