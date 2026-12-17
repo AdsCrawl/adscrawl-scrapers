@@ -1,32 +1,16 @@
+![AdsCrawl 使用 Python 采集 81 个网站](docs/assets/scrapers-zh.png)
+
 # AdsCrawl Scrapers
 
-由 AdsCrawl 维护的 Python 爬虫示例集，使用 [AdsCrawl Python SDK](https://github.com/AdsCrawl/adscrawl-python)，覆盖 81 个站点。
-包含商品、搜索、评论、房产、航班等数据提取。完整目录见 [英文 README](README.md)。
+[![Offline checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml) &nbsp; [English](README.md) · **简体中文**
 
-## 定价
+使用 [AdsCrawl Python SDK](https://github.com/AdsCrawl/adscrawl-python) 采集商品价格、评论、搜索结果、职位和航班等数据。每个站点都提供解析代码、可运行的示例、样例数据和在线测试。运行前可先在[站点目录](#站点目录)查看最近一次整站测试结果。
 
-价格更新日期为 2026 年 12 月 7 日。AdsCrawl 爬虫示例可免费下载。在线运行使用你的 AdsCrawl 账户额度。一个脚本可能打开多个浏览器会话或抓取多页数据，费用取决于实际调用。
-
-| AdsCrawl 套餐 | 价格（美元） | 包含额度 |
-| --- | ---: | ---: |
-| Free | $0 | 每个账户一次性获得 500 credits |
-| Hobby | ~~$12/月~~ **$9/月** | 每月 10,000 credits |
-| Starter | ~~$69/月~~ **$49/月** | 每月 100,000 credits |
-| Pro | ~~$239/月~~ **$199/月** | 每月 500,000 credits |
-
-划线为原月价，加粗为当前优惠月价：Hobby 省 25%、Starter 约省 29%、Pro 约省 17%。
-
-基础获取每页 1 积分，渲染提取每页 5 积分，视口截图每张 5 积分，全页截图每张 10 积分，标准模板每任务 10 积分。托管任务预留积分后按交付结算，平台失败未交付时释放预留，约定内重试与内部 CDP 不重复收费。Remote CDP 每分钟 2 积分，Cloud Browser 每分钟 20 积分，按实例从就绪到停止并释放资源向上取整。标准动态代理已包含；所有 API Key 共享账号并发，Cloud 使用独立运行池。实际用量可在控制台的 Billing & Usage 查看。[官方定价](https://www.adscrawl.net/pricing/) · [计费规则](https://docs.adscrawl.net/zh/credits-and-limits)
-
-## 限制
-
-- 共用客户端默认最多同时打开两个浏览器会话。首次运行可设置 `ADSCRAWL_CONCURRENCY=1`。Free 包含一个 API Key、两个 API / 临时 CDP 共享执行名额及一个独立 Cloud 运行名额；所有 Key 共享账号上限，HTTP 429 可能表示触发了频率或会话限制。
-- 请求默认走美国线路，站点显式设置的 `countryCode` 优先。使用自定义代理时请省略国家参数。
-- 登录要求、验证页、地区和页面结构都会影响抓取。2026 年 10 月 27 日的全站实测覆盖 81 个站点，其中 15 个整套通过、11 个部分通过、55 个未通过。[逐站结果与证据](docs/live-verification/2026-10-27.md)
+[快速开始](#快速开始) · [在线验证](#在线验证) · [定价](#定价) · [限制](#限制) · [API 文档](https://docs.adscrawl.net/zh/) · [获取 API 密钥](https://app.adscrawl.net/dashboard/keys/)
 
 ## 快速开始
 
-在 macOS 或 Linux 终端使用 Python 3.10 或更新版本，从仓库根目录安装依赖。Chromium 由 AdsCrawl 在远程运行。
+使用 Python 3.10 或更高版本。在 Bash 中执行以下命令，安装共用模块、AdsCrawl SDK 0.2.x 和测试依赖。浏览器运行在 AdsCrawl 云端，本地无需安装 Chromium。
 
 ```bash
 git clone https://github.com/AdsCrawl/adscrawl-scrapers.git
@@ -36,10 +20,28 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
 
-如需离线检查，可在根目录运行 `python scripts/check_catalog.py`。如需抓取真实数据，到 [AdsCrawl 控制台](https://app.adscrawl.net/dashboard/keys/)创建密钥，替换下面的占位符。这个示例读取美国 App Store 中的一个应用，打印应用 ID 和名称。
+### 离线解析一条样例
+
+从仓库根目录运行以下命令，输出为 `123 Example App`。此步骤无需 API 密钥，也不消耗积分。
 
 ```bash
-export ADSCRAWL_API_KEY="你的_ADSCRAWL_API_KEY"
+(cd app-store-scraper && python - <<'PY'
+from app_store import parse_app_metadata
+from adscrawl_scrapers import Response
+
+sample = '{"resultCount":1,"results":[{"trackId":123,"trackName":"Example App","price":0}]}'
+app = parse_app_metadata(Response("https://itunes.apple.com/lookup", sample), "123", "us")
+print(app["appId"], app["title"])
+PY
+)
+```
+
+### 在线获取美国 App Store 应用详情
+
+在[控制台](https://app.adscrawl.net/dashboard/keys/)创建密钥，在终端中替换占位符。请勿将密钥提交到代码仓库。本次调用会消耗积分。
+
+```bash
+export ADSCRAWL_API_KEY="YOUR_ADSCRAWL_API_KEY"
 export ADSCRAWL_DEFAULT_COUNTRY=US
 export ADSCRAWL_CONCURRENCY=1
 (cd app-store-scraper && python - <<'PY'
@@ -52,104 +54,148 @@ PY
 )
 ```
 
-2026 年 11 月 6 日的美国线路实测输出 `6448311069 ChatGPT`，名称取自在线详情页。[App Store 爬虫](app-store-scraper/)
+[12 月 17 日的实测](docs/live-verification/2026-12-17.md)返回了 `6448311069 ChatGPT`。如果创建 CDP 会话时收到 HTTP 404，脚本会通过 AdsCrawl HTML API 读取公开的应用详情页。网页可提取的字段少于 iTunes 查询接口。
 
-## SDK 工作方式
+## 在线验证
 
-- 通过官方 SDK 创建和关闭 CDP 会话，Playwright 负责导航、点击、滚动和 XHR 捕获。
-- POST/JSON 请求也在远程浏览器中执行；命名会话在同一次站点操作中保留 Cookie 和浏览器状态。
-- 每个站点包含独立的分页、解析逻辑和运行示例。
-- Air France 使用同步 SDK；Google AI Mode 改为 AdsCrawl DOM 字段提取，可通过环境变量调整选择器。
-- 所有新提交使用 `AdsCrawl <support@adscrawl.net>`。
+| 日期 | 范围 | 结果 |
+| --- | --- | --- |
+| [2026-12-17](docs/live-verification/2026-12-17.md) | 美国线路 3 个指定用例 | App Store 详情、Google Play 搜索和详情均通过 HTML 接口验证。搜索 `spotify` 返回 19 个不同的应用。[JSON](docs/live-verification/2026-12-17.json) |
+| [2026-11-11](docs/live-verification/2026-11-11.md) | 复测之前失败或部分通过的 66 站 | 4 站通过，15 站部分通过，43 站未通过，3 站未完成，跳过 DHL。[JSON](docs/live-verification/2026-11-11.json) |
+| [2026-11-03](docs/live-verification/2026-11-03.md) | 3 个站点的整套测试 | 最后一次运行分别通过 Bing 2/2、Shopify 5/5、ChatGPT 1/1。 |
+| [2026-10-27](docs/live-verification/2026-10-27.md) | 全部 81 站 | 15 站通过，11 站部分通过，55 站未通过。[JSON](docs/live-verification/2026-10-27.json) |
 
-## 验证状态
+**验证范围说明**　12 月 17 日，CDP 会话接口在访问目标站点前返回 HTTP 404。这三项结果仅证明 HTML 备用路径能取得上述数据。评论和浏览器交互仍需单独测试。
 
-**最新失败项复测：2026-11-11。** [逐站报告](docs/live-verification/2026-11-11.md)和
-[可供 AI 读取的 JSON](docs/live-verification/2026-11-11.json)记录了历史失败、部分通过站点的
-修复、已完成用例和剩余访问限制。DHL 按用户要求不再继续测试。
-解析器修复或离线 CI 通过，不等于所有在线功能都通过。
-本轮 66 站：**4 个整套通过、15 个部分通过、43 个未通过、3 个限时内未完成，DHL 跳过**。
-此前整套通过的 15 个站点不在本轮复测范围内。
+## 定价
 
-以下为更早的验证记录：
+示例可以免费下载。在线运行按账户积分计费，一个脚本可能请求多页或打开多个会话。下表为 2026 年 12 月 17 日核对的美元价格与账户上限，加粗数字为优惠月价。
 
-> 2026-11-03（Asia/Shanghai）用 PR #1 的验收脚本复测，默认美国线路，每轮不重试（`--reruns=0`），并发为 1。离线测试 47/47、目录检查 81/81 通过。在线烟雾测试通过（渲染后的 HTML、JSON POST、会话清理）。在线套件通过的是 **bing**（第二次 2/2，走代码里写死的英国线路）、**shopify**（5/5），以及提交 `3f7a7b4` 的 **chatgpt**（美国线路、未设置 `ADSCRAWL_CHATGPT_COUNTRY`，1/1，70.17 秒，退出码 0）。同一天更早的 ChatGPT 尝试没有通过：第一次复测 0/1（超时或空回答）；`ddd17ac` 先是 `ERR_TUNNEL_CONNECTION_FAILED` 再是 `ACTION_FAILED`；`ef4cc2b` 返回了导航和免责声明。其余站点本轮没有重测。上一次全站审计仍是 [2026-10-27 报告](docs/live-verification/2026-10-27.md)（15 个整套通过、11 个部分通过、55 个未通过）。这些结果只说明当天目标网站的表现。
+| 套餐 | 月价 | 积分 | API / CDP 并发 | 云浏览器并发 | 密钥数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Free | $0 | 一次性 500 | 2 | 1 | 1 |
+| Hobby | ~~$12~~ **$9** | 每月 10,000 | 10 | 3 | 3 |
+| Starter | ~~$69~~ **$49** | 每月 100,000 | 30 | 8 | 10 |
+| Pro | ~~$239~~ **$199** | 每月 500,000 | 80 | 20 | 30 |
 
-`scripts/live_test.py` 在 `ADSCRAWL_DEFAULT_COUNTRY` 为空时设为 `US`。站点自己的 `countryCode` 会覆盖该默认值。Bing 的 `BASE_CONFIG` 写死 `countryCode` 为 `GB`，所以两次 Bing 都走英国线路，而不是这次的美国默认值。第一次 Bing 为 1 通过 / 1 失败（分页导航错误），第二次为 2/2。
+- **网页与截图**　基础获取每页 1 积分，渲染提取每页 5 积分。视口截图每张 5 积分，全页截图每张 10 积分。
+- **浏览器时长**　Headless Browser（远程 CDP）每分钟 2 积分，Cloud Browser 每分钟 20 积分。从实例就绪到停止释放资源，按实例向上取整到分钟，包含等待时间。通过 CDP 连接 Cloud Browser 只按云浏览器费率计费。
+- **托管任务**　标准模板每个任务 10 积分，复杂模板单独报价。任务先预留积分，再按交付结算。平台原因导致未交付约定结果时释放预留。约定内的重试、内部 CDP 和标准动态代理均已包含。
 
-| 本次复测（2026-11-03） | 结果 |
-| --- | --- |
-| `scripts/smoke.py` | 通过，退出码 0：渲染 HTML、JSON POST、会话清理 |
-| [bing](bing-scraper/) | 第二次 2/2，内置英国线路。第一次 1/2，分页导航错误 |
-| [shopify](shopify-scraper/) | 5/5 通过 |
-| [chatgpt](chatgpt-scraper/) | 两轮都是 0/1：超时或空回答。未通过 |
-| [chatgpt](chatgpt-scraper/) `ddd17ac` | 美国线路未通过。第一次 `ERR_TUNNEL_CONNECTION_FAILED`（约 15 秒）。第二次 `ACTION_FAILED`（约 83 秒）。回答提取没有跑到 |
-| [chatgpt](chatgpt-scraper/) `2669477` | 未通过。美国访客页已经显示 “The capital of France is Paris.”，约 85 秒后 `ACTION_FAILED`，回答没有返回 |
-| [chatgpt](chatgpt-scraper/) `ef4cc2b` | 未通过。约 35 秒后退出码 1。`scrape_conversation` 记录了成功，随后 `assert "Paris" in result` 失败。返回的是导航和免责声明，不是助手回答。没有 `ScrapeError` |
-| [chatgpt](chatgpt-scraper/) `3f7a7b4` | 通过。美国线路，未设置 `ADSCRAWL_CHATGPT_COUNTRY`。`test_scrape_conversation` 通过，1 项用时 70.17 秒，退出码 0。没有 `EMPTY_ANSWER`、`ACTION_FAILED`、`TIMEOUT` 或 `ERR_*` |
+月度积分不结转。详细信息见[官方定价](https://www.adscrawl.net/pricing/)和[计费规则](https://docs.adscrawl.net/zh/credits-and-limits)。
 
-本次设置：`ADSCRAWL_DEFAULT_COUNTRY=US`，`ADSCRAWL_CONCURRENCY=1`，`--reruns=0`。
+## 限制
 
-随后在 2026-11-03 对提交 `ddd17ac` 做了美国线路复测，ChatGPT 仍未通过。`scripts/smoke.py` 仍然通过，普通站点可以打开。`chatgpt-scraper` 第一次约 15 秒、退出码 1，错误是 `ScrapeError` `ERR_TUNNEL_CONNECTION_FAILED`。第二次约 83 秒、退出码 1，错误是 `ScrapeError` `ACTION_FAILED`。直接打开 chatgpt.com 也会遇到同一隧道错误，或是没有聊天界面的空白页。没有出现 `EMPTY_ANSWER`。回答提取逻辑没有跑到，因此不能算在线验证通过。
+- 同一账户下的全部密钥共享 API 和临时 CDP 的并发额度，云浏览器另计。客户端默认并发为 2，首次建议设为 `ADSCRAWL_CONCURRENCY=1`。遇到 HTTP 429 时先检查运行中的会话和频率限制。
+- 默认使用美国线路。站点显式指定的地区优先，例如 Bing 使用英国线路。使用自定义代理时请省略 `countryCode`。
+- 登录要求、地区限制、验证页和网站改版都可能影响结果。运行前请核对示例参数，仅采集有权访问的数据。
 
-提交 `2669477` 又在同一美国线路复测。chatgpt.com 打开了，访客页 `https://chatgpt.com/uc/...` 已经显示 “The capital of France is Paris.”。`SELECTED_SCRAPER=chatgpt-scraper` 仍在约 85 秒后以 `ACTION_FAILED` 退出，回答没有返回。之后的提取改动会读取已经出现在页面上的回复（包括没有 assistant 角色属性的 `/uc/` 页面）。
+## 运行测试
 
-提交 `ef4cc2b` 在美国线路、未设置 `ADSCRAWL_CHATGPT_COUNTRY` 的情况下复测。约 35 秒后退出码 1。没有 `ERR_*`、`TIMEOUT` 或 `ACTION_FAILED`。`scrape_conversation` 记录了成功，断言 `assert "Paris" in result` 失败。返回内容只有界面文字：`ChatGPT is AI and can make mistakes. ChatGPT New chat Images Plugins See plans and pricing Help Deep research Settings`。因为是断言失败而不是 `ScrapeError`，没有新的 `artifacts/scrape-failures` 文件。这次提交之后的提取会拒绝这段导航和免责声明，并等到稳定的助手回答出现。
-
-提交 `3f7a7b4` 在美国线路通过。`ADSCRAWL_DEFAULT_COUNTRY=US`，`ADSCRAWL_CONCURRENCY=1`，未设置 `ADSCRAWL_CHATGPT_COUNTRY`。`SELECTED_SCRAPER=chatgpt-scraper python scripts/live_test.py` 退出码 0。`chatgpt-scraper/test.py::test_scrape_conversation` 通过，1 项用时 70.17 秒。没有 `EMPTY_ANSWER`、`ACTION_FAILED`、`TIMEOUT` 或 `ERR_*`。
-
-`results/` 是历史示例，不是这次复测的输出。
-下面的截图来自 2026-10-27 审计。2026-11-03 的 ChatGPT 通过是上面的 `3f7a7b4` 在线测试，不是这张图。
-
-![2026-10-27 审计中的 ChatGPT 回答](docs/live-verification/evidence/chatgpt-answer.png)
-
-<!-- LIVE_VERIFIED_START -->
-
-2026-10-27 整套通过的站点。2026-11-03 只重跑了 Bing、Shopify 和 ChatGPT，其余行仍是 2026-10-27 的结果。
-
-| 爬虫 | 通过的实测用例 |
-| --- | --- |
-| [app-store](app-store-scraper/) | 2/2 |
-| [bing](bing-scraper/) | 2/2 |
-| [chatgpt](chatgpt-scraper/) | 1/1 |
-| [fashionphile](fashionphile-scraper/) | 2/2 |
-| [idealo](idealo-scraper/) | 4/4 |
-| [imdb](imdb-scraper/) | 5/5 |
-| [imovelweb](imovelweb-scraper/) | 2/2 |
-| [reddit](reddit-scraper/) | 4/4 |
-| [rightmove](rightmove-scraper/) | 2/2 |
-| [shopify](shopify-scraper/) | 5/5 |
-| [similarweb](similarweb-scraper/) | 4/4 |
-| [ticketmaster](ticketmaster-scraper/) | 2/2 |
-| [twitter](twitter-scraper/) | 2/2 |
-| [vestiairecollective](vestiairecollective-scraper/) | 2/2 |
-| [zillow](zillow-scraper/) | 2/2 |
-
-[查看验证范围、输出数量和限制](docs/live-verification/2026-10-27.md)
-
-<!-- LIVE_VERIFIED_END -->
-
-默认 CI 只做离线验证。2026-11-03 的在线复测只覆盖烟雾测试、Bing、Shopify 和 ChatGPT，不是全站通过。提交 `ddd17ac` 当天又在美国线路复测了 ChatGPT：烟雾测试仍通过，ChatGPT 因 `ERR_TUNNEL_CONNECTION_FAILED`（约 15 秒）和 `ACTION_FAILED`（约 83 秒）失败。回答提取逻辑没有跑到。提交 `2669477` 的复测里，页面已经出现 Paris 回答，约 85 秒后仍是 `ACTION_FAILED`。提交 `ef4cc2b` 约 35 秒后返回了导航和免责声明（`scrape_conversation` 记为成功，`assert "Paris" in result` 失败，没有 `ScrapeError`）。提交 `3f7a7b4` 随后在美国线路、未设置 `ADSCRAWL_CHATGPT_COUNTRY` 的情况下通过：`test_scrape_conversation` 通过，1 项用时 70.17 秒，退出码 0。没有 `EMPTY_ANSWER`、`ACTION_FAILED`、`TIMEOUT` 或 `ERR_*`。
-[初始验证记录](docs/VERIFICATION.md)和[2026-10-27 实测报告](docs/live-verification/2026-10-27.md)是更早的全站审计。
+每次推送和提交拉取请求都会触发[离线检查](.github/workflows/offline.yml)。在本地运行以下命令可以检查解析器、模块导入和目录一致性，无需密钥。
 
 ```bash
 python -m pytest tests -q
 python scripts/check_catalog.py
-# 以下命令会使用额度。未设置国家时 live_test 默认 US；站点自己的 countryCode 优先。
-# Bing 写死 GB，因此不会改走 US。
-export ADSCRAWL_API_KEY="你的 API Key"
-export ADSCRAWL_DEFAULT_COUNTRY=US
-export ADSCRAWL_CONCURRENCY=1
-python scripts/smoke.py
-SELECTED_SCRAPER=bing-scraper python scripts/live_test.py
-SELECTED_SCRAPER=shopify-scraper python scripts/live_test.py
-SELECTED_SCRAPER=chatgpt-scraper python scripts/live_test.py
-# 未设置 ADSCRAWL_CHATGPT_COUNTRY 时，ChatGPT 固定走 US，不受 ADSCRAWL_DEFAULT_COUNTRY 影响。
-# 只改这一站的线路：export ADSCRAWL_CHATGPT_COUNTRY=GB
+python scripts/update_catalog.py --check
 ```
 
-`ERR_*`、`TIMEOUT`、`ACTION_FAILED` 会把打码后的页面 URL、标题和截图写到 `artifacts/scrape-failures/`（已加入 gitignore）。Pytest 失败文本里会带上这三项。不要提交这个目录。
+设置密钥后，运行 `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py` 可测试该站点的全部用例，会消耗积分。[在线工作流](.github/workflows/live.yml)只在手动选择站点后运行。`artifacts/scrape-failures/` 中的诊断文件可能包含网页内容，请勿公开。
 
----
+[请求与会话机制](docs/MIGRATION.md) · [共用客户端](src/adscrawl_scrapers/runtime.py) · [函数目录](docs/catalog.json) · [AI 引用索引](llms.txt)
 
-采用 [OSL-3.0](LICENSE) 许可证，相关声明见 [NOTICE](NOTICE)。
+## 站点目录
+
+每行显示**最近一次已公布的整站测试结果**。点击日期查看报告。上方的单项测试不会覆盖整站结果。部分通过表示仅部分用例成功，未完成表示测试提前结束。点击采集内容可查看 `results/` 中的历史样例，实测结果以对应日期的报告为准。
+
+<!-- CATALOG:START -->
+
+**19 通过 · 15 部分通过 · 3 未完成 · 1 跳过 · 43 未通过**
+
+| 站点 | 采集内容 | 代码 | 整站结果 | 报告日期 |
+| --- | --- | --- | --- | --- |
+| [App Store](app-store-scraper/) | [应用与评论](app-store-scraper/results/) | [源码](app-store-scraper/app_store.py) · [示例](app-store-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Bing](bing-scraper/) | [搜索结果与关键词](bing-scraper/results/) | [源码](bing-scraper/bing.py) · [示例](bing-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [ChatGPT](chatgpt-scraper/) | [对话内容](chatgpt-scraper/results/) | [源码](chatgpt-scraper/chatgpt.py) · [示例](chatgpt-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [Crunchbase](crunchbase-scraper/) | [公司与人物](crunchbase-scraper/results/) | [源码](crunchbase-scraper/crunchbase.py) · [示例](crunchbase-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [FASHIONPHILE](fashionphile-scraper/) | [商品](fashionphile-scraper/results/) | [源码](fashionphile-scraper/fashionphile.py) · [示例](fashionphile-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Google Flights](google-flights-scraper/) | [航班与票价趋势](google-flights-scraper/results/) | [源码](google-flights-scraper/google_flights.py) · [示例](google-flights-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google Play](google-play-scraper/) | [应用与评论](google-play-scraper/results/) | [源码](google-play-scraper/google_play.py) · [示例](google-play-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [idealo](idealo-scraper/) | [商品与价格历史](idealo-scraper/results/) | [源码](idealo-scraper/idealo.py) · [示例](idealo-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [IMDb](imdb-scraper/) | [影视、人物与评论](imdb-scraper/results/) | [源码](imdb-scraper/imdb.py) · [示例](imdb-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Imovelweb](imovelweb-scraper/) | [房源](imovelweb-scraper/results/) | [源码](imovelweb-scraper/imovelweb.py) · [示例](imovelweb-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Maersk](maersk-scraper/) | [船期与物流轨迹](maersk-scraper/results/) | [源码](maersk-scraper/maersk.py) · [示例](maersk-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Reddit](reddit-scraper/) | [帖子与评论](reddit-scraper/results/) | [源码](reddit-scraper/reddit.py) · [示例](reddit-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Rightmove](rightmove-scraper/) | [房源与位置](rightmove-scraper/results/) | [源码](rightmove-scraper/rightmove.py) · [示例](rightmove-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Shopify](shopify-scraper/) | [商品与系列](shopify-scraper/results/) | [源码](shopify-scraper/shopify.py) · [示例](shopify-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [Similarweb](similarweb-scraper/) | [网站指标与趋势](similarweb-scraper/results/) | [源码](similarweb-scraper/similarweb.py) · [示例](similarweb-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Ticketmaster](ticketmaster-scraper/) | [艺人与演出](ticketmaster-scraper/results/) | [源码](ticketmaster-scraper/ticketmaster.py) · [示例](ticketmaster-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Vestiaire Collective](vestiairecollective-scraper/) | [商品](vestiairecollective-scraper/results/) | [源码](vestiairecollective-scraper/vestiairecollective.py) · [示例](vestiairecollective-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [X (Twitter)](twitter-scraper/) | [帖子与账号](twitter-scraper/results/) | [源码](twitter-scraper/twitter.py) · [示例](twitter-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Zillow](zillow-scraper/) | [房源](zillow-scraper/results/) | [源码](zillow-scraper/zillow.py) · [示例](zillow-scraper/run.py) | ![通过](docs/assets/passed-zh.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [AliExpress](aliexpress-scraper/) | [商品与评论](aliexpress-scraper/results/) | [源码](aliexpress-scraper/aliexpress.py) · [示例](aliexpress-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Amazon](amazon-scraper/) | [商品与评论](amazon-scraper/results/) | [源码](amazon-scraper/amazon.py) · [示例](amazon-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Best Buy](bestbuy-scraper/) | [商品与评论](bestbuy-scraper/results/) | [源码](bestbuy-scraper/bestbuy.py) · [示例](bestbuy-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [eBay](ebay-scraper/) | [商品与规格](ebay-scraper/results/) | [源码](ebay-scraper/ebay.py) · [示例](ebay-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Facebook](facebook-scraper/) | [活动与公开帖子](facebook-scraper/results/) | [源码](facebook-scraper/facebook.py) · [示例](facebook-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Glassdoor](glassdoor-scraper/) | [职位、薪资与评论](glassdoor-scraper/results/) | [源码](glassdoor-scraper/glassdoor.py) · [示例](glassdoor-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Goodreads](goodreads-scraper/) | [图书与评论](goodreads-scraper/results/) | [源码](goodreads-scraper/goodreads.py) · [示例](goodreads-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Indeed](indeed-scraper/) | [职位](indeed-scraper/results/) | [源码](indeed-scraper/indeed.py) · [示例](indeed-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [NAVER](naver-scraper/) | [搜索、博客与新闻](naver-scraper/results/) | [源码](naver-scraper/naver.py) · [示例](naver-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Pinterest](pinterest-scraper/) | [图钉、画板与账号](pinterest-scraper/results/) | [源码](pinterest-scraper/pinterest.py) · [示例](pinterest-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Redfin](redfin-scraper/) | [买卖与出租房源](redfin-scraper/results/) | [源码](redfin-scraper/redfin.py) · [示例](redfin-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Target](target-scraper/) | [商品、库存与门店](target-scraper/results/) | [源码](target-scraper/target.py) · [示例](target-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Threads](threads-scraper/) | [帖子与账号](threads-scraper/results/) | [源码](threads-scraper/threads.py) · [示例](threads-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [TikTok](tiktok-scraper/) | [视频、账号与评论](tiktok-scraper/results/) | [源码](tiktok-scraper/tiktok.py) · [示例](tiktok-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Zoopla](zoopla-scraper/) | [房源](zoopla-scraper/results/) | [源码](zoopla-scraper/zoopla.py) · [示例](zoopla-scraper/run.py) | ![部分通过](docs/assets/partial-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Airbnb](airbnb-scraper/) | [民宿与房源详情](airbnb-scraper/results/) | [源码](airbnb-scraper/airbnb.py) · [示例](airbnb-scraper/run.py) | ![未完成](docs/assets/incomplete-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [GOAT](goat-scraper/) | [商品](goat-scraper/results/) | [源码](goat-scraper/goat.py) · [示例](goat-scraper/run.py) | ![未完成](docs/assets/incomplete-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Perplexity](perplexity-scraper/) | [问答](perplexity-scraper/results/) | [源码](perplexity-scraper/perplexity.py) · [示例](perplexity-scraper/run.py) | ![未完成](docs/assets/incomplete-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [DHL](dhl-scraper/) | [物流轨迹](dhl-scraper/results/) | [源码](dhl-scraper/dhl.py) · [示例](dhl-scraper/run.py) | ![跳过](docs/assets/skipped_by_user-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Air France](airfrance-scraper/) | [航班](airfrance-scraper/results/) | [源码](airfrance-scraper/airfrance.py) · [示例](airfrance-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Allegro](allegro-scraper/) | [商品](allegro-scraper/results/) | [源码](allegro-scraper/allegro.py) · [示例](allegro-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [AutoScout24](autoscout24-scraper/) | [车辆信息](autoscout24-scraper/results/) | [源码](autoscout24-scraper/autoscout24.py) · [示例](autoscout24-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Booking.com](bookingcom-scraper/) | [酒店与评论](bookingcom-scraper/results/) | [源码](bookingcom-scraper/bookingcom.py) · [示例](bookingcom-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Capterra](capterra-scraper/) | [软件分类与评论](capterra-scraper/results/) | [源码](capterra-scraper/capterra.py) · [示例](capterra-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [DigiKey](digikey-scraper/) | [元器件与分类](digikey-scraper/results/) | [源码](digikey-scraper/digikey.py) · [示例](digikey-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Domain.com.au](domaincom-scraper/) | [房源](domaincom-scraper/results/) | [源码](domaincom-scraper/domaincom.py) · [示例](domaincom-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Emirates](emirates-scraper/) | [航班](emirates-scraper/results/) | [源码](emirates-scraper/emirates.py) · [示例](emirates-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Etsy](etsy-scraper/) | [商品与店铺](etsy-scraper/results/) | [源码](etsy-scraper/etsy.py) · [示例](etsy-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Expedia](expedia-scraper/) | [酒店与航班](expedia-scraper/results/) | [源码](expedia-scraper/expedia.py) · [示例](expedia-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [G2](g2-scraper/) | [软件与评论](g2-scraper/results/) | [源码](g2-scraper/g2.py) · [示例](g2-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Goibibo](goibibo-scraper/) | [酒店与航班](goibibo-scraper/results/) | [源码](goibibo-scraper/goibibo.py) · [示例](goibibo-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google](google-scraper/) | [搜索、地图与 AI 模式](google-scraper/results/) | [源码](google-scraper/google.py) · [示例](google-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google Jobs](google-jobs-scraper/) | [职位](google-jobs-scraper/results/) | [源码](google-jobs-scraper/google_jobs.py) · [示例](google-jobs-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Homegate](homegate-scraper/) | [房源](homegate-scraper/results/) | [源码](homegate-scraper/homegate.py) · [示例](homegate-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [idealista](idealista-scraper/) | [房源](idealista-scraper/results/) | [源码](idealista-scraper/idealista.py) · [示例](idealista-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ImmobilienScout24](immobilienscout24-scraper/) | [德国房源](immobilienscout24-scraper/results/) | [源码](immobilienscout24-scraper/immobilienscout24.py) · [示例](immobilienscout24-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ImmoScout24](immoscout24-scraper/) | [瑞士房源](immoscout24-scraper/results/) | [源码](immoscout24-scraper/immoscout24.py) · [示例](immoscout24-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Immowelt](immowelt-scraper/) | [房源](immowelt-scraper/results/) | [源码](immowelt-scraper/immowelt.py) · [示例](immowelt-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Instagram](instagram-scraper/) | [账号、帖子与评论](instagram-scraper/results/) | [源码](instagram-scraper/instagram.py) · [示例](instagram-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [KAYAK](kayak-scraper/) | [航班](kayak-scraper/results/) | [源码](kayak-scraper/kayak.py) · [示例](kayak-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [leboncoin](leboncoin-scraper/) | [分类广告](leboncoin-scraper/results/) | [源码](leboncoin-scraper/leboncoin.py) · [示例](leboncoin-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [LinkedIn](linkedin-scraper/) | [公司、职位与文章](linkedin-scraper/results/) | [源码](linkedin-scraper/linkedin.py) · [示例](linkedin-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [LoopNet](loopnet-scraper/) | [商业地产](loopnet-scraper/results/) | [源码](loopnet-scraper/loopnet.py) · [示例](loopnet-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Lowe’s](lowes-scraper/) | [商品与门店](lowes-scraper/results/) | [源码](lowes-scraper/lowes.py) · [示例](lowes-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Marriott](marriott-scraper/) | [酒店](marriott-scraper/results/) | [源码](marriott-scraper/marriott.py) · [示例](marriott-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Mouser](mouser-scraper/) | [电子元器件](mouser-scraper/results/) | [源码](mouser-scraper/mouser.py) · [示例](mouser-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Nordstrom](nordstorm-scraper/) | [商品](nordstorm-scraper/results/) | [源码](nordstorm-scraper/nordstorm.py) · [示例](nordstorm-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [realestate.com.au](realestatecom-scraper/) | [房源](realestatecom-scraper/results/) | [源码](realestatecom-scraper/realestate.py) · [示例](realestatecom-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Realtor.com](realtorcom-scraper/) | [房源](realtorcom-scraper/results/) | [源码](realtorcom-scraper/realtorcom.py) · [示例](realtorcom-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [RS Online](rs-online-scraper/) | [零件与分类](rs-online-scraper/results/) | [源码](rs-online-scraper/rs_online.py) · [示例](rs-online-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [SeLoger](seloger-scraper/) | [房源](seloger-scraper/results/) | [源码](seloger-scraper/seloger.py) · [示例](seloger-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Skyscanner](skyscanner-scraper/) | [航班](skyscanner-scraper/results/) | [源码](skyscanner-scraper/skyscanner.py) · [示例](skyscanner-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [StockX](stockx-scraper/) | [商品](stockx-scraper/results/) | [源码](stockx-scraper/stockx.py) · [示例](stockx-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Tripadvisor](tripadvisor-scraper/) | [酒店与目的地](tripadvisor-scraper/results/) | [源码](tripadvisor-scraper/tripadvisor.py) · [示例](tripadvisor-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Trustpilot](trustpilot-scraper/) | [公司与评论](trustpilot-scraper/results/) | [源码](trustpilot-scraper/trustpilot.py) · [示例](trustpilot-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Walmart](walmart-scraper/) | [商品](walmart-scraper/results/) | [源码](walmart-scraper/walmart.py) · [示例](walmart-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Wellfound](wellfound-scraper/) | [公司](wellfound-scraper/results/) | [源码](wellfound-scraper/wellfound.py) · [示例](wellfound-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Yellow Pages](yellowpages-scraper/) | [商家信息](yellowpages-scraper/results/) | [源码](yellowpages-scraper/yellowpages.py) · [示例](yellowpages-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Yelp](yelp-scraper/) | [商家与评论](yelp-scraper/results/) | [源码](yelp-scraper/yelp.py) · [示例](yelp-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [YouTube](youtube-scraper/) | [视频、频道与字幕](youtube-scraper/results/) | [源码](youtube-scraper/youtube.py) · [示例](youtube-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ZoomInfo](zoominfo-scraper/) | [公司与常见问题](zoominfo-scraper/results/) | [源码](zoominfo-scraper/zoominfo.py) · [示例](zoominfo-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Zoro](zoro-scraper/) | [商品](zoro-scraper/results/) | [源码](zoro-scraper/zoro.py) · [示例](zoro-scraper/run.py) | ![未通过](docs/assets/failed-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+
+<!-- CATALOG:END -->
+
+添加站点时，请提供解析模块、`run.py`、测试和 `results/`，在 [catalog.json](docs/catalog.json) 登记函数与中英文说明，再运行 `python scripts/update_catalog.py` 同步两版 README 和 `llms.txt`。

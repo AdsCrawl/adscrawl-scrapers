@@ -282,17 +282,22 @@ def parse_product(result: Response):
 
     item = {}
     item["url"] = css('link[rel="canonical"]::attr(href)')
-    item["id"] = item["url"].split("/itm/")[1].split("?")[0]  # we can take ID from the URL
+    if "/itm/" not in item["url"]:
+        raise ScrapeError("eBay listing URL is missing", response=result, code="DATA_MISSING")
+    item["id"] = item["url"].split("/itm/", 1)[1].split("?")[0]
     item["price_original"] = css(".x-price-primary .ux-textspans::text")  # the price text sits in a nested span now
     item["price_converted"] = css(".x-price-approx__price ::text")  # ebay automatically converts price for some regions
 
-    item["name"] = css_join("h1 span::text")
+    item["name"] = css_join("h1 span ::text")
     seller = sel.css('[data-testid=x-sellercard-atf] a[href*="/str/"]')
     item["seller_name"] = seller.css("span::text").get("").strip()
     seller_url = seller.css("::attr(href)").get("")
     item["seller_url"] = seller_url.split("?")[0] if seller_url else None
-    item["photos"] = sel.css('.ux-image-filmstrip-carousel-item.image img::attr("src")').getall()  # carousel images
-    item["photos"].extend(sel.css('.ux-image-carousel-item.image img::attr("src")').getall())  # main image
+    item["photos"] = []
+    for img in sel.css(".ux-image-filmstrip-carousel-item.image img, .ux-image-carousel-item.image img"):
+        src = img.attrib.get("data-zoom-src") or img.attrib.get("data-src") or img.attrib.get("src")
+        if src and not src.startswith("data:") and src not in item["photos"]:
+            item["photos"].append(src)
     # description is an iframe (independant page). We can keep it as an URL or scrape it later.
     item["description_url"] = css("iframe#desc_ifr::attr(src)")
     # feature details from the description table:
@@ -323,36 +328,30 @@ def parse_search(result: Response) -> List[Dict]:
     """Parse ebay.com search result page for product previews"""
     previews = []
 
-    for box in result.selector.css("ul.srp-results li"):
-        css = lambda css: box.css(css).get("").strip() or None
-        css_all = lambda css: box.css(css).getall()
-        css_re = lambda css, pattern: box.css(css).re_first(pattern, default="").strip()
-        css_float = lambda css: float(box.css(css).re_first(r"(\d+\.*\d*)", default="0.0")) if box.css(css) else None
-        location = box.xpath(".//*[contains(text(),'Located')]/text()").get()
-        price = css(".s-card__price::text") or css(".s-item__price::text")
-        url = css("a.s-card__link::attr(href)") or css("a.su-link::attr(href)")
-        rating = box.xpath(".//span[contains(text(), 'positive')]/text()").get()
+    for box in result.selector.css("ul.srp-results > li"):
+        def css(selector):
+            return box.css(selector).get("").strip() or None
 
-        if price is None:
-            continue  # skip boxes inside the best selling container
-
+        price = css(".s-card__price::text, .s-item__price::text, .su-item-card__price::text")
+        url = css("a.s-card__link::attr(href), a.su-link::attr(href), a.s-item__link::attr(href)")
+        if not price or not url:
+            continue
+        location = box.xpath(".//*[contains(text(),'Located in ')]/text()").get()
+        subtitles = box.css(".s-card__subtitle, .su-item-card__subtitle")
+        rating = box.xpath(".//span[contains(text(), 'positive')]/text()").get("")
+        count = re.search(r"\(([\d,]+(?:\.\d+)?)([KM]?)\)", rating)
         rating_count = None
-        if rating:
-            count_match = re.search(r'\(([\d.]+)K?\)', rating)
-            if count_match:
-                count_str = count_match.group(1)
-                if 'K)' in count_match.group(0):
-                    rating_count = int(float(count_str) * 1000)
-                else:
-                    rating_count = int(count_str)
+        if count:
+            value, unit = count.groups()
+            rating_count = round(float(value.replace(",", "")) * {"": 1, "K": 1000, "M": 1_000_000}[unit])
 
         item = {
             "url": url.split("?")[0] if url else None,
-            "title": css(".s-card__title span::text"),
-            "price": css(".s-card__price::text") or css(".s-item__price::text"),
+            "title": css(".s-card__title span:not(.s-card__new-listing)::text, .su-item-card__title span::text, .s-item__title span::text"),
+            "price": price,
             "shipping": box.xpath(".//*[contains(text(),'delivery')]/text()").get(),
-            "location": location.split("Located in ")[1] if location else None,
-            "subtitles": css(".s-card__subtitle span::text"),
+            "location": location.partition("Located in ")[2] if location else None,
+            "subtitles": subtitles[-1:].css("span::text").get("").strip() or None,
             "photo": css("img::attr(data-src)") or css("img::attr(src)"),
             "rating": re.search(r'[\d.]+%', rating).group() if rating and re.search(r'[\d.]+%', rating) else None,
             "rating_count": rating_count,

@@ -12,7 +12,8 @@ import re
 from typing import Dict, List, Optional
 
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl import AsyncAdsCrawl, AdsCrawlAPIError
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -98,7 +99,7 @@ def parse_app_metadata_from_page(response: Response, app_id: str, country: str) 
     offers = data.get("offers") or {}
     rating = data.get("aggregateRating") or {}
     author = data.get("author") or {}
-    price = offers.get("price") or 0
+    price = float(offers["price"]) if offers.get("price") not in (None, "") else None
     genres = [genre for genre in (data.get("applicationCategory"), data.get("applicationSubCategory")) if genre]
     devices = [device.strip() for device in (data.get("availableOnDevice") or "").split(",") if device.strip()]
 
@@ -117,7 +118,7 @@ def parse_app_metadata_from_page(response: Response, app_id: str, country: str) 
         "genres": genres,
         "genreIds": [],
         "price": price,
-        "free": price == 0,
+        "free": price == 0 if price is not None else None,
         "currency": offers.get("priceCurrency"),
         "formattedPrice": "Free" if price == 0 else None,
         "score": rating.get("ratingValue"),
@@ -177,7 +178,22 @@ async def scrape_app_metadata(app_id: str, country: str = "us") -> Dict:
     """scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page"""
     lookup_url = f"https://itunes.apple.com/lookup?id={app_id}&country={country}"
     # iTunes serves lookup JSON as an attachment; fetch its bytes remotely.
-    response = await CLIENT.fetch(Request(lookup_url, binary=True, **BASE_CONFIG))
+    try:
+        response = await CLIENT.fetch(Request(lookup_url, binary=True, **BASE_CONFIG))
+    except ScrapeError as error:
+        if error.code != "CDP_UNAVAILABLE":
+            raise
+        # A listing page is sufficient for the JSON-LD subset, even without CDP.
+        page_url = f"https://apps.apple.com/{country}/app/id{app_id}"
+        try:
+            html = await AsyncAdsCrawl().html({
+                "url": page_url, "countryCode": BASE_CONFIG["countryCode"],
+                "contentMode": "html", "waitUntil": "domcontentloaded", "timeoutMs": 45_000,
+            })
+        except AdsCrawlAPIError as failure:
+            raise ScrapeError(f"AdsCrawl HTML API HTTP {failure.status}", code="API_ERROR") from None
+        page = Response(page_url, html, request_url=page_url, status_code=0)
+        return parse_app_metadata_from_page(page, app_id, country)
 
     try:
         metadata = parse_app_metadata(response, app_id, country)

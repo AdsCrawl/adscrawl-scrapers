@@ -6,6 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 import os
 import json
 from adscrawl_scrapers import Request, ScraperClient, Response
@@ -171,7 +172,7 @@ async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int 
 
     # scrape the remaining search pages concurrently
     to_scrape = [
-        Request(url + f"?pagenumber={page}", **BASE_CONFIG)
+        Request(page_url(url, page, key="pagenumber"), **BASE_CONFIG)
         for page in range(2, max_scrape_pages + 1)
     ]
     async for response in CLIENT.fetch_many(to_scrape):

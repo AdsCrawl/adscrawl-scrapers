@@ -11,7 +11,7 @@ import os
 import json
 import jmespath
 from typing import Dict, List
-from urllib.parse import urlencode, quote_plus, urlsplit, urlunsplit
+from urllib.parse import urlencode, urlsplit, urlunsplit
 from parsel import Selector
 from loguru import logger as log
 from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
@@ -226,7 +226,7 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     def form_urls_params(keyword, location):
         """form the job search URL params"""
         params = {
-            "keywords": quote_plus(keyword),
+            "keywords": keyword,
             "location": location,
         }
         return urlencode(params)
@@ -244,12 +244,15 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
             response=first_page,
             code="HTTP_ERROR",
         )
-    data = parse_job_search(first_page)["data"]
-    total_results = parse_job_search(first_page)["total_results"]
+    first = parse_job_search(first_page)
+    # The guest endpoint can repeat promoted jobs, including within a page.
+    jobs = {}
+    for job in first["data"]:
+        jobs.setdefault(job["jobUrl"], job)
+    total_results = first["total_results"]
     # get the total number of pages to scrape, each page contain 25 results
     if not total_results:
-        log.success(f"scraped {len(data)} jobs from Linkedin job search")
-        return data
+        return list(jobs.values())
     if max_pages and max_pages * 25 < total_results:
         total_results = max_pages * 25
 
@@ -278,7 +281,8 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
             if _login_wall(response):
                 log.warning(f"linkedin guest jobs page start={index} redirected to login; stopping pagination")
                 break
-            data.extend(parse_job_search(response)["data"])
+            for job in parse_job_search(response)["data"]:
+                jobs.setdefault(job["jobUrl"], job)
         except ScrapeError as error:
             log.warning(f"stopping job pagination after {error.code} on start={index}")
             break
@@ -286,8 +290,8 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
             log.error("An occured while scraping search pagination", e)
             break
 
-    log.success(f"scraped {len(data)} jobs from Linkedin job search")
-    return data
+    log.success(f"scraped {len(jobs)} jobs from Linkedin job search")
+    return list(jobs.values())
 
 
 def parse_job_page(response: Response):

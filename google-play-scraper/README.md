@@ -37,6 +37,11 @@ To run this site's **live** tests (uses AdsCrawl credits):
 python -m pytest google-play-scraper/test.py -v
 ```
 
+On December 17, 2026, [two US checks](../docs/live-verification/2026-12-17.md)
+passed using the AdsCrawl HTML API after CDP creation returned HTTP 404.
+Search returned 19 distinct apps for `spotify`. Both WhatsApp and Spotify
+returned metadata. The reviews endpoint was outside this check.
+
 On November 11, 2026, all three live tests passed on the US route: metadata for
 WhatsApp and Spotify, WhatsApp reviews, and app search. The HTML fallback was also
 checked with an injected CDP failure followed by a real US HTML API request.

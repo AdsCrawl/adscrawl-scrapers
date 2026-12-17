@@ -11,7 +11,7 @@ from datetime import datetime
 import os
 from typing import List, Optional, TypedDict
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 from adscrawl_scrapers import Response, Request, ScraperClient, ScrapeError
 
 client = ScraperClient()
@@ -78,14 +78,10 @@ def build_search_url(
     date_filter: Optional[str] = None,
 ) -> str:
     """Build a Google Jobs search URL using the udm=8 vertical tab."""
-    url = (
-        f"https://www.google.com/search?"
-        f"q={query.replace(' ', '+')}+job+near+{location.replace(' ', '+')}"
-        f"&udm=8&hl={hl}&gl={gl}"
-    )
+    params = {"q": f"{query} job near {location}", "udm": "8", "hl": hl, "gl": gl}
     if date_filter:
-        url += f"&tbs={date_filter}"
-    return url
+        params["tbs"] = date_filter
+    return "https://www.google.com/search?" + urlencode(params)
 
 
 def _parse_metadata(card) -> tuple[Optional[str], Optional[str], Optional[str]]:
@@ -106,6 +102,7 @@ def _parse_metadata(card) -> tuple[Optional[str], Optional[str], Optional[str]]:
 
 def _parse_location_and_source(loc_raw: str) -> tuple[Optional[str], Optional[str]]:
     """Split 'City, ST • via LinkedIn' into location and job board."""
+    loc_raw = " ".join(loc_raw.split())
     if " via " in loc_raw:
         location_part, source_part = loc_raw.split(" via ", 1)
         location = location_part.replace("•", "").strip() or None
@@ -142,11 +139,10 @@ def _extract_qualifications(card) -> List[str]:
 
 
 def _extract_description(card) -> Optional[str]:
-    text_parts = (
-        card.css("span.OOyDTc::text").getall()
-        + card.css("span.ejCXj::text").getall()
-    )
-    lines = [part.strip() for part in text_parts if part.strip()]
+    # The collapsed and expanded spans can split a word, even mid-syllable.
+    parts = card.css("span.OOyDTc, span.ejCXj").xpath(".//text() | .//br")
+    text = "".join("\n" if getattr(part.root, "tag", None) == "br" else part.get() for part in parts)
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
     return "\n".join(lines) if lines else None
 
 
@@ -179,9 +175,16 @@ def parse_job_cards(response: Response) -> List[JobResult]:
     if urlparse(response.url).path.startswith("/sorry/") or response.selector.css("form#captcha-form"):
         raise ScrapeError("Google returned a verification page instead of job results", code="TARGET_BLOCKED", response=response)
     jobs: List[JobResult] = []
+    seen = set()
     for card in response.selector.css(".EimVGf"):
-        if job := _parse_job_card(card):
-            jobs.append(job)
+        job = _parse_job_card(card)
+        if not job:
+            continue
+        if job["job_id"]:
+            if job["job_id"] in seen:
+                continue
+            seen.add(job["job_id"])
+        jobs.append(job)
     return jobs
 
 

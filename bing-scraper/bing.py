@@ -7,6 +7,7 @@ $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys
 """
 from adscrawl_scrapers import managed
 import re
+import base64
 import os
 from adscrawl_scrapers import Request, ScraperClient, Response
 from typing import Dict, List
@@ -22,15 +23,37 @@ BASE_CONFIG = {
 }
 
 
+def _destination(url):
+    if not url:
+        return url
+    parts = urlparse(url)
+    if parts.hostname not in {"bing.com", "www.bing.com"} or parts.path != "/ck/a":
+        return url
+    target = parse_qs(parts.query).get("u", [""])[0]
+    if not target.startswith("a1"):
+        return url
+    try:
+        token = target[2:]
+        decoded = base64.b64decode(token + "=" * (-len(token) % 4), altchars=b"-_", validate=True).decode()
+        parsed = urlparse(decoded)
+        if parsed.scheme in {"http", "https"} and parsed.hostname:
+            return decoded
+    except ValueError:
+        pass
+    return url
+
+
 def parse_serps(response: Response) -> List[Dict]:
     """parse SERPs from bing search pages"""
     selector = response.selector
     data = []
     # the "first" URL parameter is the result offset; bing can add more parameters after it
     position = int(parse_qs(urlparse(response.url).query).get("first", ["0"])[0])
-    for result in selector.xpath("//li[@class='b_algo']"):
-        url = result.xpath(".//h2/a/@href").get()
-        description = result.xpath("normalize-space(.//div/p)").extract_first()
+    for result in selector.css("li.b_algo"):
+        url = _destination(result.xpath(".//h2/a/@href").get())
+        paragraph = result.xpath("(.//div/p)[1]")
+        text = paragraph.xpath(".//text()[not(ancestor::a[contains(@class, 'b_algoReadMore')])]").getall()
+        description = " ".join("".join(text).split())
         date = result.xpath(".//span[@class='news_dt']/text()").get()
         if data is not None and date is not None and len(date) > 12:
             date_pattern = re.compile(r"\b\d{2}-\d{2}-\d{4}\b")
@@ -38,15 +61,14 @@ def parse_serps(response: Response) -> List[Dict]:
             dates = date_pattern.findall(date)
             date = dates[0] if dates else None
         position += 1
+        domain = urlparse(url).hostname if url else None
         data.append(
             {
                 "position": position,
                 "title": "".join(result.xpath(".//h2/a//text()").extract()),
                 "url": url,
                 "origin": result.xpath(".//div[@class='tptt']/text()").get(),
-                "domain": url.split("https://")[-1].split("/")[0].replace("www.", "")
-                if url
-                else None,
+                "domain": domain.removeprefix("www.") if domain else None,
                 "description": description,
                 "date": date,
             }
@@ -66,6 +88,10 @@ def parse_keywords(response: Response) -> Dict:
 @managed
 async def scrape_search(query: str, max_pages: int = None):
     """scrape bing search pages"""
+    if max_pages is None:
+        max_pages = 1
+    if max_pages <= 0:
+        return []
     url = f"https://www.bing.com/search?{urlencode({'q': query})}"
     log.info("scraping the first search page")
     response = await CLIENT.fetch(Request(url, **BASE_CONFIG))

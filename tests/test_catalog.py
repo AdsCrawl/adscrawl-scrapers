@@ -10,9 +10,17 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 
-def test_all_81_sites_import_without_credentials(monkeypatch):
+def test_published_catalog_is_current():
+    generator = audit.load_module(ROOT / "scripts/update_catalog.py")
+    for path, expected in generator.outputs():
+        assert path.read_text(encoding="utf-8") == expected, (
+            f"Run python scripts/update_catalog.py to refresh {path.name}"
+        )
+
+
+def test_all_sites_import_without_credentials(monkeypatch):
     monkeypatch.delenv('ADSCRAWL_API_KEY', raising=False)
-    assert audit.check() == 81
+    assert audit.check() == len(list(ROOT.glob("*-scraper")))
 
 
 def test_existing_google_and_amazon_parsers_accept_normalized_response():

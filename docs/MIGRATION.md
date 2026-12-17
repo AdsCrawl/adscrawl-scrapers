@@ -3,6 +3,19 @@
 Source revision: `f8db50104853ca8db0d1c4685c616e8107751fd4`.
 All 81 directories and their parser/test/example files are retained.
 
+## December 17, 2026 update
+
+Compared the original snapshot against [65b97e6](https://github.com/scrapfly/scrapfly-scrapers/commit/65b97e6c54e716cd0120ff90144bc97a6870acb7).
+The set of 81 site directories is unchanged. Selected pagination, markup and
+deduplication fixes were adapted to the AdsCrawl client. The provider-specific
+request options and scheduled live workflow remain separate.
+
+The shared client uses AdsCrawl Python SDK 0.2.x. A 404 from session creation
+is reported as `CDP_UNAVAILABLE`. App Store metadata and Google Play document
+requests can read the public HTML through the SDK in this case. The App Store
+page has fewer fields than the lookup API. Reviews and binary requests still
+require their original endpoints. See the [targeted live checks](live-verification/2026-12-17.md).
+
 ## Request behavior
 
 | Upstream behavior | AdsCrawl implementation |

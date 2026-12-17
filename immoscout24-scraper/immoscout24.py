@@ -6,6 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 import re
 import os
 import json
@@ -99,7 +100,11 @@ async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int 
     data = parse_next_data(first_page)["resultList"]["search"]["fullSearch"]["result"]
     search_data = data["listings"]
     # get the number of maximum search pages available
-    max_search_pages = data["resultCount"]
+    max_search_pages = data.get("pageCount")
+    if max_search_pages is None:
+        # Older payloads give a listing count instead of a page count.
+        size = data.get("pageSize") or len(search_data) or 1
+        max_search_pages = (data["resultCount"] + size - 1) // size if search_data else 0
     # scrape all available pages in the search if scrape_all_pages = True or max_pages > total_search_pages
     if scrape_all_pages == False and max_scrape_pages < max_search_pages:
         total_pages = max_scrape_pages
@@ -108,7 +113,7 @@ async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int 
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     # add the remaining search pages in a scraping list
     other_pages = [
-        Request(first_page.url + f"?pn={page}", **BASE_CONFIG)
+        Request(page_url(first_page.url, page, key="pn"), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     # scrape the remaining search pages concurrently

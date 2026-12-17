@@ -7,6 +7,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 import json
 import math
 import os
@@ -96,17 +97,32 @@ async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
     if max_pages < total_pages:
         total_pages = max_pages
 
-    product_previews = [edge["node"] for edge in _first_page_results["edges"]]
+    product_previews = []
+    seen = set()
+
+    def collect(edges):
+        for edge in edges:
+            if edge.get("isAd"):
+                continue
+            product = edge["node"]
+            product_id = product.get("id")
+            if product_id is not None:
+                if product_id in seen:
+                    continue
+                seen.add(product_id)
+            product_previews.append(product)
+
+    collect(_first_page_results["edges"])
 
     # then scrape other pages concurrently:
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     _other_pages = [
-        Request(f"{first_page.url}&page={page}", **BASE_CONFIG)
+        Request(page_url(first_page.url, page), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     async for result in CLIENT.fetch_many(_other_pages):
         data = parse_nextjs(result)
         _page_results = nested_lookup("results", data)[0]
-        product_previews.extend([edge["node"] for edge in _page_results["edges"]])
+        collect(_page_results["edges"])
     log.info("scraped {} products from {}", len(product_previews), url)
     return product_previews

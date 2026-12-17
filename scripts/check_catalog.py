@@ -50,7 +50,8 @@ def check():
         for name in entry['functions']:
             assert callable(getattr(module, name)), (entry['directory'], name)
         count += 1
-    assert count == 81
+    folders = {path.name for path in ROOT.glob('*-scraper') if path.is_dir()}
+    assert count and count == len(folders) and {site['directory'] for site in catalog} == folders
     return count
 
 

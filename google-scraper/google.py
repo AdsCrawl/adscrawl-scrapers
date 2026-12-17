@@ -11,7 +11,7 @@ import os
 import re
 import operator
 from datetime import datetime, timezone
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import parse_qs, quote, urljoin, urlparse
 from loguru import logger as log
 from typing import Dict, List, TypedDict
 from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
@@ -168,16 +168,16 @@ def parse_rich_snippets(response: Response):
     return data
 
 
-def parse_keywords(response: Response) -> List[str]:
+def parse_keywords(response: Response) -> Dict[str, List[str]]:
     """parse keywords from google search pages"""
     selector = response.selector
     related_search = []
 
     for suggestion in selector.xpath("//div[.//span[contains(text(), 'search for')]]/following-sibling::div//a[contains(@href, '/search')]"):
-            text = "".join(suggestion.xpath(".//text()").getall())
-            text = "".join(suggestion.xpath(".//text()").getall()).strip()
-            if len(text.split()) > 2:
-                related_search.append(text)
+        params = parse_qs(urlparse(suggestion.attrib["href"]).query)
+        text = "".join(suggestion.xpath(".//text()").getall()).strip()
+        if text and "start" not in params and text not in related_search:
+            related_search.append(text)
 
 
     people_ask_for = [question.strip() for question in selector.css(".related-question-pair .CSkcDe::text").getall() if question.strip()]
@@ -204,7 +204,7 @@ class AiModeResult(TypedDict):
 
 
 @managed
-async def scrape_keywords(query: str) -> List[str]:
+async def scrape_keywords(query: str) -> Dict[str, List[str]]:
     """request google search page for keyword data"""
     response = await CLIENT.fetch(
         Request(
@@ -228,10 +228,7 @@ def parse_serp(response: Response) -> List[Dict]:
     if not has_data:
         raise NoResults("No search results found")
 
-    if "start" not in response.url:
-        position = 0
-    else:
-        position = int(response.url.split("start=")[-1])
+    position = int(parse_qs(urlparse(response.url).query).get("start", ["0"])[0])
 
     for box in selector.xpath(
         "//div[@id='search']/div/div/div"
@@ -330,7 +327,7 @@ async def scrape_serp(query: str, max_pages: int = None, resolve_goto_urls: bool
     """query google search for serp results"""
     results = []
     results_per_page = 10
-    offset = 0 if not max_pages else max_pages * results_per_page  # 10 results per page
+    offset = (1 if max_pages is None else max_pages) * results_per_page
     to_scrape = [
         Request(
             f"https://www.google.com/search?hl=en&q={quote(query)}&start={cursor}",

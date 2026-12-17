@@ -1,5 +1,8 @@
 [
   {
+    "name": "Airbnb",
+    "data": "Rental listings",
+    "data_zh": "民宿与房源详情",
     "directory": "airbnb-scraper",
     "module": "airbnb.py",
     "functions": [
@@ -7,10 +10,13 @@
       "scrape_properties"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "incomplete",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Air France",
+    "data": "Flights",
+    "data_zh": "航班",
     "directory": "airfrance-scraper",
     "module": "airfrance.py",
     "functions": [
@@ -18,9 +24,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "AliExpress",
+    "data": "Products and reviews",
+    "data_zh": "商品与评论",
     "directory": "aliexpress-scraper",
     "module": "aliexpress.py",
     "functions": [
@@ -31,9 +40,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Allegro",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "allegro-scraper",
     "module": "allegro.py",
     "functions": [
@@ -42,9 +54,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Amazon",
+    "data": "Products and reviews",
+    "data_zh": "商品与评论",
     "directory": "amazon-scraper",
     "module": "amazon.py",
     "functions": [
@@ -53,10 +68,13 @@
       "scrape_product"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "App Store",
+    "data": "Apps and reviews",
+    "data_zh": "应用与评论",
     "directory": "app-store-scraper",
     "module": "app_store.py",
     "functions": [
@@ -68,6 +86,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "AutoScout24",
+    "data": "Vehicle listings",
+    "data_zh": "车辆信息",
     "directory": "autoscout24-scraper",
     "module": "autoscout24.py",
     "functions": [
@@ -75,10 +96,13 @@
       "scrape_car_details"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "failed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Best Buy",
+    "data": "Products and reviews",
+    "data_zh": "商品与评论",
     "directory": "bestbuy-scraper",
     "module": "bestbuy.py",
     "functions": [
@@ -89,10 +113,13 @@
       "scrape_reviews"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Bing",
+    "data": "Web search and keywords",
+    "data_zh": "搜索结果与关键词",
     "directory": "bing-scraper",
     "module": "bing.py",
     "functions": [
@@ -101,9 +128,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-03.md"
   },
   {
+    "name": "Booking.com",
+    "data": "Hotels and reviews",
+    "data_zh": "酒店与评论",
     "directory": "bookingcom-scraper",
     "module": "bookingcom.py",
     "functions": [
@@ -114,9 +144,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Capterra",
+    "data": "Software and reviews",
+    "data_zh": "软件分类与评论",
     "directory": "capterra-scraper",
     "module": "capterra.py",
     "functions": [
@@ -124,10 +157,13 @@
       "scrape_reviews"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "failed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "ChatGPT",
+    "data": "Conversations",
+    "data_zh": "对话内容",
     "directory": "chatgpt-scraper",
     "module": "chatgpt.py",
     "functions": [
@@ -135,9 +171,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-03.md"
   },
   {
+    "name": "Crunchbase",
+    "data": "Companies and people",
+    "data_zh": "公司与人物",
     "directory": "crunchbase-scraper",
     "module": "crunchbase.py",
     "functions": [
@@ -146,20 +185,26 @@
       "discover_target"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "passed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "DHL",
+    "data": "Shipment tracking",
+    "data_zh": "物流轨迹",
     "directory": "dhl-scraper",
     "module": "dhl.py",
     "functions": [
       "scrape_tracking"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "skipped_by_user",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "DigiKey",
+    "data": "Parts and categories",
+    "data_zh": "元器件与分类",
     "directory": "digikey-scraper",
     "module": "digikey.py",
     "functions": [
@@ -169,9 +214,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Domain.com.au",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "domaincom-scraper",
     "module": "domaincom.py",
     "functions": [
@@ -180,9 +228,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "eBay",
+    "data": "Products and variants",
+    "data_zh": "商品与规格",
     "directory": "ebay-scraper",
     "module": "ebay.py",
     "functions": [
@@ -191,10 +242,13 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Emirates",
+    "data": "Flights",
+    "data_zh": "航班",
     "directory": "emirates-scraper",
     "module": "emirates.py",
     "functions": [
@@ -202,9 +256,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Etsy",
+    "data": "Products and shops",
+    "data_zh": "商品与店铺",
     "directory": "etsy-scraper",
     "module": "etsy.py",
     "functions": [
@@ -214,9 +271,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Expedia",
+    "data": "Hotels and flights",
+    "data_zh": "酒店与航班",
     "directory": "expedia-scraper",
     "module": "expedia.py",
     "functions": [
@@ -225,9 +285,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Facebook",
+    "data": "Events and public posts",
+    "data_zh": "活动与公开帖子",
     "directory": "facebook-scraper",
     "module": "facebook.py",
     "functions": [
@@ -238,9 +301,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "FASHIONPHILE",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "fashionphile-scraper",
     "module": "fashionphile.py",
     "functions": [
@@ -252,6 +318,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "G2",
+    "data": "Software and reviews",
+    "data_zh": "软件与评论",
     "directory": "g2-scraper",
     "module": "g2.py",
     "functions": [
@@ -261,9 +330,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Glassdoor",
+    "data": "Jobs, salaries and reviews",
+    "data_zh": "职位、薪资与评论",
     "directory": "glassdoor-scraper",
     "module": "glassdoor.py",
     "functions": [
@@ -274,9 +346,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "GOAT",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "goat-scraper",
     "module": "goat.py",
     "functions": [
@@ -285,10 +360,13 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "incomplete",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Goibibo",
+    "data": "Hotels and flights",
+    "data_zh": "酒店与航班",
     "directory": "goibibo-scraper",
     "module": "goibibo.py",
     "functions": [
@@ -297,9 +375,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Goodreads",
+    "data": "Books and reviews",
+    "data_zh": "图书与评论",
     "directory": "goodreads-scraper",
     "module": "goodreads.py",
     "functions": [
@@ -310,9 +391,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Google Flights",
+    "data": "Flights and price trends",
+    "data_zh": "航班与票价趋势",
     "directory": "google-flights-scraper",
     "module": "google_flights.py",
     "functions": [
@@ -320,10 +404,13 @@
       "scrape_price_insights"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "passed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Google Jobs",
+    "data": "Job listings",
+    "data_zh": "职位",
     "directory": "google-jobs-scraper",
     "module": "google_jobs.py",
     "functions": [
@@ -331,9 +418,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Google Play",
+    "data": "Apps and reviews",
+    "data_zh": "应用与评论",
     "directory": "google-play-scraper",
     "module": "google_play.py",
     "functions": [
@@ -342,10 +432,13 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "passed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Google",
+    "data": "Search, Maps and AI Mode",
+    "data_zh": "搜索、地图与 AI 模式",
     "directory": "google-scraper",
     "module": "google.py",
     "functions": [
@@ -357,9 +450,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Homegate",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "homegate-scraper",
     "module": "homegate.py",
     "functions": [
@@ -368,9 +464,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "idealista",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "idealista-scraper",
     "module": "idealista.py",
     "functions": [
@@ -381,9 +480,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "idealo",
+    "data": "Products and price history",
+    "data_zh": "商品与价格历史",
     "directory": "idealo-scraper",
     "module": "idealo.py",
     "functions": [
@@ -398,6 +500,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "IMDb",
+    "data": "Titles, people and reviews",
+    "data_zh": "影视、人物与评论",
     "directory": "imdb-scraper",
     "module": "imdb.py",
     "functions": [
@@ -412,6 +517,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "ImmobilienScout24",
+    "data": "Property listings",
+    "data_zh": "德国房源",
     "directory": "immobilienscout24-scraper",
     "module": "immobilienscout24.py",
     "functions": [
@@ -421,9 +529,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "ImmoScout24",
+    "data": "Property listings",
+    "data_zh": "瑞士房源",
     "directory": "immoscout24-scraper",
     "module": "immoscout24.py",
     "functions": [
@@ -432,9 +543,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Immowelt",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "immowelt-scraper",
     "module": "immowelt.py",
     "functions": [
@@ -444,9 +558,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Imovelweb",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "imovelweb-scraper",
     "module": "imovelweb.py",
     "functions": [
@@ -458,6 +575,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "Indeed",
+    "data": "Job listings",
+    "data_zh": "职位",
     "directory": "indeed-scraper",
     "module": "indeed.py",
     "functions": [
@@ -465,10 +585,13 @@
       "scrape_jobs"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Instagram",
+    "data": "Profiles, posts and comments",
+    "data_zh": "账号、帖子与评论",
     "directory": "instagram-scraper",
     "module": "instagram.py",
     "functions": [
@@ -478,10 +601,13 @@
       "scrape_post_comments"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "failed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "KAYAK",
+    "data": "Flights",
+    "data_zh": "航班",
     "directory": "kayak-scraper",
     "module": "kayak.py",
     "functions": [
@@ -489,9 +615,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "leboncoin",
+    "data": "Classified ads",
+    "data_zh": "分类广告",
     "directory": "leboncoin-scraper",
     "module": "leboncoin.py",
     "functions": [
@@ -500,9 +629,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "LinkedIn",
+    "data": "Companies, jobs and articles",
+    "data_zh": "公司、职位与文章",
     "directory": "linkedin-scraper",
     "module": "linkedin.py",
     "functions": [
@@ -513,10 +645,13 @@
       "scrape_articles"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "failed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "LoopNet",
+    "data": "Commercial real estate",
+    "data_zh": "商业地产",
     "directory": "loopnet-scraper",
     "module": "loopnet.py",
     "functions": [
@@ -525,9 +660,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Lowe’s",
+    "data": "Products and stores",
+    "data_zh": "商品与门店",
     "directory": "lowes-scraper",
     "module": "lowes.py",
     "functions": [
@@ -537,9 +675,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Maersk",
+    "data": "Schedules and tracking",
+    "data_zh": "船期与物流轨迹",
     "directory": "maersk-scraper",
     "module": "maersk.py",
     "functions": [
@@ -547,10 +688,13 @@
       "scrape_tracking"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "passed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Marriott",
+    "data": "Hotels",
+    "data_zh": "酒店",
     "directory": "marriott-scraper",
     "module": "marriott.py",
     "functions": [
@@ -559,9 +703,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Mouser",
+    "data": "Electronic components",
+    "data_zh": "电子元器件",
     "directory": "mouser-scraper",
     "module": "mouser.py",
     "functions": [
@@ -570,9 +717,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "NAVER",
+    "data": "Search, blogs and news",
+    "data_zh": "搜索、博客与新闻",
     "directory": "naver-scraper",
     "module": "naver.py",
     "functions": [
@@ -582,10 +732,13 @@
       "scrape_news_article"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Nordstrom",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "nordstorm-scraper",
     "module": "nordstorm.py",
     "functions": [
@@ -595,19 +748,25 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Perplexity",
+    "data": "Answers",
+    "data_zh": "问答",
     "directory": "perplexity-scraper",
     "module": "perplexity.py",
     "functions": [
       "scrape_answer"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "incomplete",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Pinterest",
+    "data": "Pins, boards and profiles",
+    "data_zh": "图钉、画板与账号",
     "directory": "pinterest-scraper",
     "module": "pinterest.py",
     "functions": [
@@ -618,9 +777,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "realestate.com.au",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "realestatecom-scraper",
     "module": "realestate.py",
     "functions": [
@@ -629,9 +791,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Realtor.com",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "realtorcom-scraper",
     "module": "realtorcom.py",
     "functions": [
@@ -641,9 +806,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Reddit",
+    "data": "Posts and comments",
+    "data_zh": "帖子与评论",
     "directory": "reddit-scraper",
     "module": "reddit.py",
     "functions": [
@@ -659,6 +827,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "Redfin",
+    "data": "Sale and rental listings",
+    "data_zh": "买卖与出租房源",
     "directory": "redfin-scraper",
     "module": "redfin.py",
     "functions": [
@@ -667,10 +838,13 @@
       "scrape_property_for_rent"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Rightmove",
+    "data": "Properties and locations",
+    "data_zh": "房源与位置",
     "directory": "rightmove-scraper",
     "module": "rightmove.py",
     "functions": [
@@ -684,6 +858,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "RS Online",
+    "data": "Parts and categories",
+    "data_zh": "零件与分类",
     "directory": "rs-online-scraper",
     "module": "rs_online.py",
     "functions": [
@@ -693,9 +870,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "SeLoger",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "seloger-scraper",
     "module": "seloger.py",
     "functions": [
@@ -704,9 +884,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Shopify",
+    "data": "Products and collections",
+    "data_zh": "商品与系列",
     "directory": "shopify-scraper",
     "module": "shopify.py",
     "functions": [
@@ -718,9 +901,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-03.md"
   },
   {
+    "name": "Similarweb",
+    "data": "Website metrics and trends",
+    "data_zh": "网站指标与趋势",
     "directory": "similarweb-scraper",
     "module": "similarweb.py",
     "functions": [
@@ -734,6 +920,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "Skyscanner",
+    "data": "Flights",
+    "data_zh": "航班",
     "directory": "skyscanner-scraper",
     "module": "skyscanner.py",
     "functions": [
@@ -741,9 +930,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "StockX",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "stockx-scraper",
     "module": "stockx.py",
     "functions": [
@@ -752,9 +944,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Target",
+    "data": "Products, stock and stores",
+    "data_zh": "商品、库存与门店",
     "directory": "target-scraper",
     "module": "target.py",
     "functions": [
@@ -765,10 +960,13 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Threads",
+    "data": "Threads and profiles",
+    "data_zh": "帖子与账号",
     "directory": "threads-scraper",
     "module": "threads.py",
     "functions": [
@@ -776,10 +974,13 @@
       "scrape_profile"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Ticketmaster",
+    "data": "Artists and events",
+    "data_zh": "艺人与演出",
     "directory": "ticketmaster-scraper",
     "module": "ticketmaster.py",
     "functions": [
@@ -791,6 +992,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "TikTok",
+    "data": "Videos, profiles and comments",
+    "data_zh": "视频、账号与评论",
     "directory": "tiktok-scraper",
     "module": "tiktok.py",
     "functions": [
@@ -801,10 +1005,13 @@
       "scrape_channel"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "partial",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Tripadvisor",
+    "data": "Hotels and destinations",
+    "data_zh": "酒店与目的地",
     "directory": "tripadvisor-scraper",
     "module": "tripadvisor.py",
     "functions": [
@@ -814,9 +1021,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Trustpilot",
+    "data": "Companies and reviews",
+    "data_zh": "公司与评论",
     "directory": "trustpilot-scraper",
     "module": "trustpilot.py",
     "functions": [
@@ -826,9 +1036,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "X (Twitter)",
+    "data": "Posts and profiles",
+    "data_zh": "帖子与账号",
     "directory": "twitter-scraper",
     "module": "twitter.py",
     "functions": [
@@ -840,6 +1053,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "Vestiaire Collective",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "vestiairecollective-scraper",
     "module": "vestiairecollective.py",
     "functions": [
@@ -852,6 +1068,9 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "Walmart",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "walmart-scraper",
     "module": "walmart.py",
     "functions": [
@@ -860,9 +1079,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Wellfound",
+    "data": "Companies",
+    "data_zh": "公司",
     "directory": "wellfound-scraper",
     "module": "wellfound.py",
     "functions": [
@@ -871,9 +1093,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Yellow Pages",
+    "data": "Business listings",
+    "data_zh": "商家信息",
     "directory": "yellowpages-scraper",
     "module": "yellowpages.py",
     "functions": [
@@ -881,10 +1106,13 @@
       "scrape_pages"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification": "failed",
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Yelp",
+    "data": "Businesses and reviews",
+    "data_zh": "商家与评论",
     "directory": "yelp-scraper",
     "module": "yelp.py",
     "functions": [
@@ -894,9 +1122,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "YouTube",
+    "data": "Videos, channels and transcripts",
+    "data_zh": "视频、频道与字幕",
     "directory": "youtube-scraper",
     "module": "youtube.py",
     "functions": [
@@ -912,9 +1143,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Zillow",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "zillow-scraper",
     "module": "zillow.py",
     "functions": [
@@ -926,18 +1160,24 @@
     "live_verification_report": "docs/live-verification/2026-10-27.md"
   },
   {
+    "name": "ZoomInfo",
+    "data": "Companies and FAQs",
+    "data_zh": "公司与常见问题",
     "directory": "zoominfo-scraper",
     "module": "zoominfo.py",
     "functions": [
-      "scrape_comapnies",
+      "scrape_companies",
       "scrape_directory",
       "scrape_faqs"
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Zoopla",
+    "data": "Property listings",
+    "data_zh": "房源",
     "directory": "zoopla-scraper",
     "module": "zoopla.py",
     "functions": [
@@ -946,9 +1186,12 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   },
   {
+    "name": "Zoro",
+    "data": "Products",
+    "data_zh": "商品",
     "directory": "zoro-scraper",
     "module": "zoro.py",
     "functions": [
@@ -957,6 +1200,6 @@
     ],
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
-    "live_verification_report": "docs/live-verification/2026-10-27.md"
+    "live_verification_report": "docs/live-verification/2026-11-11.md"
   }
 ]

@@ -16,7 +16,7 @@ import math
 from collections import defaultdict
 from copy import deepcopy
 from typing import Dict, List, Optional, TypedDict
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit, parse_qsl
 from uuid import uuid4
 
 from loguru import logger as log
@@ -84,6 +84,7 @@ async def search_location_suggestions(query: str) -> LocationSuggestions:
             render=True,
             actions=[
                 {"type": 'waitForSelector', 'selector': "input[name='ss']", 'timeoutMs': 10000},
+                {"type": "click", "selector": "button[aria-label='Dismiss sign-in info.']", "optional": True},
                 {"type": 'click', 'selector': "input[name='ss']", "optional": True},
                 {"type": 'fill', 'selector': "input[name='ss']", 'value': query},
                 # wait for the suggestions dropdown (skipped when it does not show), then for the last answer to land
@@ -452,7 +453,7 @@ def parse_hotel(result: Response) -> Hotel:
     data = {
         "url": result.url,
         "id": id[0] if id else None,
-        "title": sel.css("h2::text").get(),
+        "title": sel.css(".pp-header__title::text").get() or sel.css("h2::text").get(),
         "description": css('[data-capla-component-boundary="b-property-web-property-page/PropertyDescriptionDesktop"] ::text', "\n"),
         "address": sel.xpath("//div[@data-testid='PropertyHeaderAddressDesktop-wrapper']//button/div/text()").get(),
         "images": sel.css("#photo_wrapper img::attr(src)").getall(),
@@ -687,8 +688,11 @@ def _build_review_list_body(meta: Dict, skip: int = 0, limit: int = 10) -> Dict:
 @managed
 async def scrape_hotel_reviews(url: str, max_pages: Optional[int] = None) -> List[Dict]:
     """scrape hotel review data"""
-    reviews_data = []
-    reviews_page_url = url + "?force_referer=#tab-reviews"
+    if max_pages is not None and max_pages <= 0:
+        return []
+    parts = urlsplit(url)
+    params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "force_referer"]
+    reviews_page_url = parts._replace(query=urlencode([*params, ("force_referer", "")]), fragment="tab-reviews").geturl()
     session_id = str(uuid4()).replace("-", "")
     log.info(f"scraping the main reviews page for the url {url} before scraping the graphql api")
     main_reviews_page = await CLIENT.fetch(
@@ -716,9 +720,10 @@ async def scrape_hotel_reviews(url: str, max_pages: Optional[int] = None) -> Lis
             **BASE_CONFIG,
         )
     )
-    total_review_count = int(
-        json.loads(count_response.content)["data"]["reviewListFrontend"]["reviewsCount"]
-    )
+    # The count and the first ten reviews arrive in the same GraphQL response.
+    first = json.loads(count_response.content)["data"]["reviewListFrontend"]
+    total_review_count = int(first["reviewsCount"])
+    reviews_data = list(first["reviewCard"]) if total_review_count else []
     total_review_pages = math.ceil(total_review_count / 10)
 
     if max_pages is None or max_pages > total_review_pages:
@@ -735,7 +740,7 @@ async def scrape_hotel_reviews(url: str, max_pages: Optional[int] = None) -> Lis
             headers=gql_headers,
             **BASE_CONFIG,
         )
-        for offset in range(0, max_pages * 10, 10)
+        for offset in range(10, max_pages * 10, 10)
     ]
 
     async for response in CLIENT.fetch_many(remaining_pages):

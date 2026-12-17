@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="23" role="img" aria-label="通过">
+  <rect width="100" height="23" rx="6" fill="#d6fae9"/>
+  <circle cx="12" cy="11.5" r="3.5" fill="#056044"/>
+  <text x="56" y="16" fill="#056044" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">通过</text>
+</svg>

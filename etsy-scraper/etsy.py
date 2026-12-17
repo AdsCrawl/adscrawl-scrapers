@@ -6,6 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 
 import os
 import math
@@ -135,7 +136,7 @@ def parse_search(response: Response) -> Dict:
                 "productTitle": strip_text(
                     product.xpath(".//h3[contains(@class, 'v2-listing-card__titl')]/@title").get()
                 ),
-                "productImage": product.xpath("//img[@data-listing-card-listing-image]/@src").get(),
+                "productImage": product.xpath(".//img[@data-listing-card-listing-image]/@src").get(),
                 "seller": seller.replace("From shop ", "") if seller else None,
                 "listingType": (
                     "Paid listing" if product.xpath(".//span[@data-ad-label='Ad by Etsy seller']") else "Free listing"
@@ -183,12 +184,7 @@ def parse_shop_page(response: Response) -> Dict:
 async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     """scrape product listing data from Etsy search pages"""
     log.info("scraping the first search page")
-    # etsy search pages are dynamic; the browser has to render them
-    first_page = await _fetch_document(
-        url,
-        waitForSelector="//div[@data-search-pagination]",
-        autoScroll=True,
-    )
+    first_page = await _fetch_document(url)
     data = parse_search(first_page)
     search_data = data["search_data"]
 
@@ -200,10 +196,7 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     log.info(f"scraping search pagination ({total_pages - 1} more pages)")
     for page_number in range(2, total_pages + 1):
         try:
-            response = await _fetch_document(
-                url + f"&page={page_number}",
-                waitForSelector="//div[@data-search-pagination]",
-            )
+            response = await _fetch_document(page_url(url, page_number))
             data = parse_search(response)
             search_data.extend(data["search_data"])
         except Exception as e:

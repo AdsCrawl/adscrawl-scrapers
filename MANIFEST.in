@@ -1,6 +1,7 @@
-include LICENSE LICENSE.upstream NOTICE README.zh-CN.md llms.txt .env.example
-recursive-include docs *.md *.json *.png
+include conftest.py LICENSE LICENSE.upstream NOTICE README.zh-CN.md llms.txt .env.example
+recursive-include docs *.md *.json *.png *.svg
 recursive-include scripts *.py
 recursive-include tests *.py
 recursive-include *-scraper *.py *.toml *.md *.json *.csv *.txt
+prune *-scraper/.pytest_cache
 global-exclude *.py[cod] .DS_Store

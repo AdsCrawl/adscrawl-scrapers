@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-03",
+  "source": "Archived README checkpoint",
+  "sites": [
+    {
+      "site": "bing-scraper",
+      "status": "passed",
+      "passed": 2,
+      "collected": 2
+    },
+    {
+      "site": "shopify-scraper",
+      "status": "passed",
+      "passed": 5,
+      "collected": 5
+    },
+    {
+      "site": "chatgpt-scraper",
+      "status": "passed",
+      "passed": 1,
+      "collected": 1
+    }
+  ]
+}

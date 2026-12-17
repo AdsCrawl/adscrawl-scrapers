@@ -65,7 +65,7 @@ def parse_directory(response: Response) -> dict:
     return {"companies": companies, "pagination": pagination}
 
 @managed
-async def scrape_comapnies(urls: List[str]) -> List[Dict]:
+async def scrape_companies(urls: List[str]) -> List[Dict]:
     """scrape company data from zoominfo company pages"""
     to_scrape = [Request(url, **BASE_CONFIG) for url in urls]
     companies = []
@@ -96,6 +96,10 @@ async def scrape_comapnies(urls: List[str]) -> List[Dict]:
                 pass
     log.success(f"scraped {len(companies)} company pages data")
     return companies
+
+
+# Preserve the original misspelled entry point for existing callers.
+scrape_comapnies = scrape_companies
 
 
 @managed

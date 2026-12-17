@@ -1,39 +1,16 @@
+![AdsCrawl web scrapers for 81 sites in Python](docs/assets/scrapers.png)
+
 # AdsCrawl Scrapers
 
-A collection of Python scraper examples maintained by AdsCrawl, covering
-81 websites and powered by the
-[AdsCrawl Python SDK](https://github.com/AdsCrawl/adscrawl-python).
-Extract products, search results, reviews, real estate, flights and public web
-content using remote browsers, HTML/JSON parsers and bounded concurrency.
+[![Offline checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml) &nbsp; **English** · [简体中文](README.zh-CN.md)
 
-[Get an API key](https://app.adscrawl.net/dashboard/keys/) ·
-[API documentation](https://www.adscrawl.net/docs/) ·
-[中文](README.zh-CN.md) · [Transport details](docs/MIGRATION.md)
+Extract product prices, reviews, search results, job listings, flights and more with the [AdsCrawl Python SDK](https://github.com/AdsCrawl/adscrawl-python). Each site includes a parser, a runnable example, sample data and live tests. Use the [site directory](#scrapers) to check the last reported outcome before running a scraper.
 
-## Pricing
-
-Pricing updated on December 7, 2026. The scraper examples are free to download. Running them against live websites uses your AdsCrawl account. One run can open several browser sessions or fetch several pages.
-
-| AdsCrawl plan | Price (USD) | Included credits |
-| --- | ---: | ---: |
-| Free | $0 | 500 once per account |
-| Hobby | ~~$12/month~~ **$9/month** | 10,000 per month |
-| Starter | ~~$69/month~~ **$49/month** | 100,000 per month |
-| Pro | ~~$239/month~~ **$199/month** | 500,000 per month |
-
-Struck-through prices are original monthly prices; bold prices are current discounts (Hobby 25%, Starter approximately 29%, Pro approximately 17%).
-
-Basic web fetch costs 1 credit per page, rendered extraction 5, viewport screenshots 5 per image, full-page screenshots 10, and standard automation templates 10 per task. Complex templates are quoted separately. Managed tasks reserve credits before execution and settle against delivery; a platform failure with no agreed result releases the reservation. Included internal CDP and retries are not charged again. Remote CDP costs 2 credits per minute and Cloud Browser costs 20, rounded up per instance from readiness until stop and resource release. Standard rotating proxies are included without extra traffic credits. All API keys share account limits: API tasks and temporary Remote CDP use one execution pool, while Cloud Browser has a separate pool. Connecting to Cloud Browser over CDP is billed once at the Cloud rate. Check your account's Billing & Usage for actual usage. [Official prices](https://www.adscrawl.net/pricing/) · [Credit rules](https://docs.adscrawl.net/credits-and-limits)
-
-## Limits
-
-- The shared scraper client defaults to two concurrent browser sessions. Set `ADSCRAWL_CONCURRENCY=1` for a first run. Free includes one API key, two shared API / temporary CDP execution slots, and one separate Cloud Browser slot. All keys share account limits. HTTP 429 can indicate a rate or session limit.
-- Requests default to the US route. A site's explicit `countryCode` takes precedence. If you supply a custom proxy, omit the country route.
-- Site access depends on login requirements, verification pages, region and current page structure. The full October 27, 2026 audit recorded 15 complete passes, 11 partial passes and 55 failures across 81 sites. [Per-site results and evidence](docs/live-verification/2026-10-27.md)
+[Quick start](#quick-start) · [Live verification](#live-verification) · [Pricing](#pricing) · [Limits](#limits) · [API docs](https://docs.adscrawl.net/) · [Get an API key](https://app.adscrawl.net/dashboard/keys/)
 
 ## Quick start
 
-Use Python 3.10+ and a macOS or Linux shell. AdsCrawl runs Chromium remotely. Install from the repository root.
+Use Python 3.10 or newer. The commands below use Bash and install the shared package, AdsCrawl SDK 0.2.x and test dependencies. Remote browsers run on AdsCrawl, so you can skip local Chromium installation.
 
 ```bash
 git clone https://github.com/AdsCrawl/adscrawl-scrapers.git
@@ -43,7 +20,25 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
 
-For an offline check, run `python scripts/check_catalog.py` from the root. For a live example, create a key in the [AdsCrawl dashboard](https://app.adscrawl.net/dashboard/keys/) and replace the placeholder below. This reads one US App Store listing and prints its ID and title.
+### Parse a sample offline
+
+Run this from the repository root. It prints `123 Example App` without an API key or credits.
+
+```bash
+(cd app-store-scraper && python - <<'PY'
+from app_store import parse_app_metadata
+from adscrawl_scrapers import Response
+
+sample = '{"resultCount":1,"results":[{"trackId":123,"trackName":"Example App","price":0}]}'
+app = parse_app_metadata(Response("https://itunes.apple.com/lookup", sample), "123", "us")
+print(app["appId"], app["title"])
+PY
+)
+```
+
+### Read a live US App Store listing
+
+Create a key in the [dashboard](https://app.adscrawl.net/dashboard/keys/) and replace the placeholder in your shell. Keep your key out of source control. This request uses credits.
 
 ```bash
 export ADSCRAWL_API_KEY="YOUR_ADSCRAWL_API_KEY"
@@ -59,269 +54,148 @@ PY
 )
 ```
 
-The US live run on November 6, 2026 printed `6448311069 ChatGPT`. The title comes from the live listing. [App Store scraper](app-store-scraper/)
+The [December 17 check](docs/live-verification/2026-12-17.md) returned `6448311069 ChatGPT`. If CDP session creation returns HTTP 404, this operation reads the public listing through the AdsCrawl HTML API. The listing offers fewer fields than the iTunes lookup endpoint.
 
 ## Live verification
 
-**Latest failure retest: November 11, 2026.** See the [dated report](docs/live-verification/2026-11-11.md)
-and [machine-readable results](docs/live-verification/2026-11-11.json) for the previously
-failed or partially working sites, the fixes, completed checks and remaining access
-failures. DHL was excluded from further testing at the user's request. A parser fix
-or an offline CI pass does not establish that every live workflow works.
-Of the 66 selected sites: **4 passed their full suite, 15 partially passed,
-43 failed, 3 remained incomplete within the time limit, and DHL was skipped**.
-The 15 sites that fully passed the earlier audit were not retested in this run.
+| Date | Scope | Outcome |
+| --- | --- | --- |
+| [2026-12-17](docs/live-verification/2026-12-17.md) | 3 selected US checks | App Store metadata, Google Play search and Google Play metadata passed via HTML. Search returned 19 unique apps for `spotify`. [JSON](docs/live-verification/2026-12-17.json) |
+| [2026-11-11](docs/live-verification/2026-11-11.md) | 66 sites with earlier failures or partial results | 4 passed, 15 partial, 43 failed, 3 incomplete, DHL skipped. [JSON](docs/live-verification/2026-11-11.json) |
+| [2026-11-03](docs/live-verification/2026-11-03.md) | 3 site suites | Bing 2/2, Shopify 5/5 and ChatGPT 1/1 on their final attempts. |
+| [2026-10-27](docs/live-verification/2026-10-27.md) | All 81 sites | 15 passed, 11 partial and 55 failed. [JSON](docs/live-verification/2026-10-27.json) |
 
-Earlier checkpoint:
+**Scope matters.** On December 17 the CDP session endpoint returned HTTP 404 before navigation. The three checks verified the HTML fallback only. Reviews and interactive browser workflows still require separate checks.
 
-> Live re-verification on 2026-11-03 (Asia/Shanghai, PR #1 harness, US default
-> routing, one attempt per run, no reruns): offline tests 47/47 and catalog
-> checks 81/81 passed. The live smoke test (rendered HTML + JSON POST + session
-> cleanup) passed. Live suites passed for **bing** (2/2, on its built-in GB
-> route, second attempt), **shopify** (5/5), and **chatgpt** at commit `3f7a7b4`
-> (1/1 in 70.17s on the US route, `ADSCRAWL_CHATGPT_COUNTRY` unset, exit 0).
-> Earlier the same day ChatGPT failed: the first re-run was 0/1 (timeout / empty
-> answer); `ddd17ac` hit `ERR_TUNNEL_CONNECTION_FAILED` then `ACTION_FAILED`;
-> `ef4cc2b` returned nav and disclaimer chrome. Other sites were not re-tested
-> this round; see [the 2026-10-27 audit](docs/live-verification/2026-10-27.md)
-> for the last full 81-site audit (15 passed, 11 partial, 55 failed). Live
-> results reflect target-site behaviour on that date only.
+## Pricing
 
-`scripts/live_test.py` sets `ADSCRAWL_DEFAULT_COUNTRY=US` when that variable is
-unset or blank. A site's explicit `countryCode` overrides that default. Bing's
-`BASE_CONFIG` hard-codes `countryCode` `GB`, so both Bing attempts used the GB
-route even though the run default was US. The first Bing attempt was 1 pass and
-1 fail (pagination navigation error); the second attempt was 2/2.
+The examples are free to download. Live runs use account credits and can request multiple pages or browser sessions. The following USD prices and account limits were checked on December 17, 2026. Monthly discounts appear in bold.
 
-| This re-run (2026-11-03) | Result |
-| --- | --- |
-| `scripts/smoke.py` | Passed, exit 0: rendered HTML, JSON POST, session cleanup |
-| [bing](bing-scraper/) | 2/2 on the second attempt, built-in GB route. First attempt 1/2, pagination navigation error |
-| [shopify](shopify-scraper/) | 5/5 passed |
-| [chatgpt](chatgpt-scraper/) | 0/1 on both runs: timeout / empty answer. Not passed |
-| [chatgpt](chatgpt-scraper/) `ddd17ac` | Not passed on the US route. Run 1 `ERR_TUNNEL_CONNECTION_FAILED` (~15s). Run 2 `ACTION_FAILED` (~83s). Answer capture did not run |
-| [chatgpt](chatgpt-scraper/) `2669477` | Not passed. The US guest page already showed "The capital of France is Paris." Then `ACTION_FAILED` after about 85s, before that reply was returned |
-| [chatgpt](chatgpt-scraper/) `ef4cc2b` | Not passed. Exit 1 after about 35s. `scrape_conversation` logged success, then `assert "Paris" in result` failed. The returned string was nav and disclaimer chrome, not the assistant reply. No `ScrapeError` |
-| [chatgpt](chatgpt-scraper/) `3f7a7b4` | Passed. US route, `ADSCRAWL_CHATGPT_COUNTRY` unset. `test_scrape_conversation` passed, 1 passed in 70.17s, exit 0. No `EMPTY_ANSWER`, `ACTION_FAILED`, `TIMEOUT`, or `ERR_*` |
+| Plan | Monthly price | Credits | API / CDP slots | Cloud browsers | API keys |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Free | $0 | 500 once | 2 | 1 | 1 |
+| Hobby | ~~$12~~ **$9** | 10,000/month | 10 | 3 | 3 |
+| Starter | ~~$69~~ **$49** | 100,000/month | 30 | 8 | 10 |
+| Pro | ~~$239~~ **$199** | 500,000/month | 80 | 20 | 30 |
 
-Settings for that run: `ADSCRAWL_DEFAULT_COUNTRY=US`, `ADSCRAWL_CONCURRENCY=1`, `--reruns=0`.
+- **Pages and screenshots.** Basic fetch costs 1 credit per page. Rendered extraction costs 5. Viewport screenshots cost 5 each and full-page screenshots cost 10.
+- **Browser time.** Headless Browser (remote CDP) costs 2 credits per minute and Cloud Browser costs 20. Each instance rounds up separately from readiness to release, including idle time. A CDP connection to Cloud Browser incurs only the Cloud rate.
+- **Managed jobs.** Standard templates cost 10 credits per task. Complex templates are quoted separately. Managed jobs reserve credits and settle on delivery. A platform failure with no agreed output releases the reservation. Included retries, internal CDP and standard rotating proxies have no additional charge.
 
-A later check of commit `ddd17ac` on 2026-11-03, still on the US route, did not pass ChatGPT. `scripts/smoke.py` still passed, so ordinary sites loaded. `chatgpt-scraper` run 1 exited 1 in about 15s with `ScrapeError` `ERR_TUNNEL_CONNECTION_FAILED`. Run 2 exited 1 in about 83s with `ScrapeError` `ACTION_FAILED`. Direct checks of chatgpt.com hit that tunnel error or a blank page with no chat UI. `EMPTY_ANSWER` did not occur. The answer-capture change did not run, so it is not live-verified.
+Monthly credits expire at the end of the billing period. See [current prices](https://www.adscrawl.net/pricing/) and [credit rules](https://docs.adscrawl.net/credits-and-limits) for details.
 
-Commit `2669477` was retested on the same US route. chatgpt.com loaded, and the guest page `https://chatgpt.com/uc/...` already showed "The capital of France is Paris." `SELECTED_SCRAPER=chatgpt-scraper` still exited 1 after about 85s with `ACTION_FAILED` from `perform_actions`, before that reply was returned. Capture was changed after that to read a reply already on the page, including a guest `/uc/` layout with no assistant role attribute.
+## Limits
 
-Commit `ef4cc2b` was retested on the US route with `ADSCRAWL_CHATGPT_COUNTRY` unset. It exited 1 after about 35s. There was no `ERR_*`, `TIMEOUT`, or `ACTION_FAILED`. `scrape_conversation` logged success, and the assertion `assert "Paris" in result` failed. The returned string was only UI chrome: `ChatGPT is AI and can make mistakes. ChatGPT New chat Images Plugins See plans and pricing Help Deep research Settings`. No new `artifacts/scrape-failures` file was written, because this was an assertion failure rather than a `ScrapeError`. Capture after that commit rejects that chrome and waits for a stable assistant reply that is not the nav, disclaimer, or composer.
-
-Commit `3f7a7b4` passed on the US route. `ADSCRAWL_DEFAULT_COUNTRY=US`, `ADSCRAWL_CONCURRENCY=1`, and `ADSCRAWL_CHATGPT_COUNTRY` was unset. `SELECTED_SCRAPER=chatgpt-scraper python scripts/live_test.py` exited 0. `chatgpt-scraper/test.py::test_scrape_conversation` passed, 1 passed in 70.17s. No `EMPTY_ANSWER`, `ACTION_FAILED`, `TIMEOUT`, or `ERR_*`.
-
-Files in `results/` are historical examples, not output from this re-run.
-The screenshot below is from the 2026-10-27 audit. The 2026-11-03 ChatGPT pass is the `3f7a7b4` live test above, not this image.
-
-![ChatGPT answer from the 2026-10-27 audit](docs/live-verification/evidence/chatgpt-answer.png)
-
-<!-- LIVE_VERIFIED_START -->
-
-Full passes recorded on 2026-10-27. Bing, Shopify, and ChatGPT were re-run on 2026-11-03; the other rows were not.
-
-| Scraper | Passed live checks |
-| --- | --- |
-| [app-store](app-store-scraper/) | 2/2 |
-| [bing](bing-scraper/) | 2/2 |
-| [chatgpt](chatgpt-scraper/) | 1/1 |
-| [fashionphile](fashionphile-scraper/) | 2/2 |
-| [idealo](idealo-scraper/) | 4/4 |
-| [imdb](imdb-scraper/) | 5/5 |
-| [imovelweb](imovelweb-scraper/) | 2/2 |
-| [reddit](reddit-scraper/) | 4/4 |
-| [rightmove](rightmove-scraper/) | 2/2 |
-| [shopify](shopify-scraper/) | 5/5 |
-| [similarweb](similarweb-scraper/) | 4/4 |
-| [ticketmaster](ticketmaster-scraper/) | 2/2 |
-| [twitter](twitter-scraper/) | 2/2 |
-| [vestiairecollective](vestiairecollective-scraper/) | 2/2 |
-| [zillow](zillow-scraper/) | 2/2 |
-
-[Scope, output counts and limitations](docs/live-verification/2026-10-27.md)
-
-<!-- LIVE_VERIFIED_END -->
-
-## How requests run
-
-The shared [transport](src/adscrawl_scrapers/runtime.py) creates browsers using
-`AsyncAdsCrawl.cdp.create`, connects Playwright over CDP, captures HTML and
-XHR/fetch responses, and closes the remote session with `cdp.close`. POST requests
-are issued from the remote browser using navigation interception. Named sessions
-reuse cookies, browser storage and the browser connection within one operation.
-
-Site modules keep their parsing and pagination logic, with explicit AdsCrawl
-country routing and Playwright actions. Air France uses the synchronous SDK.
-Google AI Mode uses `AsyncAdsCrawl.spa.extract` with configurable DOM selectors.
-The transport does not accept obsolete provider switches or retry billable
-requests automatically; individual example retry loops are documented in the code.
-
-```python
-from adscrawl_scrapers import Request, ScraperClient, run
-
-async def main():
-    async with ScraperClient() as client:
-        page = await client.fetch(Request("https://example.com", countryCode="US"))
-        print(page.selector.css("title::text").get())
-
-run(main())
-```
+- API jobs and temporary CDP sessions share one account pool across all keys. Cloud Browser has a separate pool. The client defaults to two concurrent sessions. Start with `ADSCRAWL_CONCURRENCY=1` and check active sessions and rate limits on HTTP 429.
+- The default route is US. Explicit site settings take precedence, including Bing’s GB route. Omit `countryCode` when supplying a custom proxy.
+- Login requirements, regional availability, verification pages and layout changes can affect results. Check the example inputs and use only data you have permission to access.
 
 ## Validation
 
-The 2026-11-03 re-run used the PR harness with `ADSCRAWL_DEFAULT_COUNTRY=US`,
-`ADSCRAWL_CONCURRENCY=1`, and `--reruns=0`. It is not a pass for every site.
-
-Offline on that run: `python -m pytest tests -q` was 47/47, and
-`python scripts/check_catalog.py` was 81/81. `python scripts/smoke.py` exited 0
-(rendered HTML, JSON POST, session cleanup). Live suites: Bing 2/2 on the second
-attempt (built-in GB route; first attempt 1/2), Shopify 5/5. ChatGPT's first
-re-run was 0/1 on both attempts; commit `3f7a7b4` later passed 1/1 in 70.17s.
-No other site suite was re-run. Commit `ddd17ac` was checked later the
-same day on the US route: smoke still passed, and ChatGPT failed again
-(`ERR_TUNNEL_CONNECTION_FAILED` in about 15s, then `ACTION_FAILED` in about
-83s). The answer-capture change did not run. `EMPTY_ANSWER` did not occur.
-Commit `2669477` later showed the Paris reply on the guest page and still
-failed with `ACTION_FAILED` after about 85s. Commit `ef4cc2b` then returned
-the nav and disclaimer chrome in about 35s (`scrape_conversation` logged
-success; `assert "Paris" in result` failed; no `ScrapeError`). Commit `3f7a7b4`
-then passed on the US route with `ADSCRAWL_CHATGPT_COUNTRY` unset:
-`test_scrape_conversation` passed, 1 passed in 70.17s, exit 0. No
-`EMPTY_ANSWER`, `ACTION_FAILED`, `TIMEOUT`, or `ERR_*`.
+[Offline CI](.github/workflows/offline.yml) runs on pushes and pull requests. Reproduce the tests, module audit and directory check locally without a key.
 
 ```bash
 python -m pytest tests -q
 python scripts/check_catalog.py
-export ADSCRAWL_API_KEY="your_api_key"
-export ADSCRAWL_DEFAULT_COUNTRY=US
-export ADSCRAWL_CONCURRENCY=1
-python scripts/smoke.py
-SELECTED_SCRAPER=bing-scraper python scripts/live_test.py
-SELECTED_SCRAPER=shopify-scraper python scripts/live_test.py
-SELECTED_SCRAPER=chatgpt-scraper python scripts/live_test.py
+python scripts/update_catalog.py --check
 ```
 
-ChatGPT keeps `countryCode` `US` when `ADSCRAWL_CHATGPT_COUNTRY` is unset. `ADSCRAWL_DEFAULT_COUNTRY` does not replace that explicit country. To try another route for ChatGPT only:
+To run a full site suite with credits, set the API key and run `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`. The [live workflow](.github/workflows/live.yml) runs manually for one site. Diagnostic files in `artifacts/scrape-failures/` can contain page data. Keep them private.
 
-```bash
-export ADSCRAWL_API_KEY="your_api_key"
-export ADSCRAWL_DEFAULT_COUNTRY=US
-export ADSCRAWL_CHATGPT_COUNTRY=GB
-export ADSCRAWL_CONCURRENCY=1
-SELECTED_SCRAPER=chatgpt-scraper python scripts/live_test.py
-```
-
-On `ERR_*`, `TIMEOUT`, and `ACTION_FAILED`, the run writes a redacted page URL, the page title, and a screenshot under `artifacts/scrape-failures/` (gitignored). Pytest failure text includes those three fields. Do not commit that directory.
-
-`live_test.py` sets `ADSCRAWL_DEFAULT_COUNTRY=US` when that variable is unset or
-blank. A site `countryCode` overrides it, which is why Bing still used GB.
-The command exits 2 when `SELECTED_SCRAPER` is not a catalog directory or
-`ADSCRAWL_API_KEY` is missing. A site suite that fails keeps pytest's exit code.
-`scripts/smoke.py` exits 2 with `code` `MISSING_API_KEY` when the key is missing,
-and does not open a browser. Pytest failure text includes a safe `ScrapeError`
-code such as `ERR_*`, `TIMEOUT`, or `ACTION_FAILED`.
-
-The [2026-10-27 verification note](docs/VERIFICATION.md) and the
-[live audit](docs/live-verification/2026-10-27.md) are the earlier full audit.
-They are not the 2026-11-03 re-run.
-
-CI runs the offline tests on pushes and pull requests. Live tests are available
-only through a manual workflow for one selected scraper. That workflow sets
-`ADSCRAWL_DEFAULT_COUNTRY=US` and requires the `ADSCRAWL_API_KEY` repository
-secret. There is no scheduled billable test suite.
+[Request lifecycle](docs/MIGRATION.md) · [Shared client](src/adscrawl_scrapers/runtime.py) · [Function catalog](docs/catalog.json) · [AI reference](llms.txt)
 
 ## Scrapers
 
-Each directory includes source, a runnable example, live schema tests and
-historical sample data. See [catalog.json](docs/catalog.json) for the function list.
+Each row shows the **latest published site suite** and links to its dated report. Individual checks above do not change a suite result. Partial means some tests passed. Incomplete means the run stopped before a conclusion. Data links open historical samples in `results/`. Use the report to assess live behavior.
 
-| Site | Module | Entry points |
-| --- | --- | --- |
-| [airbnb](airbnb-scraper/) | [airbnb.py](airbnb-scraper/airbnb.py) | `scrape_listings`, `scrape_properties` |
-| [airfrance](airfrance-scraper/) | [airfrance.py](airfrance-scraper/airfrance.py) | `scrape_flights` |
-| [aliexpress](aliexpress-scraper/) | [aliexpress.py](aliexpress-scraper/aliexpress.py) | `scrape_search`, `scrape_product`, `scrape_product_reviews`, `find_aliexpress_products` |
-| [allegro](allegro-scraper/) | [allegro.py](allegro-scraper/allegro.py) | `scrape_search`, `scrape_product` |
-| [amazon](amazon-scraper/) | [amazon.py](amazon-scraper/amazon.py) | `scrape_search`, `scrape_reviews`, `scrape_product` |
-| [app-store](app-store-scraper/) | [app_store.py](app-store-scraper/app_store.py) | `scrape_app_metadata`, `scrape_reviews` |
-| [autoscout24](autoscout24-scraper/) | [autoscout24.py](autoscout24-scraper/autoscout24.py) | `scrape_listings`, `scrape_car_details` |
-| [bestbuy](bestbuy-scraper/) | [bestbuy.py](bestbuy-scraper/bestbuy.py) | `scrape_sitemaps`, `scrape_products`, `search_products_data`, `scrape_search`, `scrape_reviews` |
-| [bing](bing-scraper/) | [bing.py](bing-scraper/bing.py) | `scrape_search`, `scrape_keywords` |
-| [bookingcom](bookingcom-scraper/) | [bookingcom.py](bookingcom-scraper/bookingcom.py) | `search_location_suggestions`, `scrape_search`, `scrape_hotel`, `scrape_hotel_reviews` |
-| [capterra](capterra-scraper/) | [capterra.py](capterra-scraper/capterra.py) | `scrape_category`, `scrape_reviews` |
-| [chatgpt](chatgpt-scraper/) | [chatgpt.py](chatgpt-scraper/chatgpt.py) | `scrape_conversation` |
-| [crunchbase](crunchbase-scraper/) | [crunchbase.py](crunchbase-scraper/crunchbase.py) | `scrape_company`, `scrape_person`, `discover_target` |
-| [dhl](dhl-scraper/) | [dhl.py](dhl-scraper/dhl.py) | `scrape_tracking` |
-| [digikey](digikey-scraper/) | [digikey.py](digikey-scraper/digikey.py) | `scrape_products`, `scrape_category`, `scrape_search` |
-| [domaincom](domaincom-scraper/) | [domaincom.py](domaincom-scraper/domaincom.py) | `scrape_properties`, `scrape_search` |
-| [ebay](ebay-scraper/) | [ebay.py](ebay-scraper/ebay.py) | `scrape_product`, `scrape_product_variants`, `scrape_search` |
-| [emirates](emirates-scraper/) | [emirates.py](emirates-scraper/emirates.py) | `scrape_flights` |
-| [etsy](etsy-scraper/) | [etsy.py](etsy-scraper/etsy.py) | `scrape_search`, `scrape_product`, `scrape_shop` |
-| [expedia](expedia-scraper/) | [expedia.py](expedia-scraper/expedia.py) | `scrape_hotel_search`, `scrape_flight_search` |
-| [facebook](facebook-scraper/) | [facebook.py](facebook-scraper/facebook.py) | `scrape_facebook_events`, `scrape_marketplace_listings`, `scrape_facebook_page`, `scrape_group_posts` |
-| [fashionphile](fashionphile-scraper/) | [fashionphile.py](fashionphile-scraper/fashionphile.py) | `scrape_products`, `scrape_search` |
-| [g2](g2-scraper/) | [g2.py](g2-scraper/g2.py) | `scrape_search`, `scrape_reviews`, `scrape_alternatives` |
-| [glassdoor](glassdoor-scraper/) | [glassdoor.py](glassdoor-scraper/glassdoor.py) | `scrape_jobs`, `scrape_reviews`, `scrape_salaries`, `find_companies` |
-| [goat](goat-scraper/) | [goat.py](goat-scraper/goat.py) | `find_hidden_data`, `scrape_products`, `scrape_search` |
-| [goibibo](goibibo-scraper/) | [goibibo.py](goibibo-scraper/goibibo.py) | `scrape_hotel_search`, `scrape_flight_search` |
-| [goodreads](goodreads-scraper/) | [goodreads.py](goodreads-scraper/goodreads.py) | `scrape_book`, `scrape_list`, `scrape_reviews`, `scrape_search` |
-| [google-flights](google-flights-scraper/) | [google_flights.py](google-flights-scraper/google_flights.py) | `scrape_flights`, `scrape_price_insights` |
-| [google-jobs](google-jobs-scraper/) | [google_jobs.py](google-jobs-scraper/google_jobs.py) | `scrape_jobs` |
-| [google-play](google-play-scraper/) | [google_play.py](google-play-scraper/google_play.py) | `scrape_apps`, `scrape_reviews`, `scrape_search` |
-| [google](google-scraper/) | [google.py](google-scraper/google.py) | `scrape_google_map_places`, `find_google_map_places`, `scrape_keywords`, `scrape_serp`, `scrape_ai_mode` |
-| [homegate](homegate-scraper/) | [homegate.py](homegate-scraper/homegate.py) | `scrape_properties`, `scrape_search` |
-| [idealista](idealista-scraper/) | [idealista.py](idealista-scraper/idealista.py) | `scrape_provinces`, `scrape_properties`, `crawl_search`, `scrape_search` |
-| [idealo](idealo-scraper/) | [idealo.py](idealo-scraper/idealo.py) | `scrape_with_retry`, `scrape_products`, `scrape_search`, `scrape_manufacturer`, `scrape_price_history` |
-| [imdb](imdb-scraper/) | [imdb.py](imdb-scraper/imdb.py) | `scrape_titles`, `scrape_reviews`, `scrape_search`, `scrape_chart`, `scrape_person` |
-| [immobilienscout24](immobilienscout24-scraper/) | [immobilienscout24.py](immobilienscout24-scraper/immobilienscout24.py) | `find_json_objects`, `scrape_search`, `scrape_properties` |
-| [immoscout24](immoscout24-scraper/) | [immoscout24.py](immoscout24-scraper/immoscout24.py) | `scrape_properties`, `scrape_search` |
-| [immowelt](immowelt-scraper/) | [immowelt.py](immowelt-scraper/immowelt.py) | `scrape_properties`, `find_json_objects`, `scrape_search` |
-| [imovelweb](imovelweb-scraper/) | [imovelweb.py](imovelweb-scraper/imovelweb.py) | `scrape_properties`, `scrape_search` |
-| [indeed](indeed-scraper/) | [indeed.py](indeed-scraper/indeed.py) | `scrape_search`, `scrape_jobs` |
-| [instagram](instagram-scraper/) | [instagram.py](instagram-scraper/instagram.py) | `scrape_user`, `scrape_post`, `scrape_user_posts`, `scrape_post_comments` |
-| [kayak](kayak-scraper/) | [kayak.py](kayak-scraper/kayak.py) | `scrape_flights` |
-| [leboncoin](leboncoin-scraper/) | [leboncoin.py](leboncoin-scraper/leboncoin.py) | `scrape_search`, `scrape_ad` |
-| [linkedin](linkedin-scraper/) | [linkedin.py](linkedin-scraper/linkedin.py) | `scrape_profile`, `scrape_company`, `scrape_job_search`, `scrape_jobs`, `scrape_articles` |
-| [loopnet](loopnet-scraper/) | [loopnet.py](loopnet-scraper/loopnet.py) | `scrape_listings`, `scrape_search` |
-| [lowes](lowes-scraper/) | [lowes.py](lowes-scraper/lowes.py) | `scrape_products`, `scrape_search`, `scrape_store_locations` |
-| [maersk](maersk-scraper/) | [maersk.py](maersk-scraper/maersk.py) | `scrape_schedule_search`, `scrape_tracking` |
-| [marriott](marriott-scraper/) | [marriott.py](marriott-scraper/marriott.py) | `scrape_search`, `scrape_hotels` |
-| [mouser](mouser-scraper/) | [mouser.py](mouser-scraper/mouser.py) | `scrape_product`, `scrape_search` |
-| [naver](naver-scraper/) | [naver.py](naver-scraper/naver.py) | `scrape_web_search`, `scrape_image_search`, `scrape_blog_post`, `scrape_news_article` |
-| [nordstorm](nordstorm-scraper/) | [nordstorm.py](nordstorm-scraper/nordstorm.py) | `find_hidden_data`, `scrape_products`, `scrape_search` |
-| [perplexity](perplexity-scraper/) | [perplexity.py](perplexity-scraper/perplexity.py) | `scrape_answer` |
-| [pinterest](pinterest-scraper/) | [pinterest.py](pinterest-scraper/pinterest.py) | `scrape_search`, `scrape_board`, `scrape_profile`, `scrape_pin` |
-| [realestatecom](realestatecom-scraper/) | [realestate.py](realestatecom-scraper/realestate.py) | `scrape_properties`, `scrape_search` |
-| [realtorcom](realtorcom-scraper/) | [realtorcom.py](realtorcom-scraper/realtorcom.py) | `scrape_property`, `scrape_search`, `scrape_feed` |
-| [reddit](reddit-scraper/) | [reddit.py](reddit-scraper/reddit.py) | `scrape_paginated`, `scrape_subreddit`, `scrape_post_comments`, `scrape_post`, `scrape_user_posts`, `scrape_user_comments` |
-| [redfin](redfin-scraper/) | [redfin.py](redfin-scraper/redfin.py) | `scrape_search`, `scrape_property_for_sale`, `scrape_property_for_rent` |
-| [rightmove](rightmove-scraper/) | [rightmove.py](rightmove-scraper/rightmove.py) | `find_json_objects`, `scrape_properties`, `find_locations`, `scrape_search` |
-| [rs-online](rs-online-scraper/) | [rs_online.py](rs-online-scraper/rs_online.py) | `scrape_products`, `scrape_category`, `scrape_search` |
-| [seloger](seloger-scraper/) | [seloger.py](seloger-scraper/seloger.py) | `scrape_search`, `scrape_property` |
-| [shopify](shopify-scraper/) | [shopify.py](shopify-scraper/shopify.py) | `classify_catalog_response`, `scrape_catalog`, `scrape_collection`, `scrape_product_pages`, `scrape_product_urls` |
-| [similarweb](similarweb-scraper/) | [similarweb.py](similarweb-scraper/similarweb.py) | `scrape_website`, `scrape_website_compare`, `scrape_sitemaps`, `scrape_trendings` |
-| [skyscanner](skyscanner-scraper/) | [skyscanner.py](skyscanner-scraper/skyscanner.py) | `scrape_flights` |
-| [stockx](stockx-scraper/) | [stockx.py](stockx-scraper/stockx.py) | `scrape_product`, `scrape_search` |
-| [target](target-scraper/) | [target.py](target-scraper/target.py) | `scrape_product`, `scrape_availability`, `scrape_store_locations_sitemap`, `scrape_store_locations`, `scrape_search` |
-| [threads](threads-scraper/) | [threads.py](threads-scraper/threads.py) | `scrape_thread`, `scrape_profile` |
-| [ticketmaster](ticketmaster-scraper/) | [ticketmaster.py](ticketmaster-scraper/ticketmaster.py) | `scrape_artist`, `scrape_discovery` |
-| [tiktok](tiktok-scraper/) | [tiktok.py](tiktok-scraper/tiktok.py) | `scrape_posts`, `scrape_comments`, `scrape_profiles`, `scrape_search`, `scrape_channel` |
-| [tripadvisor](tripadvisor-scraper/) | [tripadvisor.py](tripadvisor-scraper/tripadvisor.py) | `scrape_location_data`, `scrape_search`, `scrape_hotel` |
-| [trustpilot](trustpilot-scraper/) | [trustpilot.py](trustpilot-scraper/trustpilot.py) | `scrape_company`, `scrape_search`, `scrape_reviews` |
-| [twitter](twitter-scraper/) | [twitter.py](twitter-scraper/twitter.py) | `scrape_tweet`, `scrape_profile` |
-| [vestiairecollective](vestiairecollective-scraper/) | [vestiairecollective.py](vestiairecollective-scraper/vestiairecollective.py) | `find_hidden_data`, `scrape_products`, `scrape_search` |
-| [walmart](walmart-scraper/) | [walmart.py](walmart-scraper/walmart.py) | `scrape_products`, `scrape_search` |
-| [wellfound](wellfound-scraper/) | [wellfound.py](wellfound-scraper/wellfound.py) | `scrape_search`, `scrape_companies` |
-| [yellowpages](yellowpages-scraper/) | [yellowpages.py](yellowpages-scraper/yellowpages.py) | `scrape_search`, `scrape_pages` |
-| [yelp](yelp-scraper/) | [yelp.py](yelp-scraper/yelp.py) | `scrape_pages`, `scrape_reviews`, `scrape_search` |
-| [youtube](youtube-scraper/) | [youtube.py](youtube-scraper/youtube.py) | `scrape_video`, `scrape_comments`, `scrape_channel`, `scrape_channel_videos`, `scrape_search`, `scrape_shorts`, `find_value`, `find_transcript_items`, `scrape_transcript` |
-| [zillow](zillow-scraper/) | [zillow.py](zillow-scraper/zillow.py) | `scrape_search`, `scrape_properties` |
-| [zoominfo](zoominfo-scraper/) | [zoominfo.py](zoominfo-scraper/zoominfo.py) | `scrape_comapnies`, `scrape_directory`, `scrape_faqs` |
-| [zoopla](zoopla-scraper/) | [zoopla.py](zoopla-scraper/zoopla.py) | `scrape_properties`, `scrape_search` |
-| [zoro](zoro-scraper/) | [zoro.py](zoro-scraper/zoro.py) | `scrape_product`, `scrape_search_listing` |
+<!-- CATALOG:START -->
 
----
+**19 Passed · 15 Partial · 3 Incomplete · 1 Skipped · 43 Failed**
 
-Licensed under [OSL-3.0](LICENSE). See [notices](NOTICE).
+| Site | Data | Code | Site suite | Report date |
+| --- | --- | --- | --- | --- |
+| [App Store](app-store-scraper/) | [Apps and reviews](app-store-scraper/results/) | [Source](app-store-scraper/app_store.py) · [Run](app-store-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Bing](bing-scraper/) | [Web search and keywords](bing-scraper/results/) | [Source](bing-scraper/bing.py) · [Run](bing-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [ChatGPT](chatgpt-scraper/) | [Conversations](chatgpt-scraper/results/) | [Source](chatgpt-scraper/chatgpt.py) · [Run](chatgpt-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [Crunchbase](crunchbase-scraper/) | [Companies and people](crunchbase-scraper/results/) | [Source](crunchbase-scraper/crunchbase.py) · [Run](crunchbase-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [FASHIONPHILE](fashionphile-scraper/) | [Products](fashionphile-scraper/results/) | [Source](fashionphile-scraper/fashionphile.py) · [Run](fashionphile-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Google Flights](google-flights-scraper/) | [Flights and price trends](google-flights-scraper/results/) | [Source](google-flights-scraper/google_flights.py) · [Run](google-flights-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google Play](google-play-scraper/) | [Apps and reviews](google-play-scraper/results/) | [Source](google-play-scraper/google_play.py) · [Run](google-play-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [idealo](idealo-scraper/) | [Products and price history](idealo-scraper/results/) | [Source](idealo-scraper/idealo.py) · [Run](idealo-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [IMDb](imdb-scraper/) | [Titles, people and reviews](imdb-scraper/results/) | [Source](imdb-scraper/imdb.py) · [Run](imdb-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Imovelweb](imovelweb-scraper/) | [Property listings](imovelweb-scraper/results/) | [Source](imovelweb-scraper/imovelweb.py) · [Run](imovelweb-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Maersk](maersk-scraper/) | [Schedules and tracking](maersk-scraper/results/) | [Source](maersk-scraper/maersk.py) · [Run](maersk-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Reddit](reddit-scraper/) | [Posts and comments](reddit-scraper/results/) | [Source](reddit-scraper/reddit.py) · [Run](reddit-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Rightmove](rightmove-scraper/) | [Properties and locations](rightmove-scraper/results/) | [Source](rightmove-scraper/rightmove.py) · [Run](rightmove-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Shopify](shopify-scraper/) | [Products and collections](shopify-scraper/results/) | [Source](shopify-scraper/shopify.py) · [Run](shopify-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-11-03](docs/live-verification/2026-11-03.md) |
+| [Similarweb](similarweb-scraper/) | [Website metrics and trends](similarweb-scraper/results/) | [Source](similarweb-scraper/similarweb.py) · [Run](similarweb-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Ticketmaster](ticketmaster-scraper/) | [Artists and events](ticketmaster-scraper/results/) | [Source](ticketmaster-scraper/ticketmaster.py) · [Run](ticketmaster-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Vestiaire Collective](vestiairecollective-scraper/) | [Products](vestiairecollective-scraper/results/) | [Source](vestiairecollective-scraper/vestiairecollective.py) · [Run](vestiairecollective-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [X (Twitter)](twitter-scraper/) | [Posts and profiles](twitter-scraper/results/) | [Source](twitter-scraper/twitter.py) · [Run](twitter-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [Zillow](zillow-scraper/) | [Property listings](zillow-scraper/results/) | [Source](zillow-scraper/zillow.py) · [Run](zillow-scraper/run.py) | ![Passed](docs/assets/passed.svg) | [2026-10-27](docs/live-verification/2026-10-27.md) |
+| [AliExpress](aliexpress-scraper/) | [Products and reviews](aliexpress-scraper/results/) | [Source](aliexpress-scraper/aliexpress.py) · [Run](aliexpress-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Amazon](amazon-scraper/) | [Products and reviews](amazon-scraper/results/) | [Source](amazon-scraper/amazon.py) · [Run](amazon-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Best Buy](bestbuy-scraper/) | [Products and reviews](bestbuy-scraper/results/) | [Source](bestbuy-scraper/bestbuy.py) · [Run](bestbuy-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [eBay](ebay-scraper/) | [Products and variants](ebay-scraper/results/) | [Source](ebay-scraper/ebay.py) · [Run](ebay-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Facebook](facebook-scraper/) | [Events and public posts](facebook-scraper/results/) | [Source](facebook-scraper/facebook.py) · [Run](facebook-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Glassdoor](glassdoor-scraper/) | [Jobs, salaries and reviews](glassdoor-scraper/results/) | [Source](glassdoor-scraper/glassdoor.py) · [Run](glassdoor-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Goodreads](goodreads-scraper/) | [Books and reviews](goodreads-scraper/results/) | [Source](goodreads-scraper/goodreads.py) · [Run](goodreads-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Indeed](indeed-scraper/) | [Job listings](indeed-scraper/results/) | [Source](indeed-scraper/indeed.py) · [Run](indeed-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [NAVER](naver-scraper/) | [Search, blogs and news](naver-scraper/results/) | [Source](naver-scraper/naver.py) · [Run](naver-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Pinterest](pinterest-scraper/) | [Pins, boards and profiles](pinterest-scraper/results/) | [Source](pinterest-scraper/pinterest.py) · [Run](pinterest-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Redfin](redfin-scraper/) | [Sale and rental listings](redfin-scraper/results/) | [Source](redfin-scraper/redfin.py) · [Run](redfin-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Target](target-scraper/) | [Products, stock and stores](target-scraper/results/) | [Source](target-scraper/target.py) · [Run](target-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Threads](threads-scraper/) | [Threads and profiles](threads-scraper/results/) | [Source](threads-scraper/threads.py) · [Run](threads-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [TikTok](tiktok-scraper/) | [Videos, profiles and comments](tiktok-scraper/results/) | [Source](tiktok-scraper/tiktok.py) · [Run](tiktok-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Zoopla](zoopla-scraper/) | [Property listings](zoopla-scraper/results/) | [Source](zoopla-scraper/zoopla.py) · [Run](zoopla-scraper/run.py) | ![Partial](docs/assets/partial.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Airbnb](airbnb-scraper/) | [Rental listings](airbnb-scraper/results/) | [Source](airbnb-scraper/airbnb.py) · [Run](airbnb-scraper/run.py) | ![Incomplete](docs/assets/incomplete.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [GOAT](goat-scraper/) | [Products](goat-scraper/results/) | [Source](goat-scraper/goat.py) · [Run](goat-scraper/run.py) | ![Incomplete](docs/assets/incomplete.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Perplexity](perplexity-scraper/) | [Answers](perplexity-scraper/results/) | [Source](perplexity-scraper/perplexity.py) · [Run](perplexity-scraper/run.py) | ![Incomplete](docs/assets/incomplete.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [DHL](dhl-scraper/) | [Shipment tracking](dhl-scraper/results/) | [Source](dhl-scraper/dhl.py) · [Run](dhl-scraper/run.py) | ![Skipped](docs/assets/skipped_by_user.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Air France](airfrance-scraper/) | [Flights](airfrance-scraper/results/) | [Source](airfrance-scraper/airfrance.py) · [Run](airfrance-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Allegro](allegro-scraper/) | [Products](allegro-scraper/results/) | [Source](allegro-scraper/allegro.py) · [Run](allegro-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [AutoScout24](autoscout24-scraper/) | [Vehicle listings](autoscout24-scraper/results/) | [Source](autoscout24-scraper/autoscout24.py) · [Run](autoscout24-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Booking.com](bookingcom-scraper/) | [Hotels and reviews](bookingcom-scraper/results/) | [Source](bookingcom-scraper/bookingcom.py) · [Run](bookingcom-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Capterra](capterra-scraper/) | [Software and reviews](capterra-scraper/results/) | [Source](capterra-scraper/capterra.py) · [Run](capterra-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [DigiKey](digikey-scraper/) | [Parts and categories](digikey-scraper/results/) | [Source](digikey-scraper/digikey.py) · [Run](digikey-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Domain.com.au](domaincom-scraper/) | [Property listings](domaincom-scraper/results/) | [Source](domaincom-scraper/domaincom.py) · [Run](domaincom-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Emirates](emirates-scraper/) | [Flights](emirates-scraper/results/) | [Source](emirates-scraper/emirates.py) · [Run](emirates-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Etsy](etsy-scraper/) | [Products and shops](etsy-scraper/results/) | [Source](etsy-scraper/etsy.py) · [Run](etsy-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Expedia](expedia-scraper/) | [Hotels and flights](expedia-scraper/results/) | [Source](expedia-scraper/expedia.py) · [Run](expedia-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [G2](g2-scraper/) | [Software and reviews](g2-scraper/results/) | [Source](g2-scraper/g2.py) · [Run](g2-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Goibibo](goibibo-scraper/) | [Hotels and flights](goibibo-scraper/results/) | [Source](goibibo-scraper/goibibo.py) · [Run](goibibo-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google](google-scraper/) | [Search, Maps and AI Mode](google-scraper/results/) | [Source](google-scraper/google.py) · [Run](google-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Google Jobs](google-jobs-scraper/) | [Job listings](google-jobs-scraper/results/) | [Source](google-jobs-scraper/google_jobs.py) · [Run](google-jobs-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Homegate](homegate-scraper/) | [Property listings](homegate-scraper/results/) | [Source](homegate-scraper/homegate.py) · [Run](homegate-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [idealista](idealista-scraper/) | [Property listings](idealista-scraper/results/) | [Source](idealista-scraper/idealista.py) · [Run](idealista-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ImmobilienScout24](immobilienscout24-scraper/) | [Property listings](immobilienscout24-scraper/results/) | [Source](immobilienscout24-scraper/immobilienscout24.py) · [Run](immobilienscout24-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ImmoScout24](immoscout24-scraper/) | [Property listings](immoscout24-scraper/results/) | [Source](immoscout24-scraper/immoscout24.py) · [Run](immoscout24-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Immowelt](immowelt-scraper/) | [Property listings](immowelt-scraper/results/) | [Source](immowelt-scraper/immowelt.py) · [Run](immowelt-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Instagram](instagram-scraper/) | [Profiles, posts and comments](instagram-scraper/results/) | [Source](instagram-scraper/instagram.py) · [Run](instagram-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [KAYAK](kayak-scraper/) | [Flights](kayak-scraper/results/) | [Source](kayak-scraper/kayak.py) · [Run](kayak-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [leboncoin](leboncoin-scraper/) | [Classified ads](leboncoin-scraper/results/) | [Source](leboncoin-scraper/leboncoin.py) · [Run](leboncoin-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [LinkedIn](linkedin-scraper/) | [Companies, jobs and articles](linkedin-scraper/results/) | [Source](linkedin-scraper/linkedin.py) · [Run](linkedin-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [LoopNet](loopnet-scraper/) | [Commercial real estate](loopnet-scraper/results/) | [Source](loopnet-scraper/loopnet.py) · [Run](loopnet-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Lowe’s](lowes-scraper/) | [Products and stores](lowes-scraper/results/) | [Source](lowes-scraper/lowes.py) · [Run](lowes-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Marriott](marriott-scraper/) | [Hotels](marriott-scraper/results/) | [Source](marriott-scraper/marriott.py) · [Run](marriott-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Mouser](mouser-scraper/) | [Electronic components](mouser-scraper/results/) | [Source](mouser-scraper/mouser.py) · [Run](mouser-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Nordstrom](nordstorm-scraper/) | [Products](nordstorm-scraper/results/) | [Source](nordstorm-scraper/nordstorm.py) · [Run](nordstorm-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [realestate.com.au](realestatecom-scraper/) | [Property listings](realestatecom-scraper/results/) | [Source](realestatecom-scraper/realestate.py) · [Run](realestatecom-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Realtor.com](realtorcom-scraper/) | [Property listings](realtorcom-scraper/results/) | [Source](realtorcom-scraper/realtorcom.py) · [Run](realtorcom-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [RS Online](rs-online-scraper/) | [Parts and categories](rs-online-scraper/results/) | [Source](rs-online-scraper/rs_online.py) · [Run](rs-online-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [SeLoger](seloger-scraper/) | [Property listings](seloger-scraper/results/) | [Source](seloger-scraper/seloger.py) · [Run](seloger-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Skyscanner](skyscanner-scraper/) | [Flights](skyscanner-scraper/results/) | [Source](skyscanner-scraper/skyscanner.py) · [Run](skyscanner-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [StockX](stockx-scraper/) | [Products](stockx-scraper/results/) | [Source](stockx-scraper/stockx.py) · [Run](stockx-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Tripadvisor](tripadvisor-scraper/) | [Hotels and destinations](tripadvisor-scraper/results/) | [Source](tripadvisor-scraper/tripadvisor.py) · [Run](tripadvisor-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Trustpilot](trustpilot-scraper/) | [Companies and reviews](trustpilot-scraper/results/) | [Source](trustpilot-scraper/trustpilot.py) · [Run](trustpilot-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Walmart](walmart-scraper/) | [Products](walmart-scraper/results/) | [Source](walmart-scraper/walmart.py) · [Run](walmart-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Wellfound](wellfound-scraper/) | [Companies](wellfound-scraper/results/) | [Source](wellfound-scraper/wellfound.py) · [Run](wellfound-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Yellow Pages](yellowpages-scraper/) | [Business listings](yellowpages-scraper/results/) | [Source](yellowpages-scraper/yellowpages.py) · [Run](yellowpages-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Yelp](yelp-scraper/) | [Businesses and reviews](yelp-scraper/results/) | [Source](yelp-scraper/yelp.py) · [Run](yelp-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [YouTube](youtube-scraper/) | [Videos, channels and transcripts](youtube-scraper/results/) | [Source](youtube-scraper/youtube.py) · [Run](youtube-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [ZoomInfo](zoominfo-scraper/) | [Companies and FAQs](zoominfo-scraper/results/) | [Source](zoominfo-scraper/zoominfo.py) · [Run](zoominfo-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+| [Zoro](zoro-scraper/) | [Products](zoro-scraper/results/) | [Source](zoro-scraper/zoro.py) · [Run](zoro-scraper/run.py) | ![Failed](docs/assets/failed.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
+
+<!-- CATALOG:END -->
+
+To add a site, include its module, `run.py`, tests and `results/`, register its functions and labels in [catalog.json](docs/catalog.json), then run `python scripts/update_catalog.py`. This refreshes both language editions and `llms.txt`.

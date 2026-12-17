@@ -16,9 +16,9 @@ cd app-store-scraper
 python run.py
 ```
 
-Remote browsers are created through `AsyncAdsCrawl.cdp.create` (Air France uses
-`AdsCrawl.cdp.create`). Playwright controls the returned CDP connection. You do
-not need to download or launch a local Chromium browser.
+The iTunes lookup and review requests use a remote browser. If session creation
+returns HTTP 404, metadata falls back to the Apps website via the AdsCrawl HTML
+API. The page only supplies a subset of the lookup fields. Reviews still need CDP.
 
 ## Entry points
 
@@ -34,10 +34,10 @@ To run this site's **live** tests (uses AdsCrawl credits):
 python -m pytest app-store-scraper/test.py -v
 ```
 
-This site has been migrated at source level. Live website behavior is **not yet
-verified** with AdsCrawl. Websites can change selectors, require sign-in, or
-reject a browser session. Historical files in `results/` are upstream examples,
-not outputs from a verified AdsCrawl run. Review URLs and dates in `run.py` first.
+The [December 17 metadata check](../docs/live-verification/2026-12-17.md) returned
+ChatGPT on the US route via the HTML API. It did not test reviews. The
+[October 27 suite](../docs/live-verification/2026-10-27.md) covered both operations.
+Files in `results/` are historical examples.
 
 ## Source and license
 

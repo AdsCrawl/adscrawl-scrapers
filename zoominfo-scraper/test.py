@@ -76,7 +76,7 @@ faq_schema = {
 
 @pytest.mark.asyncio
 async def test_company_scraping():
-    companies_data = await zoominfo.scrape_comapnies(
+    companies_data = await zoominfo.scrape_companies(
         urls=[
             "https://www.zoominfo.com/c/tesla-inc/104333869",
             "https://www.zoominfo.com/c/microsoft/24904409",

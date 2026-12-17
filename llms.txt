@@ -1,23 +1,28 @@
 # AdsCrawl Scrapers
 
 Repository: https://github.com/AdsCrawl/adscrawl-scrapers
-License: OSL-3.0; see NOTICE for upstream attribution.
+License: OSL-3.0. See NOTICE for attribution.
 Pricing and included credits: https://github.com/AdsCrawl/adscrawl-scrapers#pricing
 Browser and site limits: https://github.com/AdsCrawl/adscrawl-scrapers#limits
 Quick start (one US App Store listing): https://github.com/AdsCrawl/adscrawl-scrapers#quick-start
-Install from root: python -m pip install -e ".[dev]"
+Python 3.10+, AdsCrawl SDK 0.2.x. Install from root: python -m pip install -e ".[dev]"
 Credentials: ADSCRAWL_API_KEY (never print or commit it).
-Offline checks: python -m pytest tests -q; python scripts/check_catalog.py
+Offline checks: python -m pytest tests -q and python scripts/check_catalog.py
 Live tests: python -m pytest <site>-scraper/test.py -v (consumes credits).
 Historical results are upstream examples, not verified AdsCrawl output.
 Use adscrawl_scrapers.Request and ScraperClient for HTML, JSON and network data.
 Remote traffic must go through the AdsCrawl SDK, never a local requests client.
 Decorate async site operations with managed to close named remote sessions.
-Unknown request options must raise errors. Dated live results: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-10-27.md
+Unknown request options must raise errors. Full site audit: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-10-27.md
 Latest failure retest (November 11, 2026): https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-11-11.md
 Machine-readable retest evidence: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-11-11.json
 DHL was skipped at the user's request. A passing offline test is not proof of live availability.
-November 11 scope: 66 previously failed/partial sites; 4 full passes, 15 partial passes, 43 failures, 3 incomplete, 1 skipped. The previous 15 full passes were not retested.
+November 11 scope: 66 previously failed/partial sites, 4 full passes, 15 partial passes, 43 failures, 3 incomplete, 1 skipped. The previous 15 full passes were not retested.
+Targeted US checks (December 17, 2026): App Store metadata and Google Play search and app metadata passed via HTML after CDP creation returned 404. Reviews were outside this check.
+Evidence: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-12-17.json
+Catalog with dated site suites: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/catalog.json
+
+## Site entry points
 
 - airbnb-scraper/airbnb.py: scrape_listings, scrape_properties
 - airfrance-scraper/airfrance.py: scrape_flights
@@ -97,6 +102,6 @@ November 11 scope: 66 previously failed/partial sites; 4 full passes, 15 partial
 - yelp-scraper/yelp.py: scrape_pages, scrape_reviews, scrape_search
 - youtube-scraper/youtube.py: scrape_video, scrape_comments, scrape_channel, scrape_channel_videos, scrape_search, scrape_shorts, find_value, find_transcript_items, scrape_transcript
 - zillow-scraper/zillow.py: scrape_search, scrape_properties
-- zoominfo-scraper/zoominfo.py: scrape_comapnies, scrape_directory, scrape_faqs
+- zoominfo-scraper/zoominfo.py: scrape_companies, scrape_directory, scrape_faqs
 - zoopla-scraper/zoopla.py: scrape_properties, scrape_search
 - zoro-scraper/zoro.py: scrape_product, scrape_search_listing

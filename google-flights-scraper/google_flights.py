@@ -87,7 +87,7 @@ class FlightResult(TypedDict):
     duration: Optional[str]
     stops: int
     layovers: List[Layover]
-    price: Optional[int]
+    price: Optional[str]
     currency: str
     cabin_class: Optional[str]
     plane_model: Optional[str]
@@ -191,7 +191,7 @@ def _parse_layovers(panel) -> List[Layover]:
     layovers: List[Layover] = []
     for el in panel.css("div.tvtJdb"):
         text = " ".join(el.css("::text").getall())
-        code = re.search(r"\(([A-Z]{3})\)", text)
+        code = re.search(r"\(([A-Z]{3})\)", text) or re.search(r"from ([A-Z]{3}) to [A-Z]{3}", text)
         if code:
             layovers.append(Layover(airport=code.group(1), duration=text))
     return layovers
@@ -321,7 +321,7 @@ def parse_flights(
             "span[aria-label^='Arrival time']::text"
         ).get()
 
-        price = _find(r"From (\d[\d,]*) \w+ dollars", label) or "0"
+        price = _find(r"From (\d[\d,]*) ", label)
         duration_label = (
             card.css("div[aria-label^='Total duration']::attr(aria-label)").get() or ""
         )
@@ -359,12 +359,14 @@ def parse_price_insights(response: Response) -> Optional[PriceInsights]:
     high = _parse_price_amount(sel.css("div.s2lHq div.JBTUR.XYlWVb::text").get() or "")
     savings = sel.css("div.ohJ41d.Px6wAd.eoY5cb span.pug83b::text").get()
 
-    calendar_grid_entries: List[CalendarPriceEntry] = []
+    by_dates = {}
     for xhr in response.network:
         # some background calls are recorded without a body (None)
         body = ((xhr.get("response") or {}).get("body") or "").strip()
         if body and "GetCalendarGrid" in xhr.get("url", ""):
-            calendar_grid_entries.extend(_parse_calendar_response(body))
+            for entry in _parse_calendar_response(body):
+                by_dates.setdefault((entry["depart"], entry["ret"]), entry)
+    calendar_grid_entries = list(by_dates.values())
 
     if not any([booking_window, current_level, low, high, savings]):
         if calendar_grid_entries:

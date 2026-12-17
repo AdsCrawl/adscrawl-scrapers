@@ -43,6 +43,8 @@ async def test_app_scraping():
     metadata = await app_store.scrape_app_metadata("6448311069")
     validator = Validator(app_schema, allow_unknown=True)
     validate_or_fail(metadata, validator)
+    assert metadata["appId"] == "6448311069"
+    assert "ChatGPT" in metadata["title"]
 
 
 @pytest.mark.asyncio

@@ -22,7 +22,7 @@ not need to download or launch a local Chromium browser.
 
 ## Entry points
 
-- `scrape_comapnies`
+- `scrape_companies`
 - `scrape_directory`
 - `scrape_faqs`
 

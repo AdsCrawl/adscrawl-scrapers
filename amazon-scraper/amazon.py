@@ -56,12 +56,12 @@ def parse_search(result: Response) -> List[ProductPreview]:
         url = urljoin(result.url, box.css("div>a::attr(href)").get()).split("?")[0]
         if "/slredirect/" in url:  # skip ads etc.
             continue
-        rating = box.xpath("//div[@data-cy='reviews-block']//a[contains(@aria-label, 'out of')]/@aria-label").re_first(r"(\d+\.*\d*) out")
-        rating_count = box.xpath("//div[@data-cy='reviews-block']//a[contains(@aria-label, 'ratings')]/@aria-label").get()
+        rating = box.xpath(".//div[@data-cy='reviews-block']//a[contains(@aria-label, 'out of')]/@aria-label").re_first(r"(\d+\.*\d*) out")
+        rating_count = box.xpath(".//div[@data-cy='reviews-block']//a[contains(@aria-label, 'ratings')]/@aria-label").get()
         previews.append(
             {
                 "url": url,
-                "title": box.css("div>a>h2::attr(aria-label)").get(),
+                "title": box.css("div>a>h2::attr(aria-label)").get("").removeprefix("Sponsored Ad - ") or None,
                 # big price text is discounted price
                 "price": box.css(".a-price[data-a-size=xl] .a-offscreen::text").get(),
                 # the struck-through list price next to it is the "real" price

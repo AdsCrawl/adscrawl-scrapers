@@ -250,6 +250,10 @@ class _Session:
         }))
         try:
             self.info = await asyncio.shield(creation)
+        except AdsCrawlAPIError as error:
+            # This is the session endpoint, before navigation to the target site.
+            code = "CDP_UNAVAILABLE" if error.status == 404 else str(error.code or "API_ERROR")
+            raise ScrapeError(f"AdsCrawl CDP creation returned HTTP {error.status}", code=code) from None
         except asyncio.CancelledError:
             self.info = await creation
             await _finish(self.close())

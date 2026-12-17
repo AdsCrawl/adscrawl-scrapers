@@ -3,6 +3,8 @@ AdsCrawl Scrapers — Attribution Notice
 Adapted by AdsCrawl <support@adscrawl.net>, 2026.
 Original project: https://github.com/scrapfly/scrapfly-scrapers
 Source revision: f8db50104853ca8db0d1c4685c616e8107751fd4
+Selected parser and pagination updates adapted through revision
+65b97e6c54e716cd0120ff90144bc97a6870acb7.
 Original code and sample outputs: Scrapfly and the upstream contributors.
 Original project metadata, including author and license notices from each
 subproject, is preserved in docs/upstream-metadata.json. The original repository

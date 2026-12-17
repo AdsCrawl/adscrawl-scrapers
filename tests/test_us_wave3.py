@@ -6,6 +6,7 @@ import asyncio
 import importlib.util
 import json
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import AsyncMock
 
 import pytest
@@ -163,7 +164,8 @@ async def test_linkedin_guest_pages_stop_before_the_extra_login_page(monkeypatch
 
     monkeypatch.setattr(module.CLIENT, "fetch", fetch)
     jobs = await module.scrape_job_search("Python Developer", "United States", max_pages=3)
-    assert jobs and jobs[0]["title"] == "Engineer"
+    assert len(jobs) == 1 and jobs[0]["title"] == "Engineer"
+    assert all(parse_qs(urlsplit(r.url).query)["keywords"] == ["Python Developer"] for r in calls)
     starts = []
     for request in calls:
         query = request.url.split("start=", 1)

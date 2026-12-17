@@ -40,9 +40,10 @@ async def _fetch(request: Request) -> Response:
     try:
         return await CLIENT.fetch(request)
     except ScrapeError as error:
-        if error.code not in _TRANSIENT:
+        document = request.method == "GET" and not request.binary
+        if error.code not in _TRANSIENT and not (document and error.code == "CDP_UNAVAILABLE"):
             raise
-        if request.method == "GET" and not request.binary:
+        if document:
             # The US CDP navigation can fail at the proxy tunnel while /html
             # still returns the full AF_initDataCallback document. Use that
             # different transport once; replaying the same navigation failed
@@ -108,6 +109,22 @@ def _parse_af_init_data(html: str) -> Dict:
     return dataset
 
 
+def _comments(dataset: Dict) -> List[str]:
+    # The dataset index changes as Google Play adds or removes sections.
+    for value in dataset.values():
+        rows = _nested_get(value, [0])
+        if not isinstance(rows, list) or not rows:
+            continue
+        comments = [
+            row[4] for row in rows
+            if isinstance(row, list) and len(row) > 4 and isinstance(row[0], str)
+            and isinstance(row[2], int) and 1 <= row[2] <= 5 and isinstance(row[4], str)
+        ]
+        if comments:
+            return comments
+    return []
+
+
 def parse_app(response: Response) -> Dict:
     """parse app detail"""
     dataset = _parse_af_init_data(response.content)
@@ -125,7 +142,6 @@ def parse_app(response: Response) -> Dict:
     genre = _nested_get(app, [79, 0, 0, 0])
     genre_id = _nested_get(app, [79, 0, 0, 2])
     ads = _nested_get(app, [48])
-    comments = _nested_get(dataset, ["ds:8", 0]) or []
     requested_url = response.request_url
 
     return {
@@ -149,7 +165,7 @@ def parse_app(response: Response) -> Dict:
         "developerId": developer_id.split("id=")[-1] if developer_id else None,
         "developerEmail": _nested_get(app, [69, 1, 0]),
         "developerWebsite": _nested_get(app, [69, 0, 5, 2]),
-        "developerAddress": _nested_get(app, [69, 2, 0]),
+        "developerAddress": _nested_get(app, [69, 2, 0]) or _nested_get(app, [69, 4, 2, 0]),
         "privacyPolicy": _nested_get(app, [99, 0, 5, 2]),
         "genre": genre,
         "genreId": genre_id,
@@ -167,7 +183,7 @@ def parse_app(response: Response) -> Dict:
         "lastUpdatedOn": _nested_get(app, [145, 0, 0]),
         "updated": _nested_get(app, [145, 0, 1, 0]),
         "version": _nested_get(app, [140, 0, 0, 0]) or "Varies with device",
-        "comments": [item[4] for item in comments],
+        "comments": _comments(dataset),
         "appId": parse_qs(urlparse(requested_url).query).get("id", [None])[0],
         "url": response.url or requested_url,
     }
@@ -212,19 +228,44 @@ def parse_search(response: Response) -> List[Dict]:
         cards = _nested_get(sections, [idx, 22, 0])
         if isinstance(cards, list) and cards:
             break
-    if not cards:
-        return []
-
     results = []
-    for entry in cards:
+    seen = set()
+    # Exact matches can be rendered as a separate app detail above the regular cards.
+    top = _nested_get(sections, [0, 23, 16, 2])
+    link = _nested_get(sections, [0, 23, 17, 0, 0, 4, 2]) or ""
+    top_id = parse_qs(urlparse(link).query).get("id", [None])[0]
+    if top_id and _nested_get(top, [0, 0]):
+        price = _nested_get(top, [57, 0, 0, 0, 0, 1, 0, 0]) or 0
+        description = _nested_get(top, [72, 0, 1]) or _nested_get(top, [12, 0, 0, 1])
+        results.append({
+            "appId": top_id,
+            "icon": _nested_get(top, [95, 0, 3, 2]),
+            "screenshots": [url for img in _nested_get(top, [78, 0]) or [] if (url := _nested_get(img, [3, 2]))],
+            "title": _nested_get(top, [0, 0]),
+            "score": _nested_get(top, [51, 0, 1]),
+            "genre": _nested_get(top, [79, 0, 0, 0]),
+            "price": price / 1_000_000,
+            "free": price == 0,
+            "currency": _nested_get(top, [57, 0, 0, 0, 0, 1, 0, 1]),
+            "video": _nested_get(top, [100, 0, 0, 3, 2]),
+            "videoImage": _nested_get(top, [100, 1, 0, 3, 2]),
+            "description": _unescape_text(description),
+            "descriptionHTML": description,
+            "developer": _nested_get(top, [68, 0]),
+            "installs": _nested_get(top, [13, 0]),
+        })
+        seen.add(top_id)
+    for entry in cards or []:
         card = entry[0] if entry else None
-        if not card:
+        app_id = _nested_get(card, [0, 0])
+        if not app_id or app_id in seen:
             continue
+        seen.add(app_id)
         price = _nested_get(card, [8, 1, 0, 0]) or 0
         description = _nested_get(card, [13, 1])
         screenshots = _nested_get(card, [2]) or []
         results.append({
-            "appId": card[0][0],
+            "appId": app_id,
             "icon": _nested_get(card, [1, 3, 2]),
             "screenshots": [item[3][2] for item in screenshots],
             "title": _nested_get(card, [3]),

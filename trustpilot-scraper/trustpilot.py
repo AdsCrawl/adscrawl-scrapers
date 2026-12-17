@@ -6,8 +6,10 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 import os
 import json
+from urllib.parse import urlsplit
 from adscrawl_scrapers import Request, ScraperClient, Response
 from typing import Dict, List
 from loguru import logger as log
@@ -70,7 +72,7 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     log.info(f"scraping search pagination ({total_pages - 1} more pages)")
     # add the remaining search pages in a scraping list
     other_pages = [
-        Request(url + f"?page={page_number}", **BASE_CONFIG)
+        Request(page_url(url, page_number), **BASE_CONFIG)
         for page_number in range(2, total_pages + 1)
     ]
     # scrape the remaining search pages concurrently
@@ -88,7 +90,7 @@ async def get_reviews_api_url(url: str) -> str:
         Request(url, **BASE_CONFIG)
     )
     buildId = json.loads(response.selector.xpath("//script[@id='__NEXT_DATA__']/text()").get())["buildId"]
-    business_unit = url.split("review/")[-1]
+    business_unit = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
 
     return f"https://www.trustpilot.com/_next/data/{buildId}/review/{business_unit}.json?sort=recency&businessUnit={business_unit}"
 
@@ -114,7 +116,7 @@ async def scrape_reviews(url: str, max_pages: int = None) -> List[Dict]:
     log.info(f"scraping reviews pagination ({total_pages - 1} more pages)")
     # add the remaining search pages in a scraping list
     other_pages = [
-        Request(api_url + f"&page={page_number}", method="POST", **BASE_CONFIG)
+        Request(page_url(api_url, page_number), method="POST", **BASE_CONFIG)
         for page_number in range(2, total_pages + 1)
     ]
     # scrape the remaining search pages concurrently

@@ -34,9 +34,9 @@ def test_every_site_acceptance_module_collects_in_one_session():
     batch acceptance run mis-classifies every site after the first.
     """
     files = _site_test_files()
-    assert len(files) == 81
+    assert files and len(files) == len(list(ROOT.glob("*-scraper")))
     expected = sum(_declared_tests(path) for path in files)
-    assert expected > 81
+    assert expected >= len(files)
     completed = subprocess.run(
         [sys.executable, '-m', 'pytest', '--collect-only', '-q', '--tb=line', '-p', 'no:cacheprovider',
          *[str(path) for path in files]],

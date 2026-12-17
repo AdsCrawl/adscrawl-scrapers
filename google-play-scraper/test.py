@@ -74,4 +74,6 @@ async def test_search_scraping():
     validator = Validator(search_schema, allow_unknown=True)
     for item in results:
         validate_or_fail(item, validator)
-    assert len(results) >= 5
+    app_ids = [item["appId"] for item in results]
+    assert len(set(app_ids)) == len(results) >= 5
+    assert "com.spotify.music" in app_ids

@@ -8,6 +8,7 @@ $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys
 from adscrawl_scrapers import managed
 import os
 import re
+from urllib.parse import urlsplit
 import json
 import jmespath
 from adscrawl_scrapers import Request, ScraperClient, Response
@@ -120,9 +121,11 @@ async def scrape_search(url: str, max_scrape_pages: int = None):
         f"scraping search pagination, remaining ({max_scrape_pages - 1} more pages)"
     )
     # add the remaining search pages in a scraping list
+    parts = urlsplit(first_page.url)
+    base_path = re.sub(r"/list(?:-\d+)?$", "", parts.path.rstrip("/"))
     other_pages = [
         Request(
-            str(first_page.url).split("/list")[0] + f"/list-{page}",
+            parts._replace(path=f"{base_path}/list-{page}").geturl(),
             **BASE_CONFIG,
         )
         for page in range(2, max_scrape_pages + 1)

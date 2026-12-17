@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "kind": "targeted",
+  "sdk": "adscrawl 0.2.0",
+  "countryCode": "US",
+  "concurrency": 1,
+  "reruns": 0,
+  "session_creation_http_status": 404,
+  "cdp_sessions_created": 0,
+  "transport": "AdsCrawl HTML API",
+  "checks": [
+    {
+      "site": "app-store-scraper",
+      "cases": [
+        {
+          "test": "test_app_scraping",
+          "outcome": "passed",
+          "seconds": 8.97
+        }
+      ],
+      "count": 1,
+      "sample": [
+        [
+          "6448311069",
+          "ChatGPT"
+        ]
+      ],
+      "exit_code": 0
+    },
+    {
+      "site": "google-play-scraper",
+      "cases": [
+        {
+          "test": "test_search_scraping",
+          "outcome": "passed",
+          "seconds": 8.66
+        }
+      ],
+      "count": 19,
+      "sample": [
+        [
+          "com.spotify.music",
+          "Spotify: Music and Podcasts"
+        ],
+        [
+          "com.spotify.tv.android",
+          "Spotify: Music & Podcasts"
+        ]
+      ],
+      "exit_code": 0
+    },
+    {
+      "site": "google-play-scraper",
+      "cases": [
+        {
+          "test": "test_app_scraping",
+          "outcome": "passed",
+          "seconds": 12.9
+        }
+      ],
+      "count": 2,
+      "sample": [
+        [
+          "com.whatsapp",
+          "WhatsApp"
+        ],
+        [
+          "com.spotify.music",
+          "Spotify: Music and Podcasts"
+        ]
+      ],
+      "exit_code": 0
+    }
+  ]
+}
