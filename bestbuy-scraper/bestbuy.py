@@ -86,24 +86,26 @@ def refine_product(data: Dict) -> Dict:
 
 def extract_json(script: str) -> Dict:
     """extract JSON data from a script tag content"""
-    start_index = script.find(".push(")
-    brace_start = script.find("{", start_index)
-
-    # find the JSON block
-    brace_count = 0
-    for i in range(brace_start, len(script)):
-        if script[i] == "{":
-            brace_count += 1
-        elif script[i] == "}":
-            brace_count -= 1
-            if brace_count == 0:
-                brace_end = i + 1
-                break
-
-    raw_json = script[brace_start:brace_end]
-    cleaned_json = raw_json.replace("undefined", "null")
-    parsed_data = json.loads(cleaned_json)
-    return parsed_data
+    # Braces in quoted descriptions do not terminate the outer JSON object.
+    start = script.find(".push(")
+    brace = script.find("{", start) if start >= 0 else -1
+    if brace < 0:
+        return {}
+    payload = script[brace:]
+    try:
+        value, _ = json.JSONDecoder().raw_decode(payload)
+    except ValueError:
+        # Preserve literal strings containing "undefined".
+        normalized = re.sub(
+            r'"(?:[^"\\]|\\.)*"|\bundefined\b',
+            lambda m: "null" if m[0] == "undefined" else m[0],
+            payload,
+        )
+        try:
+            value, _ = json.JSONDecoder().raw_decode(normalized)
+        except ValueError:
+            return {}
+    return value if isinstance(value, dict) else {}
 
 
 def _extract_nested(data, keys, default=None):
@@ -152,7 +154,7 @@ _PRODUCT_TRANSIENT = {
 
 
 async def _fetch_product(url: str) -> Response:
-    request = Request(url, **BASE_CONFIG, render=True)
+    request = Request(url, **BASE_CONFIG, render=True, timeoutMs=60_000)
     try:
         return await CLIENT.fetch(request)
     except ScrapeError as error:
@@ -166,6 +168,7 @@ async def _fetch_product(url: str) -> Response:
 async def scrape_products(urls: List[str], max_review_pages: int = 1) -> List[Dict]:
     """scrapy product data from bestbuy product pages"""
     data = []
+    last_error = None
     for url in urls:
         try:
             response = await _fetch_product(url)
@@ -174,8 +177,15 @@ async def scrape_products(urls: List[str], max_review_pages: int = 1) -> List[Di
                 product_data["product-info"]["skuId"], max_pages=max_review_pages
             )
             data.append(product_data)
-        except Exception:
-            log.error(f"expired selectors or product page: {url}")
+        except ScrapeError as error:
+            if error.code in {"CDP_UNAVAILABLE", "CLEANUP_FAILED", "API_HTTP_401", "API_HTTP_402"}:
+                raise
+            last_error = error
+            log.warning("Product request failed ({})", error.code)
+        except (KeyError, TypeError, ValueError):
+            last_error = ScrapeError("Missing product or review data", code="DATA_MISSING")
+    if not data and last_error is not None:
+        raise last_error
 
     log.success(f"scraped {len(data)} products from product pages")
     return data

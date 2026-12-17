@@ -25,7 +25,7 @@ TRANSIENT = {"TIMEOUT", "CONNECT_FAILED", "RATE_LIMIT", "SERVER_ERROR", "BROWSER
 CODES = STOP | TRANSIENT | {
     "DATA_MISSING", "INVALID_RESPONSE", "SELECTOR_NOT_FOUND", "ACTION_FAILED", "HTTP_ERROR",
     "TARGET_HTTP_ERROR", "TASK_RESULT_TOO_LARGE", "SPA_REQUIRED_FIELDS_MISSING",
-    "INVALID_PAYLOAD", "EMPTY_ANSWER", "CONDITION_FAILED", "SESSION_LIMIT", "SCRAPE_FAILED", "API_ERROR",
+    "TASK_RETRY_EXHAUSTED", "TASK_FAILED", "INVALID_PAYLOAD", "EMPTY_ANSWER", "CONDITION_FAILED", "SESSION_LIMIT", "SCRAPE_FAILED", "API_ERROR",
     "ASSERTION", "KEY_ERROR", "TYPE_ERROR", "INDEX_ERROR", "VALUE_ERROR", "ATTRIBUTE_ERROR",
     "JSON_ERROR", "EXCEPTION", "TEARDOWN",
 }
@@ -85,6 +85,8 @@ def classify(exc):
     status = getattr(exc, "status", None)
     if isinstance(code, str) and re.fullmatch(r"API_HTTP_\d{3}", code):
         status = int(code[-3:])
+    if isinstance(code, str) and type(exc).__name__ in {"ScrapeError", "AdsCrawlAPIError"} and not status:
+        return "API_ERROR"
     if isinstance(status, int):
         if status >= 500:
             return "SERVER_ERROR"

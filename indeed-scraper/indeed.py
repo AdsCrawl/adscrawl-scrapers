@@ -26,19 +26,15 @@ BASE_CONFIG = {
 
 def parse_search_page(result):
     """Find hidden web data of search results in Indeed.com search page HTML"""
-    regex_pattern = (
-        r'window\.mosaic\.providerData\["mosaic-provider-jobcards"\]=((\[[^\}]+)?\{s*[^\}\{]{3,}?:.*\}([^\{]+\])?);'
+    match = re.search(
+        r"""window\.mosaic\.providerData\[["']mosaic-provider-jobcards["']\]\s*=\s*""",
+        result.content,
     )
-    match = re.findall(regex_pattern, result.content)
-    if match:
-        json_string = match[0][0]
-        data = json.loads(json_string)
-        return {
-            "results": data["metaData"]["mosaicProviderJobCardsModel"]["results"],
-            "meta": data["metaData"]["mosaicProviderJobCardsModel"]["tierSummaries"],
-        }
-    else:
-        return {"results": [], "meta": []}
+    if not match:
+        raise ScrapeError("Search page did not contain Indeed job cards", code="DATA_MISSING")
+    data, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+    model = data["metaData"]["mosaicProviderJobCardsModel"]
+    return {"results": model["results"], "meta": model.get("tierSummaries") or []}
 
 
 def _add_url_parameter(url, **kwargs):
@@ -63,13 +59,13 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
     if total_results > max_results:
         total_results = max_results
 
-    remaining_pages = (total_results - 10) / 10
+    remaining_pages = max(0, math.ceil(total_results / 10) - 1)
     if not remaining_pages:
-        return results
+        return results[:max_results]
 
     other_pages = [
         Request(_add_url_parameter(url, start=offset), **BASE_CONFIG)
-        for offset in range(10, total_results + 10, 10)
+        for offset in range(10, total_results, 10)
     ]
     log.info(f"scraping remaining {remaining_pages} pages")
 
@@ -79,7 +75,7 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
             results.extend(data["results"])
         else:
             log.error(f"failed to scrape {result.response.request_url}, got: {result.message}")
-    return results
+    return results[:max_results]
 
 
 def parse_job_page(result: Response):
@@ -88,12 +84,15 @@ def parse_job_page(result: Response):
     if not match:
         raise ValueError("could not find job data in page")
     root_props, _ = json.JSONDecoder().raw_decode(result.content, match.end())
-    data = root_props["preloadedVJData"]["jobInfoWrapperModel"]["jobInfoModel"]
+    view = root_props.get("preloadedVJData") or {}
+    data = (view.get("jobInfoWrapperModel") or {}).get("jobInfoModel") or {}
+    if not data.get("sanitizedJobDescription"):
+        raise ScrapeError("Job details unavailable or expired", code="DATA_MISSING")
     return {
         "description": data["sanitizedJobDescription"],
-        **data["jobMetadataHeaderModel"],
-        **(data["jobTagModel"] or {}),
-        **data["jobInfoHeaderModel"],
+        **(data.get("jobMetadataHeaderModel") or {}),
+        **(data.get("jobTagModel") or {}),
+        **(data.get("jobInfoHeaderModel") or {}),
     }
 
 

@@ -125,18 +125,18 @@ search_schema = {
 
 @pytest.mark.asyncio
 async def test_product_scraping():
-    search_data = await bestbuy.scrape_search(
-        search_query="macbook",
-        max_pages=2
-    )
-    urls = [i["link"] for i in search_data][:5]
-
-    product_data = await bestbuy.scrape_products(
-        urls=urls
-    )
+    # Keep product validation independent of the multi-page search test.
+    # Live URLs from run.py exercise both Best Buy product URL formats.
+    urls = [
+        "https://www.bestbuy.com/product/15-inch-macbook-air-apple-m5-chip-with-10-core-cpu-and-10-core-gpu-16gb-memory-512gb-ssd-midnight/JJGCQLKQL9",
+        "https://www.bestbuy.com/site/apple-macbook-pro-14-inch-apple-m4-chip-built-for-apple-intelligence-16gb-memory-512gb-ssd-space-black/6602741.p",
+    ]
+    product_data = await bestbuy.scrape_products(urls=urls)
     validator = Validator(product_schema, allow_unknown=True)
     for item in product_data:
         validate_or_fail(item, validator)
+        assert item["product-info"]["skuId"] and item["product-info"]["brand"]
+        assert isinstance(item["product_reviews"], list)
     assert len(product_data) >= 1
     if os.getenv("SAVE_TEST_RESULTS") == "true":
         (Path(__file__).parent / 'results/products.json').write_text(json.dumps(product_data, indent=2, ensure_ascii=False))

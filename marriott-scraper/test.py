@@ -56,6 +56,7 @@ async def test_search_scraping():
 @pytest.mark.asyncio
 async def test_hotel_scraping():
     result = await marriott.scrape_hotels(["NYCMQ", "NYCMD"])
+    assert result, 'No hotel records returned'
     validator = Validator(hotel_schema, allow_unknown=True)
     for item in result:
         validate_or_fail(item, validator)

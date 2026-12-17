@@ -161,7 +161,7 @@ def parse_video_details(response: Response) -> Dict:
             else f"youtube.com asked to sign in instead of returning the video: {reason}"
         )
         log.error(message)
-        raise Exception(message)
+        raise ScrapeError(message, code="TARGET_BLOCKED")
     return player_response.get("videoDetails")
 
 

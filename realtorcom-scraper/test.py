@@ -74,6 +74,7 @@ async def test_property_scraping():
 @pytest.mark.asyncio
 async def test_search_scraping():
     result = await realtorcom.scrape_search("CA", "San-Francisco", max_pages=2)
+    assert result, 'No property listings returned'
     schema = {
         "property_id": {"type": "string"},
         "permalink": {"type": "string"},

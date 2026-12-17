@@ -21,6 +21,8 @@ November 11 scope: 66 previously failed/partial sites, 4 full passes, 15 partial
 Targeted US checks (December 17, 2026): App Store metadata and Google Play search and app metadata passed via HTML after CDP creation returned 404. Reviews were outside this check.
 Evidence: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-12-17.json
 Daily live checks at 00:00 UTC (US default, DHL paused): https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml
+Latest full site runs, test names, retry sequence and job IDs: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/latest.json
+CDP_UNAVAILABLE means a required temporary session was unavailable. Exclude it from claims of verified success.
 Catalog with dated site suites: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/catalog.json
 
 ## Site entry points

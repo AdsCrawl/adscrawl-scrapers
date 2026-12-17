@@ -193,3 +193,30 @@ def test_cdp_release_only_considers_owned_sessions(ci, monkeypatch, tmp_path):
     closer.assert_called_once_with("b", timeout_ms=20_000)
     listing.return_value["data"].append({"sessionId": "b"})
     assert not ci.release(tmp_path)
+
+
+def test_indeed_handles_multiple_scripts_and_expired_jobs():
+    import indeed
+    from adscrawl_scrapers import Response
+    model = {"metaData": {"mosaicProviderJobCardsModel": {"results": [{"jobkey": "A"}]}}}
+    html = 'window.mosaic.providerData["mosaic-provider-jobcards"] = ' + json.dumps(model) + '; other = {};'
+    assert indeed.parse_search_page(Response("https://example.org", html))["results"] == [{"jobkey": "A"}]
+    with pytest.raises(ScrapeError, match="DATA_MISSING"):
+        indeed.parse_job_page(Response("https://example.org", 'window._rootProps = {"preloadedVJData":null};'))
+    with pytest.raises(ScrapeError, match="DATA_MISSING"):
+        indeed.parse_search_page(Response("https://example.org", "<p>Unavailable</p>"))
+
+
+def test_bestbuy_extracts_complete_objects_with_javascript_values():
+    import bestbuy
+    assert bestbuy.extract_json('x.push({"title":"} undefined", "value":undefined});') == {
+        "title": "} undefined", "value": None,
+    }
+    assert bestbuy.extract_json("x.push({") == {}
+
+
+async def test_bestbuy_propagates_failure_if_all_products_failed(monkeypatch):
+    import bestbuy
+    monkeypatch.setattr(bestbuy, "_fetch_product", AsyncMock(side_effect=ScrapeError("Offline", code="TIMEOUT")))
+    with pytest.raises(ScrapeError, match="TIMEOUT"):
+        await bestbuy.scrape_products(["https://example.org/product"])

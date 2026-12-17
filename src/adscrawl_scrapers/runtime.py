@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from functools import wraps
 from dataclasses import dataclass, field
 from functools import cached_property
+from http.client import IncompleteRead
 from http.cookies import SimpleCookie
 from pathlib import Path
 from typing import Any, AsyncIterator, Iterable
@@ -333,7 +334,7 @@ async def _fetch_document(sdk, request: Request) -> Response:
                     return failure
                 raise ScrapeError(f"Target returned HTTP {upstream}", code="HTTP_ERROR", response=failure) from None
         raise ScrapeError(f"AdsCrawl document request returned HTTP {error.status}", code=code) from None
-    except (AdsCrawlTimeoutError, AdsCrawlConnectionError) as error:
+    except (AdsCrawlTimeoutError, AdsCrawlConnectionError, IncompleteRead) as error:
         code = "TIMEOUT" if isinstance(error, AdsCrawlTimeoutError) else "CONNECT_FAILED"
         raise ScrapeError("AdsCrawl document request failed", code=code) from None
     if not isinstance(content, str) or not content.strip():

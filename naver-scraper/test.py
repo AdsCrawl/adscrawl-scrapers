@@ -111,6 +111,7 @@ async def test_blog_post_scraping():
         "https://blog.naver.com/oro-mam/224289142276"
     ])
     result_validator = Validator(BLOG_POST_SCHEMA)
+    assert results and all(item.get('content') for item in results)
     for result in results:
         validate_or_fail(result, result_validator)
 
@@ -126,6 +127,7 @@ async def test_news_article_scraping():
         "https://n.news.naver.com/article/001/0015234569",
     ])
     result_validator = Validator(NEWS_ARTICLE_SCHEMA)
+    assert results and all(item.get('content') for item in results)
     for result in results:
         validate_or_fail(result, result_validator)
 

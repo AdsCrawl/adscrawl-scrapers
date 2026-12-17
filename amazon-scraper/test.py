@@ -55,6 +55,7 @@ async def test_product_scraping():
     results = []
     for url in urls:
         results.extend(await amazon.scrape_product(url))
+    assert results, 'Amazon returned no products'
     schema = {
         "name": {"type": "string"},
         "asin": {"type": "string"},

@@ -14,6 +14,7 @@ import indeed
 async def test_search_scraping():
     url = "https://www.indeed.com/jobs?q=python&l=Texas"
     result = await indeed.scrape_search(url, max_results=10)
+    assert result and all(row.get('jobkey') and row.get('displayTitle') for row in result)
 
     schema = {
         "jobkey": {"type": "string"},
@@ -37,10 +38,14 @@ async def test_search_scraping():
 
 @pytest.mark.asyncio
 async def test_job_scraping():
-    jobs = ["9100493864fe1d6e", "5361f22542fe4a95"]
+    # A job key can expire. Select two current vacancies and validate both.
+    listings = await indeed.scrape_search("https://www.indeed.com/jobs?q=python&l=Texas", max_results=10)
+    jobs = list(dict.fromkeys(item["jobkey"] for item in listings if item.get("jobkey")))[:2]
+    assert len(jobs) == 2, "Need two current jobs to verify job details"
     result = await indeed.scrape_jobs(jobs)
     assert len(result) == 2
     for r in result:
+        assert r.get("jobTitle") and r.get("description")
         schema = {
             "jobTitle": {"type": "string"},
             "subtitle": {"type": "string"},

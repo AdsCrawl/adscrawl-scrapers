@@ -109,6 +109,7 @@ async def test_ad_scraping():
         url="https://www.leboncoin.fr/recherche?text=coffe", max_pages=1, scrape_all_pages=False
     )
     ad_urls = [i['url'] for i in ads if i and 'url' in i]
+    assert ad_urls, 'No listing URLs to check'
 
     to_scrape = [
         leboncoin.scrape_ad(url)
