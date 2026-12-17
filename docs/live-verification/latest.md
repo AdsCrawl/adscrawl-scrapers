@@ -2,7 +2,7 @@
 
 Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The last attempt determines each test result. CDP_UNAVAILABLE means a required temporary browser session could not be created. NO_RESULT means no result was recorded.
 
-22 blocked · 26 failed · 22 partial · 10 passed
+22 blocked · 27 failed · 20 partial · 11 passed
 
 ## airbnb-scraper
 
@@ -43,13 +43,13 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## amazon-scraper
 
-2026-12-17 · **blocked** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164540552) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/amazon-scraper)
+2026-12-17 · **blocked** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436376) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/amazon-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/amazon-scraper/amazon.py#L1053) |
-| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/amazon-scraper/amazon.py#L379) |
-| `test_review_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/amazon-scraper/amazon.py#L585) |
+| `test_product_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/amazon-scraper/amazon.py#L1053) |
+| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/amazon-scraper/amazon.py#L379) |
+| `test_review_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/amazon-scraper/amazon.py#L585) |
 
 ## app-store-scraper
 
@@ -71,14 +71,14 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## bestbuy-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144309482) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/bestbuy-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436590) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/bestbuy-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | `TIMEOUT` → `TIMEOUT` → `TIMEOUT` |
-| `test_sitemap_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/bestbuy-scraper/bestbuy.py#L47) |
-| `test_review_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/bestbuy-scraper/bestbuy.py#L380) → [`JSON_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/bestbuy-scraper/bestbuy.py#L370) |
-| `test_search_scraping` | `PASS` |
+| `test_product_scraping` | `PASS` |
+| `test_sitemap_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/bestbuy-scraper/bestbuy.py#L47) |
+| `test_review_scraping` | `PASS` |
+| `test_search_scraping` | [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/bestbuy-scraper/test.py#L175) → [`NAVIGATION_TIMEOUT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/bestbuy-scraper/bestbuy.py#L370) → [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/bestbuy-scraper/test.py#L175) |
 
 ## bing-scraper
 
@@ -127,11 +127,11 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## digikey-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144309736) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/digikey-scraper)
+2026-12-17 · **passed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436481) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/digikey-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/digikey-scraper/digikey.py#L276) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/digikey-scraper/digikey.py#L276) |
+| `test_product_scraping` | `PASS` |
 | `test_category_scraping` | `PASS` |
 | `test_search_scraping` | `PASS` |
 
@@ -311,14 +311,14 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## idealo-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144315323) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436396) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/test.py#L101) → [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/test.py#L101) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/idealo.py#L56) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/idealo.py#L56) |
-| `test_manufacturer_scraping` | `PASS` |
-| `test_price_history_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/idealo.py#L56) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/idealo-scraper/idealo.py#L56) |
+| `test_product_scraping` | [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/test.py#L101) → [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/test.py#L101) |
+| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/idealo.py#L56) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/idealo.py#L56) |
+| `test_manufacturer_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/idealo.py#L56) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/idealo.py#L56) |
+| `test_price_history_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/idealo-scraper/idealo.py#L56) |
 
 ## imdb-scraper
 
@@ -352,12 +352,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## immowelt-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144315901) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/immowelt-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436367) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/immowelt-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_properties_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/immowelt-scraper/immowelt.py#L76) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/immowelt-scraper/immowelt.py#L76) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/immowelt-scraper/immowelt.py#L124) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/immowelt-scraper/immowelt.py#L124) |
+| `test_properties_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/immowelt-scraper/immowelt.py#L76) |
+| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/immowelt-scraper/immowelt.py#L124) |
 
 ## imovelweb-scraper
 
@@ -370,12 +370,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## indeed-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164540495) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/indeed-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436633) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/indeed-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/indeed-scraper/indeed.py#L57) |
-| `test_job_scraping` | [`TYPE_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/indeed-scraper/indeed.py#L91) → [`TYPE_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/indeed-scraper/indeed.py#L91) |
+| `test_search_scraping` | `PASS` |
+| `test_job_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/indeed-scraper/indeed.py#L106) |
 
 ## instagram-scraper
 
@@ -398,12 +398,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## leboncoin-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164540577) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/leboncoin-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436519) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/leboncoin-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/leboncoin-scraper/leboncoin.py#L57) |
-| `test_ad_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/leboncoin-scraper/leboncoin.py#L57) |
+| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/leboncoin-scraper/leboncoin.py#L57) |
+| `test_ad_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/leboncoin-scraper/leboncoin.py#L57) |
 
 ## linkedin-scraper
 
@@ -447,12 +447,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## marriott-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164543279) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/marriott-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436497) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/marriott-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/marriott-scraper/marriott.py#L274) |
-| `test_hotel_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/marriott-scraper/marriott.py#L157) |
+| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/marriott-scraper/marriott.py#L274) |
+| `test_hotel_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/marriott-scraper/marriott.py#L157) |
 
 ## mouser-scraper
 
@@ -465,7 +465,7 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## naver-scraper
 
-2026-12-17 · **passed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164543696) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/naver-scraper)
+2026-12-17 · **passed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436459) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/naver-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
@@ -505,33 +505,33 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## realestatecom-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144320321) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/realestatecom-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436516) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_properties_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realestatecom-scraper/realestate.py#L108) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realestatecom-scraper/realestate.py#L108) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realestatecom-scraper/realestate.py#L108) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realestatecom-scraper/realestate.py#L108) |
+| `test_properties_scraping` | [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) |
+| `test_search_scraping` | [`TASK_TIMEOUT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realestatecom-scraper/realestate.py#L108) |
 
 ## realtorcom-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144320669) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/realtorcom-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436456) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_property_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realtorcom-scraper/realtorcom.py#L93) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realtorcom-scraper/realtorcom.py#L93) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realtorcom-scraper/realtorcom.py#L249) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/realtorcom-scraper/realtorcom.py#L249) |
+| `test_property_scraping` | [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L93) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L93) → [`TASK_TIMEOUT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L93) |
+| `test_search_scraping` | [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L249) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L249) → [`RATE_LIMIT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/realtorcom-scraper/realtorcom.py#L249) |
 | `test_feed_scraping` | `PASS` |
 
 ## reddit-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144320815) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436398) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_subreddit_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L176) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L176) |
-| `test_post_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L250) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L250) |
-| `test_user_post_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L97) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/reddit-scraper/reddit.py#L97) |
-| `test_user_comment_scraping` | `PASS` |
+| `test_subreddit_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L164) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L164) |
+| `test_post_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L258) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L258) |
+| `test_user_post_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L92) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L92) |
+| `test_user_comment_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L92) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/reddit-scraper/reddit.py#L92) |
 
 ## redfin-scraper
 
@@ -585,12 +585,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## similarweb-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144321449) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/similarweb-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436740) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/similarweb-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_website_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/similarweb-scraper/similarweb.py#L55) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/similarweb-scraper/similarweb.py#L55) |
-| `test_website_compare_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/similarweb-scraper/similarweb.py#L97) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/similarweb-scraper/similarweb.py#L97) |
+| `test_website_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/similarweb-scraper/similarweb.py#L55) |
+| `test_website_compare_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/similarweb-scraper/similarweb.py#L97) |
 | `test_trend_scraping` | `PASS` |
 | `test_sitemap_scraping` | `PASS` |
 
@@ -613,15 +613,15 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## target-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144323392) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436976) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L182) |
-| `test_search_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L394) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L394) |
-| `test_availability_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L222) |
-| `test_store_locations_sitemap` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L268) |
-| `test_store_locations` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/target-scraper/target.py#L298) |
+| `test_product_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L182) |
+| `test_search_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L394) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L394) |
+| `test_availability_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L222) |
+| `test_store_locations_sitemap` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L268) |
+| `test_store_locations` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/target-scraper/target.py#L298) |
 
 ## threads-scraper
 
@@ -643,25 +643,25 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## tiktok-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144324131) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436493) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/tiktok-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_comment_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper/tiktok.py#L115) |
+| `test_comment_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tiktok-scraper/tiktok.py#L115) |
 | `test_post_scraping` | `PASS` |
-| `test_profile_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper/tiktok.py#L153) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper/tiktok.py#L153) |
-| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper/tiktok.py#L205) |
-| `test_channel_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tiktok-scraper/tiktok.py#L260) |
+| `test_profile_scraping` | `PASS` |
+| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tiktok-scraper/tiktok.py#L205) |
+| `test_channel_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tiktok-scraper/tiktok.py#L260) |
 
 ## tripadvisor-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144324169) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436571) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/tripadvisor-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_hotel_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper/tripadvisor.py#L282) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper/tripadvisor.py#L282) |
-| `test_location_data_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper/tripadvisor.py#L72) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper/tripadvisor.py#L167) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/tripadvisor-scraper/tripadvisor.py#L167) |
+| `test_hotel_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tripadvisor-scraper/tripadvisor.py#L282) |
+| `test_location_data_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tripadvisor-scraper/tripadvisor.py#L72) |
+| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/tripadvisor-scraper/tripadvisor.py#L167) |
 
 ## trustpilot-scraper
 
@@ -675,12 +675,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## twitter-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144325000) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/twitter-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436730) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/twitter-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_tweet_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/twitter-scraper/twitter.py#L255) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/twitter-scraper/twitter.py#L255) |
-| `test_user_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/twitter-scraper/twitter.py#L263) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/twitter-scraper/twitter.py#L263) |
+| `test_tweet_scraping` | [`TASK_RETRY_EXHAUSTED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/twitter-scraper/twitter.py#L255) → [`TASK_RETRY_EXHAUSTED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/twitter-scraper/twitter.py#L255) |
+| `test_user_scraping` | [`TASK_RETRY_EXHAUSTED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/twitter-scraper/twitter.py#L263) → [`TASK_RETRY_EXHAUSTED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/twitter-scraper/twitter.py#L263) |
 
 ## vestiairecollective-scraper
 
@@ -730,17 +730,17 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## youtube-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50012194742/job/154164546165) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436600) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_video_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L164) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L164) |
-| `test_comment_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L296) |
-| `test_channel_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L380) |
-| `test_channel_videos_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L113) |
-| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L113) |
-| `test_shorts_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L584) |
-| `test_transcript_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/af89642686d0b89436b58da3b1407e33a942a4c5/youtube-scraper/youtube.py#L722) |
+| `test_video_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L244) → [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L244) |
+| `test_comment_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L296) |
+| `test_channel_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L380) |
+| `test_channel_videos_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L113) |
+| `test_search_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L113) |
+| `test_shorts_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L584) |
+| `test_transcript_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/youtube-scraper/youtube.py#L722) |
 
 ## zillow-scraper
 
@@ -753,28 +753,28 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## zoominfo-scraper
 
-2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144326966) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoominfo-scraper)
+2026-12-17 · **partial** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436648) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/zoominfo-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_company_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoominfo-scraper/zoominfo.py#L73) → `PASS` |
-| `test_directory_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoominfo-scraper/zoominfo.py#L109) → `PASS` |
-| `test_faq_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoominfo-scraper/zoominfo.py#L137) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoominfo-scraper/zoominfo.py#L137) |
+| `test_company_scraping` | `PASS` |
+| `test_directory_scraping` | `PASS` |
+| `test_faq_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoominfo-scraper/zoominfo.py#L137) |
 
 ## zoopla-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144327188) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoopla-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436695) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/zoopla-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoopla-scraper/zoopla.py#L218) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoopla-scraper/zoopla.py#L218) |
-| `test_properties_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoopla-scraper/zoopla.py#L154) |
+| `test_search_scraping` | [`API_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoopla-scraper/zoopla.py#L218) → [`API_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoopla-scraper/zoopla.py#L218) |
+| `test_properties_scraping` | [`CDP_UNAVAILABLE`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoopla-scraper/zoopla.py#L154) |
 
 ## zoro-scraper
 
-2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50006028632/job/154144327444) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoro-scraper)
+2026-12-17 · **failed** · CDP unavailable · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/50013646046/job/154169436578) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/a148db345629e6e0923226c579ccd6271e0e39d2/zoro-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_product_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoro-scraper/zoro.py#L449) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoro-scraper/zoro.py#L449) |
-| `test_search_scraping` | [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoro-scraper/zoro.py#L449) → [`EXCEPTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/4c1915b886f79aa7878f79f4754b42901e3f48e7/zoro-scraper/zoro.py#L449) |
+| `test_product_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoro-scraper/zoro.py#L449) |
+| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/a148db345629e6e0923226c579ccd6271e0e39d2/zoro-scraper/zoro.py#L449) |
