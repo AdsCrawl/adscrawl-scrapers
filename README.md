@@ -114,6 +114,8 @@ Each row shows the **latest published site suite** and links to its dated report
 
 **5 Passed · 24 Partial · 19 CDP blocked · 1 Skipped · 32 Failed**
 
+45/215 tests passed in the latest site suites · [Test report](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+
 | Site | Data | Code | Site suite | Report date |
 | --- | --- | --- | --- | --- |
 | [AutoScout24](autoscout24-scraper/) | [Vehicle listings](autoscout24-scraper/results/) | [Source](autoscout24-scraper/autoscout24.py) · [Run](autoscout24-scraper/run.py) | [![Passed](docs/assets/passed.svg) 2/2](docs/live-verification/latest.md#autoscout24-scraper) | [2026-12-17](docs/live-verification/latest.md#autoscout24-scraper) |

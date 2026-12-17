@@ -116,6 +116,10 @@ async def test_search_scraping():
 
 @pytest.mark.asyncio
 async def test_property_scraping():
+    # The review field below is populated from StaysPdpReviewsQuery, never from
+    # a document-only response. Search has its own independent live test.
+    if os.getenv("ADSCRAWL_CDP_STATUS") == "unavailable":
+        raise airbnb.ScrapeError("Listing review coverage requires network capture", code="CDP_UNAVAILABLE")
     search_results = await airbnb.scrape_listings(
         query="Panama City Beach, Florida",
         check_in=TODAY,

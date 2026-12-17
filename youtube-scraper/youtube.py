@@ -292,6 +292,8 @@ def parse_comments_api(response: Response) -> List[Dict]:
 @managed
 async def scrape_comments(video_id: str, max_scrape_pages=None) -> List[Dict]:
     """scraper comments from a YouTube video"""
+    if os.getenv("ADSCRAWL_CDP_STATUS") == "unavailable":
+        raise ScrapeError("Comment pagination requires browser POST requests", code="CDP_UNAVAILABLE")
     comments = []
     cursor = 0
     log.info(f"scraping video page for the comments continuation token")
@@ -363,6 +365,7 @@ async def scrape_channel(channel_ids: List[str]) -> List[Dict]:
             f"https://www.youtube.com/@{channel_id}",
             **BASE_CONFIG,
             render=True,
+            requireNetwork=True,
             waitForSelector="//yt-description-preview-view-model//button",
             actions=[
                 # click on the "show more" button to load the full description

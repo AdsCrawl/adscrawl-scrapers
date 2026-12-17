@@ -81,8 +81,15 @@ def table(sites, zh):
     summary = " · ".join(
         f"{counts[k]} {v[zh]}" for k, v in STATES.items() if counts[k]
     )
-    rows = [
-        f"**{summary}**", "",
+    measured = [s for s in sites if "live_total" in s]
+    rows = [f"**{summary}**", ""]
+    if measured:
+        passed = sum(s["live_passed"] for s in measured)
+        total = sum(s["live_total"] for s in measured)
+        label = f"最近整站实测共通过 {passed}/{total} 个用例" if zh else f"{passed}/{total} tests passed in the latest site suites"
+        report = "逐项报告" if zh else "Test report"
+        rows += [f"{label} · [{report}](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)", ""]
+    rows += [
         "| 站点 | 采集内容 | 代码 | 整站结果 | 报告日期 |" if zh else
         "| Site | Data | Code | Site suite | Report date |",
         "| --- | --- | --- | --- | --- |",

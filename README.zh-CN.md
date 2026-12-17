@@ -114,6 +114,8 @@ python scripts/update_catalog.py --check
 
 **5 通过 · 24 部分通过 · 19 CDP 受阻 · 1 跳过 · 32 未通过**
 
+最近整站实测共通过 45/215 个用例 · [逐项报告](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+
 | 站点 | 采集内容 | 代码 | 整站结果 | 报告日期 |
 | --- | --- | --- | --- | --- |
 | [AutoScout24](autoscout24-scraper/) | [车辆信息](autoscout24-scraper/results/) | [源码](autoscout24-scraper/autoscout24.py) · [示例](autoscout24-scraper/run.py) | [![通过](docs/assets/passed-zh.svg) 2/2](docs/live-verification/latest.md#autoscout24-scraper) | [2026-12-17](docs/live-verification/latest.md#autoscout24-scraper) |
