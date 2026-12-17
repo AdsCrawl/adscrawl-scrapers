@@ -7,7 +7,8 @@ $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys
 """
 
 import os
-from adscrawl import AdsCrawl
+from adscrawl import AdsCrawl, AdsCrawlAPIError
+from adscrawl_scrapers import ScrapeError
 from playwright.sync_api import sync_playwright
 from loguru import logger as log
 import uuid
@@ -79,7 +80,14 @@ def _date_to_day_id(date_str: str) -> str:
 def open_session():
     """Create a remote browser through the AdsCrawl SDK; release on setup failure."""
     client = AdsCrawl()
-    session = client.cdp.create({"browserSettings": BROWSER_CONFIG, "idleTimeoutMs": 120_000})
+    if os.getenv("ADSCRAWL_CDP_STATUS") == "unavailable":
+        raise ScrapeError("Air France requires CDP", code="CDP_UNAVAILABLE")
+    try:
+        session = client.cdp.create({"browserSettings": BROWSER_CONFIG, "idleTimeoutMs": 120_000})
+    except AdsCrawlAPIError as error:
+        if error.status == 404:
+            raise ScrapeError("Air France requires CDP", code="CDP_UNAVAILABLE") from None
+        raise
     p = browser = None
     try:
         p = sync_playwright().start()

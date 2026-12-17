@@ -15,6 +15,7 @@ END = "<!-- CATALOG:END -->"
 STATES = {
     "passed": ("Passed", "通过", "#d6fae9", "#056044"),
     "partial": ("Partial", "部分通过", "#fff1c7", "#874700"),
+    "blocked": ("CDP blocked", "CDP 受阻", "#ede9fe", "#5b21b6"),
     "incomplete": ("Incomplete", "未完成", "#e0ecff", "#254fa0"),
     "skipped_by_user": ("Skipped", "跳过", "#e9e7ff", "#544399"),
     "failed": ("Failed", "未通过", "#ffe4e6", "#a2203d"),
@@ -38,8 +39,22 @@ def load_sites():
             raise ValueError(f"Check report date and evidence for {path.name}")
         for row in report["sites"]:
             latest[row["site"]] = row["status"], evidence.relative_to(ROOT).as_posix()
+    automated = REPORTS / "latest.json"
+    daily = json.loads(automated.read_text(encoding="utf-8")) if automated.exists() else {}
+    if daily and not automated.with_suffix(".md").is_file():
+        raise ValueError("Missing Actions evidence")
     for site in sites:
         folder = site["directory"]
+        site.pop("live_date", None)
+        site.pop("live_passed", None)
+        site.pop("live_total", None)
+        if folder in daily:
+            row = daily[folder]
+            previous = Path(latest[folder][1]).stem if folder in latest else ""
+            if row["date"] >= previous:
+                latest[folder] = row["status"], f"docs/live-verification/latest.md#{folder}"
+                site.update(live_date=row["date"], live_total=len(row["tests"]),
+                            live_passed=sum(test[-1]["code"] == "PASS" for test in row["tests"].values()))
         for file in (site["module"], "run.py", "results"):
             if not (ROOT / folder / file).exists():
                 raise FileNotFoundError(f"{folder}/{file}")
@@ -78,7 +93,9 @@ def table(sites, zh):
         data = site["data_zh" if zh else "data"]
         status, link = site["live_verification"], site["live_verification_report"]
         image = f"![{STATES[status][zh]}](docs/assets/{status}{'-zh' if zh else ''}.svg)"
-        date = f"[{Path(link).stem}]({link})" if link else "—"
+        date = f"[{site.get('live_date', Path(link).stem)}]({link})" if link else "—"
+        if "live_total" in site:
+            image = f"[{image} {site['live_passed']}/{site['live_total']}]({link})"
         code, demo = ("源码", "示例") if zh else ("Source", "Run")
         rows.append(
             f"| [{site['name']}]({folder}/) | [{data}]({folder}/results/) | "

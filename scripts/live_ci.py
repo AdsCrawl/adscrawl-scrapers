@@ -1,0 +1,226 @@
+"""Run the live matrix. Public artifacts contain only test identifiers and fixed result codes."""
+from __future__ import annotations
+
+import ast
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+OFFLINE = {
+    "autoscout24-scraper": {"test_page_url"},
+    "glassdoor-scraper": {"test_glassdoor_url", "test_salary_range_parsing"},
+}
+STOP = {"PASS", "CDP_UNAVAILABLE", "CLEANUP_FAILED", "AUTH", "QUOTA", "CONFIG", "SKIP",
+        "COLLECTION", "TARGET_BLOCKED", "NO_RESULT", "INVALID_REQUEST"}
+TRANSIENT = {"TIMEOUT", "CONNECT_FAILED", "RATE_LIMIT", "SERVER_ERROR", "BROWSER_ERROR",
+             "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED", "ERR_CONNECTION_CLOSED"}
+CODES = STOP | TRANSIENT | {
+    "DATA_MISSING", "INVALID_RESPONSE", "SELECTOR_NOT_FOUND", "ACTION_FAILED", "HTTP_ERROR",
+    "EMPTY_ANSWER", "CONDITION_FAILED", "SESSION_LIMIT", "SCRAPE_FAILED", "API_ERROR",
+    "ASSERTION", "KEY_ERROR", "TYPE_ERROR", "INDEX_ERROR", "VALUE_ERROR", "ATTRIBUTE_ERROR",
+    "JSON_ERROR", "EXCEPTION", "TEARDOWN",
+}
+
+
+def discover():
+    suites = {}
+    for entry in json.loads((ROOT / "docs/catalog.json").read_text()):
+        site = entry["directory"]
+        if site == "dhl-scraper":
+            continue
+        if not re.fullmatch(r"[a-z0-9-]+-scraper", site) or site in suites:
+            raise ValueError("Invalid or duplicated catalog directory")
+        tree = ast.parse((ROOT / site / "test.py").read_text())
+        tests = [node.name for node in tree.body
+                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                 and node.name.startswith("test_") and node.name not in OFFLINE.get(site, ())]
+        if not tests or len(tests) != len(set(tests)):
+            raise ValueError(f"Missing or duplicated tests in {site}")
+        suites[site] = tests
+    return suites
+
+
+def select(suites, sites="", tests=""):
+    names = {name.strip() for name in sites.split(",")} if sites.strip() not in {"", "all"} else set(suites)
+    names = {name if name.endswith("-scraper") else name + "-scraper" for name in names}
+    if not names <= suites.keys():
+        raise ValueError("Unknown or excluded site")
+    selected = {site: suite for site, suite in suites.items() if site in names}
+    if tests.strip():
+        requested = {name.strip() for name in tests.split(",")}
+        if not requested <= {name for suite in selected.values() for name in suite}:
+            raise ValueError("Unknown test for selected sites")
+        selected = {site: [test for test in suite if test in requested]
+                    for site, suite in selected.items() if requested.intersection(suite)}
+    return selected
+
+
+def selection():
+    return select(discover(), os.getenv("SITES", ""), os.getenv("TESTS", ""))
+
+
+def classify(exc):
+    code = getattr(exc, "code", None)
+    if isinstance(code, str) and code in CODES - {"PASS"}:
+        return code
+    status = getattr(exc, "status", None)
+    if isinstance(code, str) and re.fullmatch(r"API_HTTP_\d{3}", code):
+        status = int(code[-3:])
+    if isinstance(status, int):
+        if status >= 500:
+            return "SERVER_ERROR"
+        return {400: "INVALID_REQUEST", 401: "AUTH", 402: "QUOTA", 403: "AUTH", 429: "RATE_LIMIT"}.get(
+            status, "API_ERROR")
+    return {
+        "AssertionError": "ASSERTION", "Failed": "ASSERTION", "KeyError": "KEY_ERROR",
+        "IndexError": "INDEX_ERROR", "ValueError": "VALUE_ERROR", "TypeError": "TYPE_ERROR",
+        "JSONDecodeError": "JSON_ERROR", "AttributeError": "ATTRIBUTE_ERROR",
+        "TimeoutError": "TIMEOUT", "AdsCrawlTimeoutError": "TIMEOUT", "Skipped": "SKIP",
+    }.get(type(exc).__name__, "EXCEPTION")
+
+
+class Collector:
+    result = "COLLECTION"
+    location = None
+
+    def pytest_runtest_makereport(self, item, call):
+        if call.excinfo is not None:
+            self.result = classify(call.excinfo.value) if call.when != "teardown" else "TEARDOWN"
+            for frame in call.excinfo.traceback:
+                path = Path(str(frame.path))
+                if path.parent == item.path.parent and re.fullmatch(r"[\w-]+\.py", path.name):
+                    self.location = f"{path.name}:{frame.lineno + 1}"
+
+    def pytest_runtest_logreport(self, report):
+        if report.skipped:
+            self.result = "SKIP"
+        elif report.when == "call" and report.passed:
+            self.result = "PASS"
+
+
+def attempt(site, test, directory):
+    import pytest
+    from adscrawl import AdsCrawl
+
+    # Record only sessions this process creates. The SDK's async API delegates
+    # to the sync CDP implementation. A killed test cannot run its own finally.
+    cdp = type(AdsCrawl().cdp)
+    create, close = cdp.create, cdp.close
+
+    def tracked_create(self, *args, **kwargs):
+        result = create(self, *args, **kwargs)
+        with (directory / "opened").open("a") as stream:
+            print(result["sessionId"], file=stream)
+        return result
+
+    def tracked_close(self, session_id, **kwargs):
+        result = close(self, session_id, **kwargs)
+        if result.get("closed"):
+            with (directory / "closed").open("a") as stream:
+                print(session_id, file=stream)
+        return result
+
+    cdp.create, cdp.close = tracked_create, tracked_close
+    report = Collector()
+    rc = pytest.main([f"{site}/test.py::{test}", "-q", "--tb=no", "--reruns=0", "-p", "no:cacheprovider"],
+                     plugins=[report])
+    if rc and report.result == "PASS":
+        report.result = "EXCEPTION"
+    (directory / "result").write_text(json.dumps([report.result, report.location]))
+
+
+def release(directory):
+    def ids(name):
+        path = directory / name
+        return set(path.read_text().splitlines()) if path.exists() else set()
+
+    remaining = ids("opened") - ids("closed")
+    if not remaining:
+        return True
+    from adscrawl import AdsCrawl
+    cdp = AdsCrawl().cdp
+    for session_id in remaining:
+        try:
+            cdp.close(session_id, timeout_ms=20_000)
+        except Exception:
+            pass
+    try:
+        return remaining.isdisjoint(row["sessionId"] for row in cdp.list(timeout_ms=20_000)["data"])
+    except Exception:
+        return False
+
+
+def execute(site, test):
+    with tempfile.TemporaryDirectory() as temp:
+        directory = Path(temp)
+        # Raw pytest logs can contain request headers, session URLs and scraped data.
+        with subprocess.Popen([sys.executable, __file__, "attempt", site, test, temp],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=ROOT) as proc:
+            try:
+                rc = proc.wait(timeout=300)
+            except subprocess.TimeoutExpired:
+                proc.send_signal(signal.SIGINT)
+                try:
+                    proc.wait(timeout=45)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+                rc = None
+        if not release(directory):
+            return ["CLEANUP_FAILED", None]
+        if rc is None:
+            return ["TIMEOUT", None]
+        if rc or not (directory / "result").exists():
+            return ["NO_RESULT", None]
+        return json.loads((directory / "result").read_text())
+
+
+def run_case(site, test):
+    attempts = []
+    for delay in (0, 10, 30):
+        if delay:
+            time.sleep(delay)
+        code, location = execute(site, test)
+        print(site, test, len(attempts) + 1, code, location or "", flush=True)
+        attempts.append({"code": code, "location": location})
+        if code in STOP or (code not in TRANSIENT and len(attempts) >= 2):
+            break
+    return attempts
+
+
+def run():
+    if not os.getenv("ADSCRAWL_API_KEY", "").strip():
+        raise SystemExit("Missing ADSCRAWL_API_KEY")
+    site = os.environ["SITE"]
+    suite = selection()[site]
+    path = Path(os.environ["RESULTS"]) / f"{site}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    results = {}
+    for test in suite:
+        results[test] = run_case(site, test)
+        path.write_text(json.dumps(results))
+        if results[test][-1]["code"] in {"CLEANUP_FAILED", "AUTH", "QUOTA"}:
+            break
+    return int(len(results) != len(suite) or any(row[-1]["code"] != "PASS" for row in results.values()))
+
+
+if __name__ == "__main__":
+    command = sys.argv[1]
+    if command == "plan":
+        selected = selection()
+        print(f"{len(selected)} sites, {sum(map(len, selected.values()))} live tests")
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("sites=" + json.dumps(list(selected)), file=output)
+    elif command == "attempt":
+        attempt(sys.argv[2], sys.argv[3], Path(sys.argv[4]))
+    elif command == "run":
+        sys.exit(run())
+    else:
+        raise SystemExit("Unknown live command")

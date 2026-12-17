@@ -1,32 +1,140 @@
-name: Live scraper test (uses credits)
+name: Daily live checks
 on:
+  schedule:
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       scraper:
-        description: 'One directory, for example amazon-scraper, or cdp for a US browser check'
-        required: true
+        description: 'all, comma-separated sites (amazon,google-play), or cdp for the probe only'
+        default: all
         type: string
+      tests:
+        description: 'Optional comma-separated test names. Filtered runs never publish.'
+        type: string
+
 permissions:
   contents: read
+concurrency:
+  group: daily-live-scrapers
+  cancel-in-progress: false
+env:
+  SITES: ${{ inputs.scraper || 'all' }}
+  TESTS: ${{ inputs.tests }}
+  ADSCRAWL_DEFAULT_COUNTRY: US
+  ADSCRAWL_CONCURRENCY: '1'
+  SAVE_TEST_RESULTS: 'false'
+
 jobs:
-  live:
-    if: github.ref == 'refs/heads/main'
+  plan:
+    if: github.repository == 'AdsCrawl/adscrawl-scrapers' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
+    outputs:
+      sites: ${{ steps.plan.outputs.sites }}
+      cdp: ${{ steps.probe.outputs.cdp }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - id: plan
+        if: env.SITES != 'cdp'
+        run: python scripts/live_ci.py plan
+      - run: python -m pip install -e .
+      - name: Check US CDP before site navigation
+        id: probe
+        env:
+          ADSCRAWL_API_KEY: ${{ secrets.ADSCRAWL_API_KEY }}
+        run: |
+          for delay in 0 15 45; do
+            sleep "$delay"
+            rc=0
+            python scripts/cdp_check.py || rc=$?
+            if [ "$rc" = 0 ]; then exit 0; fi
+            if [ "$rc" = 2 ]; then exit 2; fi
+          done
+          if [ "$rc" = 3 ] && [ "$SITES" != cdp ]; then
+            echo '::warning::CDP unavailable. Only compatible SDK document requests can run.'
+          else
+            exit "$rc"
+          fi
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.sites != ''
+    name: ${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        site: ${{ fromJSON(needs.plan.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Test each live operation
+        env:
+          ADSCRAWL_API_KEY: ${{ secrets.ADSCRAWL_API_KEY }}
+          ADSCRAWL_CDP_STATUS: ${{ needs.plan.outputs.cdp }}
+          SITE: ${{ matrix.site }}
+          RESULTS: ${{ runner.temp }}/results
+        run: python scripts/live_ci.py run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: '!cancelled()'
+        with:
+          name: live-${{ matrix.site }}
+          path: ${{ runner.temp }}/results/*.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
+  publish:
+    needs: [plan, check]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.sites != ''"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[dev]'
-      - name: Run selected site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: live-*
+          path: ${{ runner.temp }}/results
+          merge-multiple: true
+      - name: Summarize validated results and refresh both catalogs
         env:
-          ADSCRAWL_API_KEY: ${{ secrets.ADSCRAWL_API_KEY }}
-          ADSCRAWL_DEFAULT_COUNTRY: US
-          SELECTED_SCRAPER: ${{ inputs.scraper }}
+          ADSCRAWL_CDP_STATUS: ${{ needs.plan.outputs.cdp }}
+          GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ runner.temp }}/results
         run: |
-          if [ "$SELECTED_SCRAPER" = cdp ]; then
-            python scripts/cdp_check.py
-          else
-            python scripts/live_test.py
-          fi
+          mkdir -p "$RESULTS"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+            --jq '.jobs[] | [.name, .id] | @tsv' > "$RESULTS/jobs.tsv"
+          python scripts/publish_live.py
+          python scripts/update_catalog.py
+          python scripts/update_catalog.py --check
+      - name: Commit only full site reports
+        if: env.TESTS == ''
+        run: |
+          git config user.name AdsCrawl
+          git config user.email support@adscrawl.net
+          git add -- README.md README.zh-CN.md docs/catalog.json docs/live-verification/latest.{json,md}
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh live scraper checks (run $GITHUB_RUN_ID)"
+          git pull --rebase origin main
+          python scripts/update_catalog.py --check
+          git push origin HEAD:main

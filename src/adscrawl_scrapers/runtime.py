@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, AsyncIterator, Iterable
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from adscrawl import AsyncAdsCrawl, AdsCrawlAPIError
+from adscrawl import AsyncAdsCrawl, AdsCrawlAPIError, AdsCrawlConnectionError, AdsCrawlTimeoutError
 from loguru import logger as log
 from parsel import Selector
 from playwright.async_api import async_playwright, Error as BrowserError, TimeoutError as BrowserTimeout
@@ -235,6 +235,83 @@ async def _finish(coro):
     return result
 
 
+def _document_actions(request: Request) -> list[dict]:
+    """Translate only operations that the SPA endpoint can execute faithfully."""
+    if (request.method != "GET" or request.binary or request.session or request.headers
+            or request.body is not None or request.data is not None or request.waitForResponse
+            or request.javascript or request.waitUntil == "commit" or not request.render):
+        raise ScrapeError("This request requires an interactive session", code="CDP_UNAVAILABLE")
+    steps = []
+    for action in request.actions:
+        kind = action.get("type")
+        if (kind not in {"wait", "waitForSelector", "click", "fill", "scroll"}
+                or action.get("optional") or action.get("multiple")
+                or action.get("state", "visible") != "visible" or not action.get("clear", True)
+                or (kind == "scroll" and action.get("selector"))):
+            raise ScrapeError("Browser action requires CDP", code="CDP_UNAVAILABLE")
+        if kind == "scroll":
+            steps.extend(_scroll_actions(action.get("steps", 1)))
+        else:
+            steps.append({key: val for key, val in action.items()
+                          if key in {"type", "selector", "value", "milliseconds", "timeoutMs"}})
+    if request.autoScroll:
+        steps.extend(_scroll_actions(5))
+    if request.waitMs:
+        steps.append({"type": "wait", "milliseconds": request.waitMs})
+    return steps
+
+
+def _scroll_actions(count):
+    for _ in range(min(int(count), 20)):
+        yield {"type": "scroll", "y": 100000}
+        yield {"type": "wait", "milliseconds": 500}
+
+
+async def _fetch_document(sdk, request: Request) -> Response:
+    """Recover a public document on a missing CDP route, without a local web request."""
+    steps = _document_actions(request)
+    params = dict(request.browser_settings(), url=request.url, timeoutMs=request.timeoutMs,
+                  waitUntil=request.waitUntil)
+    timeout = request.timeoutMs + 30_000
+    url = request.url
+    try:
+        if steps:
+            result = await sdk.spa.extract({
+                **params, "actions": steps,
+                "fields": {"document": {"source": "dom", "selector": "html", "value": "html", "required": True}},
+            }, timeout_ms=timeout)
+            content = result["data"].get("document")
+            url = result["page"]["url"]
+            transport = "spa"
+        else:
+            content = await sdk.html({
+                **params, "contentMode": "html", "maxAge": 0, "storeInCache": False,
+            }, timeout_ms=timeout)
+            transport = "html"
+    except AdsCrawlAPIError as error:
+        code = error.code or f"API_HTTP_{error.status}"
+        raise ScrapeError(f"AdsCrawl document request returned HTTP {error.status}", code=code) from None
+    except (AdsCrawlTimeoutError, AdsCrawlConnectionError) as error:
+        code = "TIMEOUT" if isinstance(error, AdsCrawlTimeoutError) else "CONNECT_FAILED"
+        raise ScrapeError("AdsCrawl document request failed", code=code) from None
+    if not isinstance(content, str) or not content.strip():
+        raise ScrapeError("Empty document", code="DATA_MISSING")
+    # Neither API returns the original HTTP status. Never invent a target 200.
+    page = Response(url, content, status_code=0, request_url=request.url, raw=content.encode(),
+                    diagnostics={"transport": transport})
+    if request.waitForSelector:
+        selector = request.waitForSelector
+        found = (page.selector.xpath(selector) if selector.startswith(("/", "("))
+                 else page.selector.css(selector))
+        if not found:
+            raise ScrapeError("Missing required element in rendered document", response=page,
+                              code="SELECTOR_NOT_FOUND")
+    if request.contentMode == "markdown":
+        from markdownify import markdownify
+        page.content = markdownify(page.selector.css("main").get() or content, heading_style="ATX")
+    return page
+
+
 class _Session:
     def __init__(self, sdk, settings):
         self.sdk, self.settings = sdk, settings
@@ -252,7 +329,7 @@ class _Session:
             self.info = await asyncio.shield(creation)
         except AdsCrawlAPIError as error:
             # This is the session endpoint, before navigation to the target site.
-            code = "CDP_UNAVAILABLE" if error.status == 404 else str(error.code or "API_ERROR")
+            code = "CDP_UNAVAILABLE" if error.status == 404 else str(error.code or f"API_HTTP_{error.status}")
             raise ScrapeError(f"AdsCrawl CDP creation returned HTTP {error.status}", code=code) from None
         except asyncio.CancelledError:
             self.info = await creation
@@ -393,7 +470,16 @@ class ScraperClient:
         task = asyncio.current_task()
         self._active_requests[task] = _SCOPE.get()
         try:
-            return await self._fetch(request)
+            # The daily probe can detect a missing CDP route once for the whole run.
+            if os.getenv("ADSCRAWL_CDP_STATUS") != "unavailable":
+                try:
+                    return await self._fetch(request)
+                except ScrapeError as error:
+                    if error.code != "CDP_UNAVAILABLE":
+                        raise
+            self._bind_loop()
+            async with self._gate:
+                return await _fetch_document(self._sdk, request)
         finally:
             self._active_requests.pop(task, None)
 

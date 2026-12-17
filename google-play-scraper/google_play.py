@@ -52,7 +52,7 @@ async def _fetch(request: Request) -> Response:
             timeout = min(request.timeoutMs, 45_000)
             params = {
                 **request.browser_settings(),
-                "url": request.url, "contentMode": "html",
+                "url": request.url, "contentMode": "html", "maxAge": 0, "storeInCache": False,
                 "waitUntil": "domcontentloaded", "timeoutMs": timeout,
                 "userAgentMode": "random", "userAgentOs": "windows",
             }

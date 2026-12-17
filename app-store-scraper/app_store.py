@@ -188,7 +188,8 @@ async def scrape_app_metadata(app_id: str, country: str = "us") -> Dict:
         try:
             html = await AsyncAdsCrawl().html({
                 "url": page_url, "countryCode": BASE_CONFIG["countryCode"],
-                "contentMode": "html", "waitUntil": "domcontentloaded", "timeoutMs": 45_000,
+                "contentMode": "html", "maxAge": 0, "storeInCache": False,
+                "waitUntil": "domcontentloaded", "timeoutMs": 45_000,
             })
         except AdsCrawlAPIError as failure:
             raise ScrapeError(f"AdsCrawl HTML API HTTP {failure.status}", code="API_ERROR") from None

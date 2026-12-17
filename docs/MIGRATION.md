@@ -11,8 +11,8 @@ deduplication fixes were adapted to the AdsCrawl client. The provider-specific
 request options and scheduled live workflow remain separate.
 
 The shared client uses AdsCrawl Python SDK 0.2.x. A 404 from session creation
-is reported as `CDP_UNAVAILABLE`. App Store metadata and Google Play document
-requests can read the public HTML through the SDK in this case. The App Store
+is reported as `CDP_UNAVAILABLE`. Compatible public GET requests can use SDK HTML or SPA in this case.
+These responses use status 0 when the original HTTP status is unknown. The App Store
 page has fewer fields than the lookup API. Reviews and binary requests still
 require their original endpoints. See the [targeted live checks](live-verification/2026-12-17.md).
 
@@ -73,8 +73,11 @@ configuration compatibility and imports for all 81 modules. They do not establis
 that third-party selectors, endpoints, access requirements or flight dates remain
 valid. Historical `results/` files are attributed upstream samples.
 
-Live tests are opt-in and billable. Review selected entry points before running.
-No scheduled live jobs or notification integrations from upstream are enabled.
+[Live checks](../.github/workflows/live.yml) run daily at 00:00 UTC on main and consume credits.
+Each site has a separate job. Only full site suites replace the dated results in both READMEs.
+The job retries transient failures after 10 and 30 seconds and other retryable failures after 10 seconds.
+Credentials are provided by the ADSCRAWL_API_KEY repository secret. The publisher receives only
+validated case names, error codes and source locations. DHL and three offline helpers are excluded.
 
 Google AI Mode now uses deterministic markup extraction instead of an LLM. Its
 answer and source-card selectors are configurable through

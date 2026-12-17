@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="23" role="img" aria-label="CDP blocked">
+  <rect width="100" height="23" rx="6" fill="#ede9fe"/>
+  <circle cx="12" cy="11.5" r="3.5" fill="#5b21b6"/>
+  <text x="56" y="16" fill="#5b21b6" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">CDP blocked</text>
+</svg>

@@ -2,7 +2,7 @@
 
 # AdsCrawl Scrapers
 
-[![Offline checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml) &nbsp; [English](README.md) · **简体中文**
+[![Daily live checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml/badge.svg?branch=main)](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml) [![Offline checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml/badge.svg?branch=main)](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/offline.yml) &nbsp; [English](README.md) · **简体中文**
 
 使用 [AdsCrawl Python SDK](https://github.com/AdsCrawl/adscrawl-python) 采集商品价格、评论、搜索结果、职位和航班等数据。每个站点都提供解析代码、可运行的示例、样例数据和在线测试。运行前可先在[站点目录](#站点目录)查看最近一次整站测试结果。
 
@@ -100,7 +100,9 @@ python scripts/check_catalog.py
 python scripts/update_catalog.py --check
 ```
 
-设置密钥后，运行 `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py` 可测试该站点的全部用例，会消耗积分。[在线工作流](.github/workflows/live.yml)只在手动选择站点后运行。`artifacts/scrape-failures/` 中的诊断文件可能包含网页内容，请勿公开。
+[每日在线实测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)按北京时间每天 08:00 调度，默认使用美国线路。DHL 暂停测试。超时和连接错误最多重试两次，数据校验失败重试一次。创建临时 CDP 会话持续返回 404 时，兼容的公开页面改用 AdsCrawl HTML 或 SPA 接口，依赖会话的用例记为受阻。不会启用 Cloud Browser。
+
+在 Actions 中选择 **Run workflow**，输入 `all`、`google-play,amazon` 或 `cdp`。整站运行自动更新下方的通过数、用例总数和报告链接。指定 `tests` 只生成本次运行摘要。在线测试和重试会消耗积分。也可在本机设置密钥后运行 `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`。请勿公开 `artifacts/scrape-failures/` 中的网页内容。
 
 [请求与会话机制](docs/MIGRATION.md) · [共用客户端](src/adscrawl_scrapers/runtime.py) · [函数目录](docs/catalog.json) · [AI 引用索引](llms.txt)
 
