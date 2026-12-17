@@ -16,7 +16,7 @@ import jmespath
 from typing import Dict, List
 from urllib.parse import urlencode, quote, urlparse, parse_qs
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -31,7 +31,12 @@ def parse_post(response: Response) -> Dict:
     """parse hidden post data from HTML"""
     selector = response.selector
     data = selector.xpath("//script[@id='__UNIVERSAL_DATA_FOR_REHYDRATION__']/text()").get()
-    post_data = json.loads(data)["__DEFAULT_SCOPE__"]["webapp.video-detail"]["itemInfo"]["itemStruct"]
+    scope = (json.loads(data).get("__DEFAULT_SCOPE__") or {}) if data else {}
+    detail = scope.get("webapp.video-detail") or {}
+    post_data = (detail.get("itemInfo") or {}).get("itemStruct")
+    if not post_data:
+        code = "POST_NOT_FOUND" if str(detail.get("statusCode")) == "10204" else "DATA_MISSING"
+        raise ScrapeError("TikTok post data missing", response=response, code=code)
     parsed_post_data = jmespath.search(
         """{
         id: id,
@@ -56,8 +61,12 @@ async def scrape_posts(urls: List[str]) -> List[Dict]:
     to_scrape = [Request(url, **BASE_CONFIG, render=True) for url in urls]
     data = []
     async for response in CLIENT.fetch_many(to_scrape):
-        post_data = parse_post(response)
-        data.append(post_data)
+        try:
+            data.append(parse_post(response))
+        except ScrapeError as error:
+            if error.code != "POST_NOT_FOUND":
+                raise
+            log.warning("Skipping an unavailable TikTok post")
     log.success(f"scraped {len(data)} posts from post pages")
     return data
 

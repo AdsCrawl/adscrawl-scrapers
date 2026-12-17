@@ -9,6 +9,7 @@ from adscrawl_scrapers import managed
 import os
 import json
 import re
+from urllib.parse import urlsplit
 from typing import Dict, List, Optional, TypedDict
 from loguru import logger as log
 from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
@@ -138,8 +139,8 @@ async def scrape_listings(urls: List[str]) -> List[LoopnetListing]:
     to_scrape = [Request(url, **BASE_CONFIG) for url in urls]
     listings = []
     async for result in CLIENT.fetch_many(to_scrape):
-        if isinstance(result, ScrapeError):
-            log.error("scrape failed, skipping")
+        if urlsplit(result.url).path.lower().rstrip("/") == "/listingnotfound":
+            log.warning("Skipping a removed LoopNet listing")
             continue
         try:
             log.info("parsing listing {}", result.url)

@@ -162,7 +162,8 @@ def parse_search(response: Response) -> List[AirbnbSearchResult]:
                     "id": listing_id,
                     "url": f"https://www.airbnb.com/rooms/{listing_id}",
                     "title": item.get("title"),
-                    "room_type": item.get("subtitle"),
+                    "room_type": (item.get("nameLocalized") or {}).get("localizedStringWithTranslationPreference")
+                    or item.get("subtitle"),
                     "rating": rating,
                     "review_count": review_count,
                     "price_total": price,

@@ -40,9 +40,10 @@ def _load_search_api(result) -> dict:
     try:
         return json.loads(result.content)
     except json.JSONDecodeError:
-        message = f"zillow.com returned a search API response that is not JSON (status {result.upstream_status_code}), the request was likely blocked"
-        log.error(message)
-        raise Exception(message)
+        raise ScrapeError(
+            f"Zillow search returned non-JSON data (HTTP {result.status_code})",
+            response=result, code="INVALID_RESPONSE",
+        ) from None
 
 
 @managed

@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, TypedDict
 from urllib.parse import urlencode
 
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient
+from adscrawl_scrapers import Request, ScraperClient, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -306,6 +306,14 @@ async def scrape_hotels(property_ids: List[str]) -> List[MarriottHotel]:
     ]
     results = []
     async for response in CLIENT.fetch_many(to_scrape):
-        results.append(parse_hotel(json.loads(response.content)))
+        payload = response.json()
+        prop = (payload.get("data") or {}).get("property") or {}
+        if not prop.get("basicInformation"):
+            errors = payload.get("errors") or []
+            if any((e.get("extensions") or {}).get("code") == "NOT_FOUND" for e in errors):
+                log.warning("Skipping an unknown Marriott property")
+                continue
+            raise ScrapeError("Marriott property data missing", response=response, code="DATA_MISSING")
+        results.append(parse_hotel(payload))
     log.success("scraped {} hotel details", len(results))
     return results

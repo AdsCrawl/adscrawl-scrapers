@@ -11,7 +11,7 @@ import os
 import json
 import re
 import math
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 from typing import Dict, List
 from typing_extensions import TypedDict
 from collections import defaultdict
@@ -147,7 +147,7 @@ def parse_search_data(response: Response) -> List[Dict]:
             "currency": box.xpath(".//span[contains(@class, 'item-price')]/span/text()").get(),
             "parking_included": True if parking else False,
             "details": box.xpath(".//div[contains(@class, 'item-detail-char')]/span[not(contains(text(), 'Parking'))]/text()").getall(),
-            "description": box.xpath(".//div[contains(@class, 'item-description')]/p/text()").get().replace('\n', ''),
+            "description": " ".join(" ".join(box.css(".item-description p ::text").getall()).split()) or None,
             "tags": box.xpath(".//div[@class='listing-tags-container']/span/text()").getall(),
             "listing_company": box.xpath(".//picture[@class='logo-branding']/a/@title").get(),
             "listing_company_url": "https://www.idealista.com" + company_url if company_url else None
@@ -171,12 +171,25 @@ async def scrape_properties(urls: List[str]) -> List[PropertyResult]:
     to_scrape = [Request(url, **BASE_CONFIG) for url in urls]
     async for response in CLIENT.fetch_many(to_scrape):
         # skip invalid property pages
-        if response.upstream_status_code != 200:
+        if response.status_code != 200:
             log.warning(f"can't scrape property: {response.url}")
             continue
         properties.append(parse_property(response))
     log.success(f"scraped {len(properties)} property listings")
     return properties
+
+
+async def _first_search_page(url: str) -> Response | None:
+    try:
+        page = await CLIENT.fetch(Request(url, **BASE_CONFIG))
+    except ScrapeError as error:
+        page = error.response
+        if error.code != "HTTP_ERROR" or page is None or page.status_code != 404:
+            raise
+        if not page.selector.css("#zero-results-container"):
+            raise
+        return None
+    return None if page.selector.css("#zero-results-container") else page
 
 
 @managed
@@ -189,7 +202,9 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
     :param scrape_all_pages: Whether to scrape all pages found in search result:
     :param max_scrape_pages: Number of max pages to scrape
     """
-    first_page = await CLIENT.fetch(Request(url, **BASE_CONFIG))
+    first_page = await _first_search_page(url)
+    if first_page is None:
+        return []
     property_urls = parse_search(first_page)
     total_results = first_page.selector.css("h1#h1-container").re(": (.+) houses")[0]
     total_pages = math.ceil(int(total_results.replace(",", "")) / 30)
@@ -224,7 +239,9 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
 @managed
 async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     """scrape Idealista search results"""
-    first_page = await CLIENT.fetch(Request(url, **BASE_CONFIG))
+    first_page = await _first_search_page(url)
+    if first_page is None:
+        return []
     data = parse_search_data(first_page)
     search_data = data["search_data"]
     max_pages = data["max_pages"]

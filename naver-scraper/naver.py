@@ -285,12 +285,16 @@ def parse_web_search(result: Response) -> dict[str, Any]:
 
                 click_log = props.get("clickLog", {})
                 rank = click_log.get("title", {}).get("r") or click_log.get("profile", {}).get("r") or len(results) + 1
+                snippet = props.get("bodyText")
+                if not snippet:
+                    lines = (props.get("list") or {}).get("contents") or []
+                    snippet = " ".join(row["text"] for row in lines if isinstance(row, dict) and row.get("text"))
 
                 results.append(
                     {
                         "title": title,
                         "url": url,
-                        "snippet": props.get("bodyText", "").replace("<mark>", "").replace("</mark>", ""),
+                        "snippet": snippet.replace("<mark>", "").replace("</mark>", ""),
                         "source": source,
                         "rank": rank,
                     }
@@ -548,9 +552,10 @@ def _parse_blog(result: Response, original_url: str) -> BlogPost:
     )
     author = sel.css("span.nick ::text, a.blog_author ::text").get()
     date = sel.css("span.se_publishDate ::text, em.se_publishDate ::text").get()
-    images = sel.css(
-        "div.se-title-cover img::attr(src), div.se-main-container .se-module-image img::attr(src)"
-    ).getall()
+    images = [
+        src for image in sel.css("div.se-title-cover img, div.se-main-container .se-module-image img")
+        if (src := image.attrib.get("data-lazy-src") or image.attrib.get("src"))
+    ]
     category = sel.css("div.blog2_series a::text").get()
 
     return {

@@ -70,6 +70,7 @@ def _plain_text(html: Optional[str]) -> Optional[str]:
     """flatten a Goodreads review body, which arrives as an HTML fragment, into plain text"""
     if not html:
         return None
+    html = re.sub(r"<br\b[^>]*>", " ", html, flags=re.IGNORECASE)
     return " ".join(Selector(text=html).xpath("string()").get("").split()) or None
 
 
@@ -175,6 +176,8 @@ def parse_book(response: Response) -> Dict:
     """parse book page and return book data"""
     sel = response.selector
     ld = _find_book_ld_json(sel)
+    if not ld and not sel.css('h1[data-testid="bookTitle"]'):
+        raise ScrapeError("Goodreads book data missing", response=response, code="DATA_MISSING")
     rating = ld.get("aggregateRating") or {}
     authors = ld.get("author") or []
 

@@ -12,7 +12,7 @@ import asyncio
 import os
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 import urllib.parse
 from pathlib import Path
 from loguru import logger as log
@@ -69,10 +69,10 @@ class ZoroSearchListing(TypedDict):
 
 
 def _timestamp_to_iso(timestamp_ms: int) -> str:
-    """Convert millisecond timestamp to ISO format string."""
-    if not timestamp_ms:
+    """Format an epoch timestamp in UTC, retaining the existing suffix-free ISO format."""
+    if timestamp_ms in (None, ""):
         return ""
-    return datetime.fromtimestamp(timestamp_ms / 1000).isoformat()
+    return datetime.fromtimestamp(timestamp_ms / 1000, tz=timezone.utc).replace(tzinfo=None).isoformat()
 
 
 def parse_reviews(xhr_calls: List[Dict]) -> List[ZoroReview]:

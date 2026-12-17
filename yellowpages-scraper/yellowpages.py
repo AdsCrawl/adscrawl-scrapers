@@ -12,7 +12,7 @@ import json
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -96,9 +96,16 @@ async def scrape_search(
         return base_url + urlencode(parameters)
 
     log.info(f'scraping "{query}" in "{location}"')
-    first_page = await CLIENT.fetch(
-        Request(make_search_url(1), **BASE_CONFIG)
-    )
+    try:
+        first_page = await CLIENT.fetch(Request(make_search_url(1), **BASE_CONFIG))
+    except ScrapeError as error:
+        page = error.response
+        if (error.code == "HTTP_ERROR" and page is not None and page.status_code == 404
+                and page.selector.css("#no-results")):
+            return []
+        raise
+    if first_page.selector.css("#no-results"):
+        return []
     result = parse_search(first_page)
     search_data = result["data"]
 

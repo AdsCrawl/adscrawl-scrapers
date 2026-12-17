@@ -274,8 +274,8 @@ def parse_store_locations(response: Response) -> Dict:
         # target.com sometimes answers this request with an HTML "Access to this page has been denied" page (HTTP 435)
         title = response.selector.css("title::text").get()
         raise ValueError(
-            f"target.com answered the store location request with HTTP {response.upstream_status_code} "
-            f"({title}) instead of JSON: {response.url}"
+            f"target.com answered the store location request with HTTP {response.status_code} "
+            f"({title}) instead of JSON"
         )
     data = json.loads(response.content)
     store = data.get("data", {}).get("store")

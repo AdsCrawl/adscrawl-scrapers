@@ -6,6 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from adscrawl_scrapers.urls import page_url
 import os
 import json
 from adscrawl_scrapers import Request, ScraperClient, Response
@@ -27,8 +28,8 @@ def parse_search(result: Response):
     # select the __NEXT_DATA__ script from the HTML
     next_data = result.selector.css("script[id='__NEXT_DATA__']::text").get()
     # extract ads listing data from the search page
-    ads_data = json.loads(next_data)["props"]["pageProps"]["searchData"]["ads"]
-    return ads_data
+    search = json.loads(next_data)["props"]["pageProps"]["searchData"]
+    return [] if search.get("total") == 0 else search["ads"]
 
 
 def _max_search_pages(result: Response):
@@ -55,6 +56,8 @@ async def scrape_search(
     log.info("scraping search {}", url)
     first_page = await CLIENT.fetch(Request(url, **BASE_CONFIG))
     search_data = parse_search(first_page)
+    if not search_data:
+        return []
     total_search_pages = _max_search_pages(first_page)
     # scrape a specfic amount of search pages
     if scrape_all_pages == False and max_pages < total_search_pages:
@@ -65,7 +68,7 @@ async def scrape_search(
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     # add the ramaining pages in a scraping list
     _other_pages = [
-        Request(f"{first_page.url}&page={page}", **BASE_CONFIG)
+        Request(page_url(first_page.url, page), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     # scrape the remaining pages concurrently

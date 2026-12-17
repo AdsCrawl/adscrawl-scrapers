@@ -34,7 +34,7 @@ def check():
                 if isinstance(node, ast.Import):
                     assert all(not a.name.startswith('scrapfly') for a in node.names), path
                 if isinstance(node, ast.Attribute):
-                    assert node.attr not in {'scrape_result','async_scrape','concurrent_scrape','api_response','max_concurrency'}, (path,node.lineno,node.attr)
+                    assert node.attr not in {'scrape_result','upstream_status_code','async_scrape','concurrent_scrape','api_response','max_concurrency'}, (path,node.lineno,node.attr)
                 if isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Store):
                     if isinstance(node.slice, ast.Constant) and node.slice.value in {'cache_clear', 'cache_ttl', 'proxy_pool', 'render_js', 'wait_for_selector'}:
                         raise AssertionError((path, node.lineno, 'obsolete provider option', node.slice.value))

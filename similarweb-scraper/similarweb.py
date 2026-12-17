@@ -6,6 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
+from urllib.parse import urlsplit
 
 import re
 import os
@@ -52,6 +53,9 @@ async def scrape_website(domains: List[str]) -> List[Dict]:
     ]
     data = []
     async for response in CLIENT.fetch_many(to_scrape):
+        if urlsplit(response.url).path.rstrip("/") == "/website":
+            log.warning("Skipping a domain redirected to the Similarweb directory")
+            continue
         website_data = parse_hidden_data(response)["layout"]["data"]
         data.append(website_data)
     log.success(f"scraped {len(data)} website insights from similarweb website pages")

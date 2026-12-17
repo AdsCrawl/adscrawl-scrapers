@@ -64,9 +64,15 @@ def build_hotel_search_url(destination: str, check_in: str, check_out: str, adul
     })
 
 
+CABINS = {"economy": None, "premium_economy": "premium", "business": "business", "first": "first"}
+
+
 def build_flight_search_url(
-    origin: str, destination: str, departure_date: str, return_date: Optional[str] = None, adults: int = 1
+    origin: str, destination: str, departure_date: str, return_date: Optional[str] = None,
+    adults: int = 1, cabin_class: str = "economy",
 ) -> str:
+    if cabin_class not in CABINS:
+        raise ValueError(f"cabin_class must be one of {', '.join(CABINS)}")
     origin, destination = origin.upper(), destination.upper()
     departure = datetime.strptime(departure_date, "%Y-%m-%d").strftime("%m/%d/%Y")
     params = {
@@ -75,6 +81,8 @@ def build_flight_search_url(
         "trip": "oneway",
         "mode": "search",
     }
+    if CABINS[cabin_class]:
+        params["options"] = f"cabinclass:{CABINS[cabin_class]}"
     if return_date:
         arrival = datetime.strptime(return_date, "%Y-%m-%d").strftime("%m/%d/%Y")
         params["leg2"] = f"from:{destination},to:{origin},departure:{arrival}TANYT"
@@ -294,7 +302,7 @@ async def scrape_flight_search(
     origin, destination = origin.upper(), destination.upper()
 
     search_response = await CLIENT.fetch(Request(
-        url=build_flight_search_url(origin, destination, departure_date, return_date, adults),
+        url=build_flight_search_url(origin, destination, departure_date, return_date, adults, cabin_class),
         session=session,
         autoScroll=True,
         waitForResponse="graphql",

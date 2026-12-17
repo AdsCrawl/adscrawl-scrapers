@@ -119,6 +119,15 @@ async def scrape_products(urls: List[str]):
     return products
 
 
+def _search_products(results: Dict) -> List[Dict]:
+    products = results["productsById"]
+    organic = (results["query"].get("productStyleIds") or {}).get("organic")
+    if organic is None:
+        return list(products.values())
+    ids = {str(value) for value in organic}
+    return [item for key, item in products.items() if str(key) in ids]
+
+
 @managed
 async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     """Scrape nordstom search pages for product listings"""
@@ -127,7 +136,7 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     # parse first page for product search data and total amount of pages:
     data = find_hidden_data(first_page)
     _first_page_results = nested_lookup("productResults", data)[0]
-    products = list(_first_page_results["productsById"].values())
+    products = _search_products(_first_page_results)
     paging_info = _first_page_results["query"]
     total_pages = paging_info["pageCount"]
 
@@ -142,6 +151,6 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     async for result in CLIENT.fetch_many(_other_pages):
         data = find_hidden_data(result)
         data = nested_lookup("productResults", data)[0]
-        products.extend(list(data["productsById"].values()))
+        products.extend(_search_products(data))
     log.success(f"scraped {len(products)} product listings from search pages")
     return products

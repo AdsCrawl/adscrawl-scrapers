@@ -14,7 +14,7 @@ import asyncio
 from typing import Dict, List, TypedDict, Any
 from urllib.parse import urlencode
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -66,6 +66,8 @@ def parse_search(response: Response) -> List[Dict]:
     data = json.loads(data)
     total_results = data["props"]["pageProps"]["initialData"]["searchResult"]["itemStacks"][0]["count"]
     results = data["props"]["pageProps"]["initialData"]["searchResult"]["itemStacks"][0]["items"]
+    # Older responses omit the type, newer ones include non-product tiles.
+    results = [item for item in results if item.get("__typename", "Product") == "Product"]
     return {"results": results, "total_results": total_results}
 
 
@@ -93,8 +95,17 @@ async def scrape_products(urls: List[str]) -> List[Dict]:
     # Create a scraping task for each URL
     to_scrape_tasks = [_scrape_product_with_fallback(url) for url in urls]
 
-    # Run all scraping tasks concurrently
-    results = await asyncio.gather(*to_scrape_tasks)
+    # A removed product should not discard the other pages. Account and
+    # transport failures must still reach the caller.
+    results = []
+    for item in await asyncio.gather(*to_scrape_tasks, return_exceptions=True):
+        if isinstance(item, ScrapeError) and item.code == "HTTP_ERROR":
+            if item.response is not None and item.response.status_code in (404, 410):
+                log.warning("Skipping a removed Walmart product")
+                continue
+        if isinstance(item, BaseException):
+            raise item
+        results.append(item)
 
     log.success(f"scraped {len(results)} product pages")
     return results
