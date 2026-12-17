@@ -45,11 +45,11 @@
       "find_aliexpress_products"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "blocked",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#aliexpress-scraper",
     "live_date": "2026-12-17",
     "live_total": 4,
-    "live_passed": 0
+    "live_passed": 2
   },
   {
     "name": "Allegro",
@@ -80,7 +80,7 @@
       "scrape_product"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#amazon-scraper",
     "live_date": "2026-12-17",
     "live_total": 3,
@@ -187,11 +187,11 @@
       "scrape_reviews"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#capterra-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
-    "live_passed": 1
+    "live_passed": 2
   },
   {
     "name": "ChatGPT",
@@ -374,11 +374,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#fashionphile-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
-    "live_passed": 0
+    "live_passed": 1
   },
   {
     "name": "G2",
@@ -415,7 +415,7 @@
     "live_verification_report": "docs/live-verification/latest.md#glassdoor-scraper",
     "live_date": "2026-12-17",
     "live_total": 4,
-    "live_passed": 2
+    "live_passed": 3
   },
   {
     "name": "GOAT",
@@ -429,11 +429,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#goat-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
-    "live_passed": 0
+    "live_passed": 2
   },
   {
     "name": "Goibibo",
@@ -446,7 +446,7 @@
       "scrape_flight_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#goibibo-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
@@ -572,11 +572,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#idealista-scraper",
     "live_date": "2026-12-17",
     "live_total": 3,
-    "live_passed": 2
+    "live_passed": 3
   },
   {
     "name": "idealo",
@@ -699,11 +699,11 @@
       "scrape_jobs"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#indeed-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
-    "live_passed": 1
+    "live_passed": 0
   },
   {
     "name": "Instagram",
@@ -876,11 +876,11 @@
       "scrape_news_article"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#naver-scraper",
     "live_date": "2026-12-17",
     "live_total": 4,
-    "live_passed": 2
+    "live_passed": 4
   },
   {
     "name": "Nordstrom",
@@ -1003,11 +1003,11 @@
       "scrape_property_for_rent"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#redfin-scraper",
     "live_date": "2026-12-17",
     "live_total": 3,
-    "live_passed": 0
+    "live_passed": 1
   },
   {
     "name": "Rightmove",
@@ -1077,11 +1077,11 @@
       "scrape_product_urls"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#shopify-scraper",
     "live_date": "2026-12-17",
     "live_total": 5,
-    "live_passed": 2
+    "live_passed": 5
   },
   {
     "name": "Similarweb",
@@ -1112,7 +1112,7 @@
       "scrape_flights"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#skyscanner-scraper",
     "live_date": "2026-12-17",
     "live_total": 1,
@@ -1274,7 +1274,7 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#vestiairecollective-scraper",
     "live_date": "2026-12-17",
     "live_total": 2,
