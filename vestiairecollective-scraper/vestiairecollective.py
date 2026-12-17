@@ -106,7 +106,7 @@ async def retry_failure(url: str, _retries: int = 0):
             Request(
                 url,
                 **BASE_CONFIG,
-                render=True,
+                requireNetwork=True, render=True,
                 actions=[
                     {"type": 'waitForSelector', 'selector': "[data-cy='productCard__productLink']", 'timeoutMs': 15000, "optional": True}
                 ],
@@ -120,6 +120,8 @@ async def retry_failure(url: str, _retries: int = 0):
                 raise Exception("Unable to scrape first search page, max retries exceeded")
         return response
     except Exception as e:
+        if isinstance(e, ScrapeError) and e.code == "CDP_UNAVAILABLE":
+            raise
         if _retries < max_retries:
             log.debug("Retrying failed request")
             return await retry_failure(url, _retries=_retries + 1)

@@ -58,6 +58,7 @@ class Request:
     javascript: str | None = None
     contentMode: str = "html"
     raiseOnHttpError: bool = True
+    requireNetwork: bool = False
 
     def __post_init__(self):
         parsed = urlsplit(self.url)
@@ -237,8 +238,9 @@ async def _finish(coro):
 
 def _document_actions(request: Request) -> list[dict]:
     """Translate only operations that the SPA endpoint can execute faithfully."""
-    if (request.method != "GET" or request.binary or request.session or request.headers
-            or request.body is not None or request.data is not None or request.waitForResponse
+    if (request.method != "GET" or request.binary or request.session
+            or any(name.lower() != "cookie" for name in request.headers)
+            or request.body is not None or request.data is not None or request.waitForResponse or request.requireNetwork
             or request.javascript or request.waitUntil == "commit" or not request.render):
         raise ScrapeError("This request requires an interactive session", code="CDP_UNAVAILABLE")
     steps = []
@@ -267,11 +269,42 @@ def _scroll_actions(count):
         yield {"type": "wait", "milliseconds": 500}
 
 
+def _document_content(html: str) -> str:
+    """Restore JSON only when Chromium wraps the entire response in a pre element."""
+    if "<pre" not in html[:1024] or not html.lstrip().startswith("<"):
+        return html
+    doc = Selector(text=html)
+    raw = doc.xpath(
+        "//body[count(pre)=1 and not(*[not(self::pre or self::div[@class='json-formatter-container'])])"
+        " and not(normalize-space(text()))]/pre[not(*)]/text()"
+    ).get()
+    if raw and raw.lstrip().startswith(("{", "[")):
+        try:
+            json.loads(raw.lstrip().removeprefix("{}&&"))
+        except ValueError:
+            return html
+        return raw
+    return html
+
+
 async def _fetch_document(sdk, request: Request) -> Response:
     """Recover a public document on a missing CDP route, without a local web request."""
     steps = _document_actions(request)
+    if request.waitForSelector and not steps:
+        # HTML may be a plain HTTP fetch. Use the rendered SPA document for
+        # dynamic selectors. Unlike SPA's visible-only wait, CDP also accepts
+        # hidden script tags and metadata, so check attachment locally below.
+        steps.append({"type": "wait", "milliseconds": min(2500, request.timeoutMs // 2)})
     params = dict(request.browser_settings(), url=request.url, timeoutMs=request.timeoutMs,
                   waitUntil=request.waitUntil)
+    if request.headers:
+        jar = SimpleCookie()
+        for header in request.headers.values():
+            jar.load(header)
+        if not jar:
+            raise ScrapeError("Unsupported cookie header", code="CDP_UNAVAILABLE")
+        params["cookies"] = [{"name": name, "value": item.value, "domain": urlsplit(request.url).hostname}
+                             for name, item in jar.items()]
     timeout = request.timeoutMs + 30_000
     url = request.url
     try:
@@ -290,12 +323,24 @@ async def _fetch_document(sdk, request: Request) -> Response:
             transport = "html"
     except AdsCrawlAPIError as error:
         code = error.code or f"API_HTTP_{error.status}"
+        if error.status in {401, 402, 429}:
+            code = f"API_HTTP_{error.status}"
+        if code == "TARGET_HTTP_ERROR" and isinstance(error.body, dict):
+            upstream = error.body.get("upstreamStatus")
+            if isinstance(upstream, int) and 400 <= upstream <= 599:
+                failure = Response(request.url, status_code=upstream, request_url=request.url)
+                if not request.raiseOnHttpError:
+                    return failure
+                raise ScrapeError(f"Target returned HTTP {upstream}", code="HTTP_ERROR", response=failure) from None
         raise ScrapeError(f"AdsCrawl document request returned HTTP {error.status}", code=code) from None
     except (AdsCrawlTimeoutError, AdsCrawlConnectionError) as error:
         code = "TIMEOUT" if isinstance(error, AdsCrawlTimeoutError) else "CONNECT_FAILED"
         raise ScrapeError("AdsCrawl document request failed", code=code) from None
     if not isinstance(content, str) or not content.strip():
         raise ScrapeError("Empty document", code="DATA_MISSING")
+    if "var chlgeId" in content and "Powered and protected by" in content:
+        raise ScrapeError("The target returned a verification page", code="TARGET_BLOCKED")
+    content = _document_content(content)
     # Neither API returns the original HTTP status. Never invent a target 200.
     page = Response(url, content, status_code=0, request_url=request.url, raw=content.encode(),
                     diagnostics={"transport": transport})

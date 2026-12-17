@@ -56,7 +56,18 @@ review_schema = {
 
 
 @pytest.mark.asyncio
-async def test_category_scraping():
+async def test_category_scraping(monkeypatch):
+    # Inventory changes daily. Verify two distinct result sets using the site's
+    # own pagination instead of assuming this category always has 21 pages.
+    pages = []
+    parse = capterra.parse_category_page
+
+    def track_page(response):
+        products = parse(response)
+        pages.append({item["product_id"] for item in products})
+        return products
+
+    monkeypatch.setattr(capterra, "parse_category_page", track_page)
     category_data = await capterra.scrape_category(
         category="scheduling-software",
         max_pages=2,
@@ -65,10 +76,9 @@ async def test_category_scraping():
     for item in category_data["products"]:
         validate_or_fail(item, validator)
     assert len(category_data["products"]) >= 10
-    if category_data["total_pages"] < 21:
-        pytest.fail(
-            f"expected total_pages >= 21, got {category_data['total_pages']}"
-        )
+    assert category_data["total_pages"] >= 2
+    assert len(pages) == 2 and pages[0] and pages[1] - pages[0]
+    assert len(pages[0] | pages[1]) >= 10
 
 
 @pytest.mark.asyncio

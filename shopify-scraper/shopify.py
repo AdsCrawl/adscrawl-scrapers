@@ -138,7 +138,10 @@ def classify_catalog_response(response: Response) -> Tuple[str, Optional[List[Di
     """
     if response.status_code == 429:
         return "rate_limited", None
-    if response.status_code // 100 != 2:
+    # A successful HTML/SPA fetch supplies the payload but no upstream HTTP status.
+    if response.status_code // 100 != 2 and not (
+        response.status_code == 0 and response.diagnostics.get("transport") in {"html", "spa"}
+    ):
         return "unavailable", None
     try:
         data = json.loads(response.content)
@@ -178,7 +181,7 @@ async def check_shopify_stores(store_urls: List[str]) -> List[ShopifyPreflight]:
         if not isinstance(response, Response):
             continue
         try:
-            report = parse_preflight(response, by_catalog_url[response.url])
+            report = parse_preflight(response, by_catalog_url[response.request_url or response.url])
             log.info("preflight {} -> {}", report["store_url"], report["outcome"])
             reports.append(report)
         except Exception as e:

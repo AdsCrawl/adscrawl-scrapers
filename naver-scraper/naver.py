@@ -12,7 +12,7 @@ import os
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin, urlsplit
 from loguru import logger as log
 from typing import List, Dict, TypedDict, Optional, Literal, Any
 
@@ -302,6 +302,25 @@ def parse_web_search(result: Response) -> dict[str, Any]:
         except (json.JSONDecodeError, KeyError, TypeError) as e:
             log.debug(f"JSON parsing error: {e}")
 
+    # Naver's integrated search also serves fully rendered web and blog
+    # cards without the bootstrap script. Exclude ads and unrelated widgets.
+    if not results:
+        seen = set()
+        for card in selector.css('[data-meta-ssuid="web"], [data-meta-ssuid="review"]'):
+            links = card.css('a[data-heatmap-target=".link"][href]')
+            if not links:
+                continue
+            url = links[0].attrib["href"]
+            texts = [" ".join(a.xpath("string(.)").get("").split()) for a in links if a.attrib["href"] == url]
+            if not texts or not texts[0] or not url.startswith(("https://", "http://")) or url in seen:
+                continue
+            seen.add(url)
+            source = card.css('a[data-heatmap-target="articleSourceJSX_title"], a[data-heatmap-target=".brand"]')
+            results.append({
+                "title": texts[0], "url": url, "snippet": " ".join(texts[1:]),
+                "source": source.xpath("normalize-space(.)").get() or None, "rank": len(results) + 1,
+            })
+
     max_pages = 1
     page_numbers = []
     for link in selector.css("div.sc_page_inner a.btn"):
@@ -454,6 +473,7 @@ async def scrape_web_search(
             results.extend(parse_web_search(result)["results"])
             scraped_pages += 1
 
+    results = list({item["url"]: item for item in results}.values())
     log.success(f"scraped {len(results)} from Naver search")
     return {"results": results, "max_pages": total_pages}
 
@@ -611,6 +631,13 @@ async def scrape_blog_post(urls: List[str]) -> List[BlogPost]:
             log.error(f"skipping a blog post that could not be scraped: {result}")
             continue
         url = str(result.request_url)
+        frame = result.selector.css("iframe#mainFrame::attr(src)").get()
+        if frame:
+            target = urljoin(url, frame)
+            parts = urlsplit(target)
+            if parts.scheme != "https" or parts.hostname != "blog.naver.com" or parts.path != "/PostView.naver":
+                raise ScrapeError("Unexpected Naver post frame", code="INVALID_RESPONSE")
+            result = await CLIENT.fetch(Request(target, **BASE_CONFIG))
         results.append(_parse_blog(result, url))
 
     log.success(f"scraped {len(results)} blog posts from Naver")

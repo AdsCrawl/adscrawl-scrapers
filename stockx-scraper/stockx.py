@@ -69,7 +69,7 @@ async def scrape_product(url: str) -> Dict:
     """scrape a single stockx product page for product data"""
     log.info("scraping product {}", url)
     result = await CLIENT.fetch(Request(
-        url, **BASE_CONFIG, waitMs=5000, waitForSelector="//h2[@data-testid='trade-box-buy-amount']"
+        url, **BASE_CONFIG, requireNetwork=True, waitMs=5000, waitForSelector="//h2[@data-testid='trade-box-buy-amount']"
     ))
     data = parse_nextjs(result)
     # extract all products datasets from page cache

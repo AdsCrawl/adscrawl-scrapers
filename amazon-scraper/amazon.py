@@ -584,6 +584,8 @@ async def _fetch_reviews_document(request: Request) -> tuple[Optional[Response],
     try:
         return await CLIENT.fetch(request), session
     except ScrapeError as error:
+        if error.code == "CDP_UNAVAILABLE":
+            raise
         if error.code == "CLEANUP_FAILED":
             await CLIENT.reset()
         retryable = error.code in {"TIMEOUT", "BROWSER_ERROR", "CLEANUP_FAILED"} or _transient_failure(error)
@@ -599,6 +601,8 @@ async def _fetch_reviews_document(request: Request) -> tuple[Optional[Response],
         try:
             return await CLIENT.fetch(replace(request, session=session)), session
         except ScrapeError as again:
+            if again.code == "CDP_UNAVAILABLE":
+                raise
             if again.code == "CLEANUP_FAILED":
                 await CLIENT.reset()
             status = again.response.status_code if again.response else 0

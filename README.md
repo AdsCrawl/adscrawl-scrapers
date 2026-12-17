@@ -100,7 +100,7 @@ python scripts/check_catalog.py
 python scripts/update_catalog.py --check
 ```
 
-[Daily live checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml) are scheduled for 00:00 UTC with the US as the default country. DHL is paused. Timeouts and connection errors get up to two retries. Failed data assertions get one. If temporary CDP creation keeps returning 404, compatible pages use AdsCrawl HTML or SPA. Tests that need a session are marked blocked. Cloud Browser is never started.
+[Daily live checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml) are scheduled for 00:00 UTC with the US as the default country. DHL is paused. Timeouts and connection errors get up to two retries. Failed data assertions get one. If temporary CDP creation returns 404, compatible pages use AdsCrawl HTML or SPA. Tests that need a session are marked blocked. Cloud Browser is never started.
 
 Choose **Run workflow** with `all`, `google-play,amazon` or `cdp`. Full site suites update the pass counts and report links below. Setting `tests` generates a run summary only. Live tests and retries consume credits. To run locally, set your key and run `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`. Keep page content from `artifacts/scrape-failures/` private.
 

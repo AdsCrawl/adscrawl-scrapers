@@ -688,6 +688,8 @@ async def _flight_via_browser(page_url: str) -> Dict:
                 raise RuntimeError(f"flight search-stream-dt API call not found in captured browser data for {page.url}")
             return data
         except (ScrapeError, RuntimeError) as error:
+            if isinstance(error, ScrapeError) and error.code == "CDP_UNAVAILABLE":
+                raise
             last_error = error
             log.warning(f"flight page attempt {attempt} did not capture search-stream-dt ({error})")
             if attempt == 2:

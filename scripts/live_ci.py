@@ -20,10 +20,12 @@ OFFLINE = {
 STOP = {"PASS", "CDP_UNAVAILABLE", "CLEANUP_FAILED", "AUTH", "QUOTA", "CONFIG", "SKIP",
         "COLLECTION", "TARGET_BLOCKED", "NO_RESULT", "INVALID_REQUEST"}
 TRANSIENT = {"TIMEOUT", "CONNECT_FAILED", "RATE_LIMIT", "SERVER_ERROR", "BROWSER_ERROR",
-             "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED", "ERR_CONNECTION_CLOSED"}
+             "QUEUE_FULL", "QUEUE_WAIT_TIMEOUT", "TASK_TIMEOUT", "NAVIGATION_TIMEOUT",
+             "PROXY_CONNECTION_TIMEOUT", "PROXY_UNREACHABLE", "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED", "ERR_CONNECTION_CLOSED"}
 CODES = STOP | TRANSIENT | {
     "DATA_MISSING", "INVALID_RESPONSE", "SELECTOR_NOT_FOUND", "ACTION_FAILED", "HTTP_ERROR",
-    "EMPTY_ANSWER", "CONDITION_FAILED", "SESSION_LIMIT", "SCRAPE_FAILED", "API_ERROR",
+    "TARGET_HTTP_ERROR", "TASK_RESULT_TOO_LARGE", "SPA_REQUIRED_FIELDS_MISSING",
+    "INVALID_PAYLOAD", "EMPTY_ANSWER", "CONDITION_FAILED", "SESSION_LIMIT", "SCRAPE_FAILED", "API_ERROR",
     "ASSERTION", "KEY_ERROR", "TYPE_ERROR", "INDEX_ERROR", "VALUE_ERROR", "ATTRIBUTE_ERROR",
     "JSON_ERROR", "EXCEPTION", "TEARDOWN",
 }
@@ -67,7 +69,17 @@ def selection():
 
 
 def classify(exc):
+    if exc.__cause__ and getattr(exc.__cause__, "code", None) == "CDP_UNAVAILABLE":
+        return "CDP_UNAVAILABLE"
     code = getattr(exc, "code", None)
+    if code == "HTTP_ERROR":
+        upstream = getattr(getattr(exc, "response", None), "status_code", 0)
+        if upstream == 429:
+            return "RATE_LIMIT"
+        if upstream in {401, 403}:
+            return "TARGET_BLOCKED"
+        if upstream in {500, 502, 503, 504}:
+            return "SERVER_ERROR"
     if isinstance(code, str) and code in CODES - {"PASS"}:
         return code
     status = getattr(exc, "status", None)

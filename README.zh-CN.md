@@ -100,7 +100,7 @@ python scripts/check_catalog.py
 python scripts/update_catalog.py --check
 ```
 
-[每日在线实测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)按北京时间每天 08:00 调度，默认使用美国线路。DHL 暂停测试。超时和连接错误最多重试两次，数据校验失败重试一次。创建临时 CDP 会话持续返回 404 时，兼容的公开页面改用 AdsCrawl HTML 或 SPA 接口，依赖会话的用例记为受阻。不会启用 Cloud Browser。
+[每日在线实测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)按北京时间每天 08:00 调度，默认使用美国线路。DHL 暂停测试。超时和连接错误最多重试两次，数据校验失败重试一次。创建临时 CDP 会话返回 404 时，兼容的公开页面改用 AdsCrawl HTML 或 SPA 接口，依赖会话的用例记为受阻。不会启用 Cloud Browser。
 
 在 Actions 中选择 **Run workflow**，输入 `all`、`google-play,amazon` 或 `cdp`。整站运行自动更新下方的通过数、用例总数和报告链接。指定 `tests` 只生成本次运行摘要。在线测试和重试会消耗积分。也可在本机设置密钥后运行 `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`。请勿公开 `artifacts/scrape-failures/` 中的网页内容。
 

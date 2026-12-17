@@ -80,7 +80,7 @@ async def test_document_fallback_only_for_creation_404(monkeypatch):
     create = AsyncMock(side_effect=AdsCrawlAPIError(404, {"error": "Not found"}, {}))
     sdk = SimpleNamespace(cdp=SimpleNamespace(create=create), html=AsyncMock(return_value="<p>Hello</p>"))
     client = ScraperClient(sdk=sdk)
-    response = await client.fetch(Request("https://example.org", waitForSelector="p"))
+    response = await client.fetch(Request("https://example.org"))
     params = sdk.html.await_args.args[0]
     assert params["maxAge"] == 0 and not params["storeInCache"] and params["countryCode"] == "US"
     assert response.status_code == 0 and response.diagnostics["transport"] == "html"
@@ -104,3 +104,92 @@ async def test_unavailable_cdp_keeps_actions_and_refuses_unsupported_operations(
             await client.fetch(Request("https://example.org", **options))
         assert error.value.code == "CDP_UNAVAILABLE"
     assert extract.await_count == 1
+
+
+def test_json_viewer_only_unwraps_whole_valid_payloads():
+    from adscrawl_scrapers.runtime import _document_content
+    html = '<html><body><pre>{&quot;data&quot;: [1,2]}</pre><div class="json-formatter-container"></div></body></html>'
+    assert json.loads(_document_content(html)) == {"data": [1, 2]}
+    assert _document_content("<pre>{}&amp;&amp;[42]</pre>") == "{}&&[42]"
+    for value in ('<pre>invalid</pre>', '<main><pre>[1]</pre></main>', '<p>Example</p><pre>[1]</pre>'):
+        assert _document_content(value) == value
+
+
+async def test_html_upstream_errors_are_distinct_from_cdp_errors(monkeypatch):
+    monkeypatch.setenv("ADSCRAWL_CDP_STATUS", "unavailable")
+    sdk = SimpleNamespace(html=AsyncMock(side_effect=AdsCrawlAPIError(
+        502, {"code": "TARGET_HTTP_ERROR", "upstreamStatus": 404}, {})))
+    client = ScraperClient(sdk=sdk)
+    page = await client.fetch(Request("https://example.org", raiseOnHttpError=False))
+    assert page.status_code == 404
+    with pytest.raises(ScrapeError) as error:
+        await client.fetch(Request("https://example.org"))
+    assert error.value.code == "HTTP_ERROR" and error.value.response.status_code == 404
+    with pytest.raises(ScrapeError, match="CDP_UNAVAILABLE"):
+        await client.fetch(Request("https://example.org", requireNetwork=True))
+    assert sdk.html.await_count == 2
+
+
+async def test_document_selector_and_locale_cookie(monkeypatch):
+    monkeypatch.setenv("ADSCRAWL_CDP_STATUS", "unavailable")
+    extract = AsyncMock(return_value={"data": {"document": "<script id='x'>42</script>"},
+                                     "page": {"url": "https://example.org"}})
+    client = ScraperClient(sdk=SimpleNamespace(spa=SimpleNamespace(extract=extract)))
+    await client.fetch(Request("https://example.org", headers={"Cookie": "region=US"}, waitForSelector="script#x"))
+    assert extract.await_args.args[0]["cookies"] == [{"name": "region", "domain": "example.org", "value": "US"}]
+    with pytest.raises(ScrapeError, match="SELECTOR_NOT_FOUND"):
+        await client.fetch(Request("https://example.org", waitForSelector="div#missing"))
+
+
+def test_shopify_documents_keep_unknown_http_status():
+    import shopify
+    from adscrawl_scrapers import Response
+    page = Response("https://example.org", '{"products": [{"id": 1}]}', status_code=0, diagnostics={"transport": "html"})
+    assert shopify.classify_catalog_response(page)[0] == "shopify_catalog"
+    page.status_code = 404
+    assert shopify.classify_catalog_response(page)[0] == "unavailable"
+
+
+async def test_naver_rendered_search_and_post_frame(monkeypatch):
+    import naver
+    from adscrawl_scrapers import Response
+    url = "https://blog.naver.com/test/123"
+    page = Response(url, f"""<div data-meta-ssuid="review">
+        <a href="{url}" data-heatmap-target=".link">A <b>title</b></a>
+        <a href="{url}" data-heatmap-target=".link">Preview</a></div>
+        <div data-meta-ssuid="ads"><a href="https://example.org" data-heatmap-target=".link">Ad</a></div>""")
+    rows = naver.parse_web_search(page)["results"]
+    assert len(rows) == 1 and rows[0]["title"] == "A title" and rows[0]["snippet"] == "Preview"
+    shell = Response(url, '<iframe id="mainFrame" src="/PostView.naver?logNo=123"></iframe>', request_url=url)
+    async def batch(_):
+        yield shell
+    monkeypatch.setattr(naver.CLIENT, "fetch_many", batch)
+    fetch = AsyncMock(return_value=Response(url, '<div class="se-title-text">Article</div>'))
+    monkeypatch.setattr(naver.CLIENT, "fetch", fetch)
+    post, = await naver.scrape_blog_post([url])
+    assert post["title"] == "Article" and post["url"] == url
+    assert fetch.await_args.args[0].url == "https://blog.naver.com/PostView.naver?logNo=123"
+
+
+@pytest.mark.parametrize("status,expected", [(404, "unavailable"), (401, "configuration_error")])
+def test_session_probe_identifies_downtime_and_auth_without_recursion(ci, status, expected):
+    import cdp_check
+    from unittest.mock import Mock
+    create = Mock(side_effect=AdsCrawlAPIError(status, {"error": "secret"}, {}))
+    client = SimpleNamespace(cdp=SimpleNamespace(create=create))
+    assert cdp_check.probe(client) == expected
+    assert create.call_count == 1 and create.call_args.args[0]["browserSettings"]["countryCode"] == "US"
+
+
+def test_cdp_release_only_considers_owned_sessions(ci, monkeypatch, tmp_path):
+    from unittest.mock import Mock
+    import adscrawl
+    closer = Mock()
+    listing = Mock(return_value={"data": [{"sessionId": "unrelated"}]})
+    monkeypatch.setattr(adscrawl, "AdsCrawl", lambda: SimpleNamespace(cdp=SimpleNamespace(close=closer, list=listing)))
+    (tmp_path / "opened").write_text("a\nb\n")
+    (tmp_path / "closed").write_text("a\n")
+    assert ci.release(tmp_path)
+    closer.assert_called_once_with("b", timeout_ms=20_000)
+    listing.return_value["data"].append({"sessionId": "b"})
+    assert not ci.release(tmp_path)

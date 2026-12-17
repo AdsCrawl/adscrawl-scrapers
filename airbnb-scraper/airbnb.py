@@ -200,7 +200,7 @@ def parse_property(response: Response) -> AirbnbProperty:
     node = pdp_data["data"]["node"]
     pdp = node["pdpPresentation"]
     sections = pdp_data["data"]["presentation"]["stayProductDetailPage"]["sections"]
-    sharing = sections["metadata"]["sharingConfig"]
+    sharing = (sections.get("metadata") or {}).get("sharingConfig") or {}
 
     # homes carry {"content": {"localizedString": ...}}, hotel listings a plain {"text": ...}
     title = pdp["title"]["content"]["localizedString"] if "content" in pdp["title"] else pdp["title"]["text"]
@@ -211,7 +211,7 @@ def parse_property(response: Response) -> AirbnbProperty:
         # hotel listings have no long description, only a short one
         description = descriptions["shortDescriptionHtml"]["content"]["localizedString"]
     overview = pdp["overview"]["items"]
-    room_type = sharing["propertyType"]
+    room_type = sharing.get("propertyType") or pdp.get("propertyType")
     person_capacity = pdp["personCapacity"]
 
     amenities = []
@@ -232,7 +232,7 @@ def parse_property(response: Response) -> AirbnbProperty:
     review_count = None
 
     xhr_calls = response.network
-    section_list = list(sections["sections"])
+    section_list = list(sections.get("sections") or [])
     for call in xhr_calls:
         if "StaysPdpSections" not in call.get("url", ""):
             continue

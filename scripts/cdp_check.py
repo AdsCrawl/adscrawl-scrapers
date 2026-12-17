@@ -17,6 +17,8 @@ def probe(client):
         print(f"CDP creation returned HTTP {exc.status} before target navigation", flush=True)
         if exc.status == 404:
             return "unavailable"
+        if exc.status in {400, 401, 402, 403}:
+            return "configuration_error"
         raise
     try:
         with sync_playwright() as pw:
@@ -49,6 +51,8 @@ def main():
     except Exception as error:
         print(f"CDP check failed ({type(error).__name__})")
         return 1
+    if status == "configuration_error":
+        return 2
     if output := os.getenv("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print(f"cdp={status}", file=stream)

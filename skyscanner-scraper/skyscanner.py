@@ -240,7 +240,7 @@ async def scrape_flights(
         Request(
             url,
             **BASE_CONFIG,
-            waitForSelector=RESULTS_SORTED_SELECTOR,
+            requireNetwork=True, waitForSelector=RESULTS_SORTED_SELECTOR,
         )
     )
     xhr_results = _extract_xhr_results(

@@ -171,7 +171,11 @@ async def scrape_properties(urls: List[str]) -> List[PropertyResult]:
     to_scrape = [Request(url, **BASE_CONFIG) for url in urls]
     async for response in CLIENT.fetch_many(to_scrape):
         # skip invalid property pages
-        if response.status_code != 200:
+        if isinstance(response, ScrapeError):
+            raise response
+        if response.status_code != 200 and not (
+            response.status_code == 0 and response.selector.css("h1 .main-info__title-main")
+        ):
             log.warning(f"can't scrape property: {response.url}")
             continue
         properties.append(parse_property(response))

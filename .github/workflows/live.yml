@@ -54,12 +54,13 @@ jobs:
             python scripts/cdp_check.py || rc=$?
             if [ "$rc" = 0 ]; then exit 0; fi
             if [ "$rc" = 2 ]; then exit 2; fi
+            if [ "$rc" = 3 ]; then
+              if [ "$SITES" = cdp ]; then exit 3; fi
+              echo '::warning::CDP unavailable. Only compatible SDK document requests can run.'
+              exit 0
+            fi
           done
-          if [ "$rc" = 3 ] && [ "$SITES" != cdp ]; then
-            echo '::warning::CDP unavailable. Only compatible SDK document requests can run.'
-          else
-            exit "$rc"
-          fi
+          exit "$rc"
 
   check:
     needs: plan
