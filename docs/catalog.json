@@ -12,7 +12,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#airbnb-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -28,7 +28,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#airfrance-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -47,7 +47,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#aliexpress-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 2
   },
@@ -64,7 +64,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#allegro-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -82,7 +82,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#amazon-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -99,7 +99,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#app-store-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -116,7 +116,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#autoscout24-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -136,9 +136,9 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#bestbuy-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
-    "live_passed": 2
+    "live_passed": 1
   },
   {
     "name": "Bing",
@@ -153,7 +153,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#bing-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -172,7 +172,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#bookingcom-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -189,7 +189,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#capterra-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -205,7 +205,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#chatgpt-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -223,7 +223,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#crunchbase-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -254,7 +254,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#digikey-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 3
   },
@@ -271,7 +271,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#domaincom-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -289,7 +289,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#ebay-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -305,7 +305,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#emirates-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -323,7 +323,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#etsy-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -340,7 +340,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#expedia-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -359,7 +359,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#facebook-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 0
   },
@@ -376,7 +376,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#fashionphile-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -394,7 +394,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#g2-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -413,7 +413,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#glassdoor-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 3
   },
@@ -431,7 +431,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#goat-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -448,7 +448,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#goibibo-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -467,7 +467,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#goodreads-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 3
   },
@@ -484,7 +484,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#google-flights-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -500,7 +500,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#google-jobs-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -518,7 +518,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#google-play-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 2
   },
@@ -538,7 +538,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#google-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 0
   },
@@ -555,7 +555,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#homegate-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -574,7 +574,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#idealista-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 3
   },
@@ -594,7 +594,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#idealo-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 0
   },
@@ -614,7 +614,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#imdb-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 0
   },
@@ -632,7 +632,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#immobilienscout24-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -649,7 +649,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#immoscout24-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -667,7 +667,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#immowelt-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -682,11 +682,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#imovelweb-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
-    "live_passed": 0
+    "live_passed": 2
   },
   {
     "name": "Indeed",
@@ -701,7 +701,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#indeed-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -720,7 +720,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#instagram-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 2
   },
@@ -736,7 +736,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#kayak-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -753,7 +753,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#leboncoin-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -773,7 +773,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#linkedin-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 1
   },
@@ -790,7 +790,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#loopnet-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -808,7 +808,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#lowes-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -825,7 +825,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#maersk-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -842,7 +842,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#marriott-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -859,7 +859,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#mouser-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -878,7 +878,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#naver-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 4
   },
@@ -896,7 +896,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#nordstorm-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -912,7 +912,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#perplexity-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -931,7 +931,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#pinterest-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 0
   },
@@ -948,7 +948,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#realestatecom-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -966,7 +966,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#realtorcom-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 1
   },
@@ -987,7 +987,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#reddit-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 0
   },
@@ -1005,7 +1005,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#redfin-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 1
   },
@@ -1024,7 +1024,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#rightmove-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1042,7 +1042,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#rs-online-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -1059,7 +1059,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#seloger-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1079,7 +1079,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#shopify-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 5
   },
@@ -1098,7 +1098,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#similarweb-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 4,
     "live_passed": 2
   },
@@ -1114,7 +1114,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#skyscanner-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 1,
     "live_passed": 0
   },
@@ -1131,7 +1131,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#stockx-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1151,7 +1151,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#target-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 0
   },
@@ -1168,7 +1168,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#threads-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -1185,7 +1185,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#ticketmaster-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -1205,7 +1205,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#tiktok-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 5,
     "live_passed": 2
   },
@@ -1223,7 +1223,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#tripadvisor-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -1241,7 +1241,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#trustpilot-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -1258,7 +1258,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#twitter-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1276,7 +1276,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#vestiairecollective-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1291,11 +1291,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "passed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#walmart-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
-    "live_passed": 2
+    "live_passed": 1
   },
   {
     "name": "Wellfound",
@@ -1310,7 +1310,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#wellfound-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -1327,7 +1327,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#yellowpages-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 2
   },
@@ -1345,7 +1345,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "blocked",
     "live_verification_report": "docs/live-verification/latest.md#yelp-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
     "live_passed": 0
   },
@@ -1369,7 +1369,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#youtube-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 7,
     "live_passed": 0
   },
@@ -1386,7 +1386,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#zillow-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 1
   },
@@ -1404,9 +1404,9 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#zoominfo-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 3,
-    "live_passed": 2
+    "live_passed": 1
   },
   {
     "name": "Zoopla",
@@ -1421,7 +1421,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#zoopla-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   },
@@ -1438,7 +1438,7 @@
     "migration": "AdsCrawl SDK",
     "live_verification": "failed",
     "live_verification_report": "docs/live-verification/latest.md#zoro-scraper",
-    "live_date": "2026-12-17",
+    "live_date": "2026-12-18",
     "live_total": 2,
     "live_passed": 0
   }
