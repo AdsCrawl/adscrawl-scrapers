@@ -112,9 +112,9 @@ python scripts/update_catalog.py --check
 
 <!-- CATALOG:START -->
 
-**28 通过 · 16 部分通过 · 1 跳过 · 36 未通过**
+**28 通过 · 17 部分通过 · 1 跳过 · 35 未通过**
 
-最近整站实测共通过 104/215 个用例 · [逐项报告](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+最近整站实测共通过 105/215 个用例 · [逐项报告](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
 
 | 站点 | 采集内容 | 代码 | 整站结果 | 报告日期 |
 | --- | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ python scripts/update_catalog.py --check
 | [AliExpress](aliexpress-scraper/) | [商品与评论](aliexpress-scraper/results/) | [源码](aliexpress-scraper/aliexpress.py) · [示例](aliexpress-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 3/4](docs/live-verification/latest.md#aliexpress-scraper) | [2026-12-24](docs/live-verification/latest.md#aliexpress-scraper) |
 | [Amazon](amazon-scraper/) | [商品与评论](amazon-scraper/results/) | [源码](amazon-scraper/amazon.py) · [示例](amazon-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/3](docs/live-verification/latest.md#amazon-scraper) | [2026-12-24](docs/live-verification/latest.md#amazon-scraper) |
 | [Best Buy](bestbuy-scraper/) | [商品与评论](bestbuy-scraper/results/) | [源码](bestbuy-scraper/bestbuy.py) · [示例](bestbuy-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 3/4](docs/live-verification/latest.md#bestbuy-scraper) | [2026-12-24](docs/live-verification/latest.md#bestbuy-scraper) |
+| [Bing](bing-scraper/) | [搜索结果与关键词](bing-scraper/results/) | [源码](bing-scraper/bing.py) · [示例](bing-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/2](docs/live-verification/latest.md#bing-scraper) | [2026-12-24](docs/live-verification/latest.md#bing-scraper) |
 | [Capterra](capterra-scraper/) | [软件分类与评论](capterra-scraper/results/) | [源码](capterra-scraper/capterra.py) · [示例](capterra-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/2](docs/live-verification/latest.md#capterra-scraper) | [2026-12-24](docs/live-verification/latest.md#capterra-scraper) |
 | [eBay](ebay-scraper/) | [商品与规格](ebay-scraper/results/) | [源码](ebay-scraper/ebay.py) · [示例](ebay-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 2/3](docs/live-verification/latest.md#ebay-scraper) | [2026-12-24](docs/live-verification/latest.md#ebay-scraper) |
 | [Google](google-scraper/) | [搜索、地图与 AI 模式](google-scraper/results/) | [源码](google-scraper/google.py) · [示例](google-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 2/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
@@ -165,7 +166,6 @@ python scripts/update_catalog.py --check
 | [DHL](dhl-scraper/) | [物流轨迹](dhl-scraper/results/) | [源码](dhl-scraper/dhl.py) · [示例](dhl-scraper/run.py) | ![跳过](docs/assets/skipped_by_user-zh.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
 | [Air France](airfrance-scraper/) | [航班](airfrance-scraper/results/) | [源码](airfrance-scraper/airfrance.py) · [示例](airfrance-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/1](docs/live-verification/latest.md#airfrance-scraper) | [2026-12-24](docs/live-verification/latest.md#airfrance-scraper) |
 | [Allegro](allegro-scraper/) | [商品](allegro-scraper/results/) | [源码](allegro-scraper/allegro.py) · [示例](allegro-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/2](docs/live-verification/latest.md#allegro-scraper) | [2026-12-24](docs/live-verification/latest.md#allegro-scraper) |
-| [Bing](bing-scraper/) | [搜索结果与关键词](bing-scraper/results/) | [源码](bing-scraper/bing.py) · [示例](bing-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/2](docs/live-verification/latest.md#bing-scraper) | [2026-12-24](docs/live-verification/latest.md#bing-scraper) |
 | [Booking.com](bookingcom-scraper/) | [酒店与评论](bookingcom-scraper/results/) | [源码](bookingcom-scraper/bookingcom.py) · [示例](bookingcom-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/3](docs/live-verification/latest.md#bookingcom-scraper) | [2026-12-24](docs/live-verification/latest.md#bookingcom-scraper) |
 | [Crunchbase](crunchbase-scraper/) | [公司与人物](crunchbase-scraper/results/) | [源码](crunchbase-scraper/crunchbase.py) · [示例](crunchbase-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/2](docs/live-verification/latest.md#crunchbase-scraper) | [2026-12-24](docs/live-verification/latest.md#crunchbase-scraper) |
 | [DigiKey](digikey-scraper/) | [元器件与分类](digikey-scraper/results/) | [源码](digikey-scraper/digikey.py) · [示例](digikey-scraper/run.py) | [![未通过](docs/assets/failed-zh.svg) 0/3](docs/live-verification/latest.md#digikey-scraper) | [2026-12-24](docs/live-verification/latest.md#digikey-scraper) |

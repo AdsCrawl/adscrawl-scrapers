@@ -112,9 +112,9 @@ Each row shows the **latest published site suite** and links to its dated report
 
 <!-- CATALOG:START -->
 
-**28 Passed · 16 Partial · 1 Skipped · 36 Failed**
+**28 Passed · 17 Partial · 1 Skipped · 35 Failed**
 
-104/215 tests passed in the latest site suites · [Test report](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+105/215 tests passed in the latest site suites · [Test report](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
 
 | Site | Data | Code | Site suite | Report date |
 | --- | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ Each row shows the **latest published site suite** and links to its dated report
 | [AliExpress](aliexpress-scraper/) | [Products and reviews](aliexpress-scraper/results/) | [Source](aliexpress-scraper/aliexpress.py) · [Run](aliexpress-scraper/run.py) | [![Partial](docs/assets/partial.svg) 3/4](docs/live-verification/latest.md#aliexpress-scraper) | [2026-12-24](docs/live-verification/latest.md#aliexpress-scraper) |
 | [Amazon](amazon-scraper/) | [Products and reviews](amazon-scraper/results/) | [Source](amazon-scraper/amazon.py) · [Run](amazon-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/3](docs/live-verification/latest.md#amazon-scraper) | [2026-12-24](docs/live-verification/latest.md#amazon-scraper) |
 | [Best Buy](bestbuy-scraper/) | [Products and reviews](bestbuy-scraper/results/) | [Source](bestbuy-scraper/bestbuy.py) · [Run](bestbuy-scraper/run.py) | [![Partial](docs/assets/partial.svg) 3/4](docs/live-verification/latest.md#bestbuy-scraper) | [2026-12-24](docs/live-verification/latest.md#bestbuy-scraper) |
+| [Bing](bing-scraper/) | [Web search and keywords](bing-scraper/results/) | [Source](bing-scraper/bing.py) · [Run](bing-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/2](docs/live-verification/latest.md#bing-scraper) | [2026-12-24](docs/live-verification/latest.md#bing-scraper) |
 | [Capterra](capterra-scraper/) | [Software and reviews](capterra-scraper/results/) | [Source](capterra-scraper/capterra.py) · [Run](capterra-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/2](docs/live-verification/latest.md#capterra-scraper) | [2026-12-24](docs/live-verification/latest.md#capterra-scraper) |
 | [eBay](ebay-scraper/) | [Products and variants](ebay-scraper/results/) | [Source](ebay-scraper/ebay.py) · [Run](ebay-scraper/run.py) | [![Partial](docs/assets/partial.svg) 2/3](docs/live-verification/latest.md#ebay-scraper) | [2026-12-24](docs/live-verification/latest.md#ebay-scraper) |
 | [Google](google-scraper/) | [Search, Maps and AI Mode](google-scraper/results/) | [Source](google-scraper/google.py) · [Run](google-scraper/run.py) | [![Partial](docs/assets/partial.svg) 2/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
@@ -165,7 +166,6 @@ Each row shows the **latest published site suite** and links to its dated report
 | [DHL](dhl-scraper/) | [Shipment tracking](dhl-scraper/results/) | [Source](dhl-scraper/dhl.py) · [Run](dhl-scraper/run.py) | ![Skipped](docs/assets/skipped_by_user.svg) | [2026-11-11](docs/live-verification/2026-11-11.md) |
 | [Air France](airfrance-scraper/) | [Flights](airfrance-scraper/results/) | [Source](airfrance-scraper/airfrance.py) · [Run](airfrance-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/1](docs/live-verification/latest.md#airfrance-scraper) | [2026-12-24](docs/live-verification/latest.md#airfrance-scraper) |
 | [Allegro](allegro-scraper/) | [Products](allegro-scraper/results/) | [Source](allegro-scraper/allegro.py) · [Run](allegro-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/2](docs/live-verification/latest.md#allegro-scraper) | [2026-12-24](docs/live-verification/latest.md#allegro-scraper) |
-| [Bing](bing-scraper/) | [Web search and keywords](bing-scraper/results/) | [Source](bing-scraper/bing.py) · [Run](bing-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/2](docs/live-verification/latest.md#bing-scraper) | [2026-12-24](docs/live-verification/latest.md#bing-scraper) |
 | [Booking.com](bookingcom-scraper/) | [Hotels and reviews](bookingcom-scraper/results/) | [Source](bookingcom-scraper/bookingcom.py) · [Run](bookingcom-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/3](docs/live-verification/latest.md#bookingcom-scraper) | [2026-12-24](docs/live-verification/latest.md#bookingcom-scraper) |
 | [Crunchbase](crunchbase-scraper/) | [Companies and people](crunchbase-scraper/results/) | [Source](crunchbase-scraper/crunchbase.py) · [Run](crunchbase-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/2](docs/live-verification/latest.md#crunchbase-scraper) | [2026-12-24](docs/live-verification/latest.md#crunchbase-scraper) |
 | [DigiKey](digikey-scraper/) | [Parts and categories](digikey-scraper/results/) | [Source](digikey-scraper/digikey.py) · [Run](digikey-scraper/run.py) | [![Failed](docs/assets/failed.svg) 0/3](docs/live-verification/latest.md#digikey-scraper) | [2026-12-24](docs/live-verification/latest.md#digikey-scraper) |

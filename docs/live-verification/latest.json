@@ -233,38 +233,30 @@
   },
   "bing-scraper": {
     "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172762,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "run_id": 51571553010,
+    "job_id": 159391577688,
+    "sha": "0a849a242e213a6e5aa2955fb55a4f08cf18c5f9",
     "cdp": "ready",
-    "status": "failed",
+    "status": "partial",
     "tests": {
       "test_serp_scraping": [
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:97"
+          "location": "bing.py:111"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:97"
+          "location": "bing.py:111"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:97"
+          "location": "bing.py:100"
         }
       ],
       "test_keyword_scraping": [
         {
-          "code": "BROWSER_ERROR",
-          "location": "bing.py:122"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "bing.py:122"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "bing.py:122"
+          "code": "PASS",
+          "location": null
         }
       ]
     }
@@ -1057,37 +1049,21 @@
   },
   "indeed-scraper": {
     "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172819,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "run_id": 51571553010,
+    "job_id": 159391577607,
+    "sha": "0a849a242e213a6e5aa2955fb55a4f08cf18c5f9",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "BROWSER_ERROR",
-          "location": "indeed.py:54"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "indeed.py:54"
-        },
-        {
-          "code": "BROWSER_ERROR",
+          "code": "TARGET_BLOCKED",
           "location": "indeed.py:54"
         }
       ],
       "test_job_scraping": [
         {
-          "code": "BROWSER_ERROR",
-          "location": "indeed.py:54"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "indeed.py:54"
-        },
-        {
-          "code": "BROWSER_ERROR",
+          "code": "TARGET_BLOCKED",
           "location": "indeed.py:54"
         }
       ]

@@ -2,7 +2,7 @@
 
 Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The last attempt determines each test result. CDP_UNAVAILABLE means a required temporary browser session could not be created. NO_RESULT means no result was recorded.
 
-36 failed · 16 partial · 28 passed
+35 failed · 17 partial · 28 passed
 
 ## airbnb-scraper
 
@@ -82,12 +82,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## bing-scraper
 
-2026-12-24 · **failed** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51569911638/job/159386172762) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper)
+2026-12-24 · **partial** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51571553010/job/159391577688) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/bing-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_serp_scraping` | [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L97) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L97) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L97) |
-| `test_keyword_scraping` | [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L122) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L122) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/bing-scraper/bing.py#L122) |
+| `test_serp_scraping` | [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/bing-scraper/bing.py#L111) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/bing-scraper/bing.py#L111) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/bing-scraper/bing.py#L100) |
+| `test_keyword_scraping` | `PASS` |
 
 ## bookingcom-scraper
 
@@ -370,12 +370,12 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## indeed-scraper
 
-2026-12-24 · **failed** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51569911638/job/159386172819) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper)
+2026-12-24 · **failed** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51571553010/job/159391577607) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/indeed-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_search_scraping` | [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) |
-| `test_job_scraping` | [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) → [`BROWSER_ERROR`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0b24a010a3379a92a524a469cf45fd913ba37377/indeed-scraper/indeed.py#L54) |
+| `test_search_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/indeed-scraper/indeed.py#L54) |
+| `test_job_scraping` | [`TARGET_BLOCKED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/0a849a242e213a6e5aa2955fb55a4f08cf18c5f9/indeed-scraper/indeed.py#L54) |
 
 ## instagram-scraper
 
