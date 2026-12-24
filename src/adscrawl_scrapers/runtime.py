@@ -253,7 +253,7 @@ def _retry_as_document(request: Request, error: ScrapeError) -> bool:
     if error.response and error.response.status_code:
         return False
     return error.code in {
-        "BROWSER_ERROR", "CONNECT_FAILED", "ERR_CONNECTION_CLOSED",
+        "BROWSER_ERROR", "CONNECT_FAILED", "ERR_CONNECTION_CLOSED", "TIMEOUT",
         "ERR_CONNECTION_RESET", "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED",
     }
 
@@ -704,14 +704,21 @@ class ScraperClient:
             response.url = page.url
             if main:
                 response.status_code = main.status
-                response.headers = await main.all_headers()
             if request.raiseOnHttpError and response.status_code >= 400:
                 # An error document cannot satisfy the site's data selector or
                 # API wait. Preserve the real status instead of masking it with
                 # a later timeout. Callers that inspect errors can opt out.
-                response.content = await page.content()
-                response.raw = response.content.encode()
+                try:
+                    response.headers = await main.all_headers()
+                    response.content = await page.content()
+                    response.raw = response.content.encode()
+                except BrowserError:
+                    # Error documents may redirect before Chromium can read them.
+                    # The navigation status is still authoritative.
+                    pass
                 raise ScrapeError(f"Target returned HTTP {response.status_code}", response=response, code="HTTP_ERROR")
+            if main:
+                response.headers = await main.all_headers()
             if request.blockedTitle and (await page.title()).strip() == request.blockedTitle:
                 raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
             if request.waitForResponse:
@@ -742,7 +749,16 @@ class ScraperClient:
                 else:
                     response.content = await main.text()
             else:
-                response.content = await page.content()
+                try:
+                    response.content = await page.content()
+                except BrowserError as error:
+                    if "page is navigating" not in str(error).lower() and "execution context was destroyed" not in str(error).lower():
+                        raise
+                    # A client-side redirect can replace the document just as
+                    # content() runs. Read the new DOM without replaying the request.
+                    await page.wait_for_load_state("domcontentloaded", timeout=10_000)
+                    response.content = await page.content()
+                    response.url = page.url
                 response.raw = response.content.encode()
             if request.render and response.status_code < 400 and (not content_type or "html" in content_type):
                 _check_verification(request, response)

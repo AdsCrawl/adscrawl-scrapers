@@ -18,7 +18,8 @@ CLIENT = ScraperClient()
 
 BASE_CONFIG = {
     'documentOnConnectionError': True,
-    'countryCode': "US",
+    'countryCode': "GB",
+    'timeoutMs': 45_000,
     'autoScroll': True,
 }
 
@@ -75,12 +76,14 @@ def parse_serps(response: Response) -> List[Dict]:
         )
     return data
 
-def parse_keywords(response: Response) -> Dict:
+def parse_keywords(response: Response) -> List[str]:
     """parse FAQs and popular keywords on bing search pages"""
     selector = response.selector
     related_keywords = []
-    for keyword in selector.xpath(".//li[@class='b_ans']/div/ul/li"):
-        related_keywords.append("".join(keyword.xpath(".//a/div//text()").extract()))
+    for link in selector.css("li.b_ans > div > ul > li a, #b_context .b_rs a, #b_results .b_rs a"):
+        text = link.xpath("normalize-space(.)").get()
+        if text and text not in related_keywords:
+            related_keywords.append(text)
 
     return related_keywords
 

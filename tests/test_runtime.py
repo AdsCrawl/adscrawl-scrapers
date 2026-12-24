@@ -608,3 +608,31 @@ async def test_explicit_accept_is_applied_to_get_navigation_interception():
     assert page.routed['method'] == 'GET'
     assert page.routed['headers']['accept'] == 'application/json'
     assert 'Accept' not in page.routed['headers']
+
+
+async def test_navigation_cannot_hide_a_known_denial():
+    from playwright.async_api import Error
+
+    page = FakePage()
+    page.goto = AsyncMock(return_value=SimpleNamespace(status=401, all_headers=AsyncMock(return_value={})))
+    page.content = AsyncMock(side_effect=Error("Page is navigating"))
+    context = SimpleNamespace(new_page=AsyncMock(return_value=page))
+    with pytest.raises(ScrapeError) as caught:
+        await ScraperClient(sdk=object())._fetch_page(SimpleNamespace(context=context), Request(
+            "https://example.com", documentOnConnectionError=True))
+    assert caught.value.code == "HTTP_ERROR" and caught.value.response.status_code == 401
+    assert page.closed
+
+
+async def test_read_new_document_after_client_navigation_without_replaying():
+    from playwright.async_api import Error
+
+    page = FakePage()
+    page.goto = AsyncMock(return_value=SimpleNamespace(status=200, all_headers=AsyncMock(return_value={})))
+    page.content = AsyncMock(side_effect=[Error("the page is navigating"), "<h1>Done</h1>"])
+    page.wait_for_load_state = AsyncMock()
+    context = SimpleNamespace(new_page=AsyncMock(return_value=page), cookies=AsyncMock(return_value=[]))
+    result = await ScraperClient(sdk=object())._fetch_page(SimpleNamespace(context=context), Request("https://example.com"))
+    assert result.content == "<h1>Done</h1>" and page.closed
+    page.goto.assert_awaited_once()
+    page.wait_for_load_state.assert_awaited_once()

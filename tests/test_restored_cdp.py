@@ -174,3 +174,12 @@ async def test_document_fallback_is_explicit_and_only_for_transport_errors(monke
     client._fetch.side_effect = failure
     assert (await client.fetch(request)).content == "<p>document</p>"
     assert sdk.html.await_count == 1 and sdk.html.await_args.args[0]["countryCode"] == "US"
+
+
+def test_bing_nonempty_related_search_links():
+    import bing
+    page = Response(URL, """
+        <li class="b_ans"><div><ul><li><a href="/search?q=a"><div>first <b>query</b></div></a></li></ul></div></li>
+        <div id="b_results"><div class="b_rs"><a>other query</a><a>other query</a><a></a></div></div>
+    """)
+    assert bing.parse_keywords(page) == ["first query", "other query"]
