@@ -8,6 +8,7 @@ import pytest
 import pprint
 
 pp = pprint.PrettyPrinter(indent=4)
+SEARCH_URL = "https://www.immowelt.de/classified-search?distributionTypes=Buy&estateTypes=Apartment&locations=AD08DE6345"
 
 
 def validate_or_fail(item, validator):
@@ -16,7 +17,7 @@ def validate_or_fail(item, validator):
         pytest.fail(f"Validation failed for item: {pp.pformat(item)}\nErrors: {validator.errors}")
 
 
-proeprty_schema = {
+property_schema = {
     "brand": {"type": "string", "nullable": True},
     "id": {"type": "string", "minlength": 1},
     "title": {"type": "string", "minlength": 1},
@@ -104,14 +105,14 @@ search_schema = {
 
 @pytest.mark.asyncio
 async def test_properties_scraping():
-    result = await immowelt.scrape_properties(
-        urls=[
-            "https://www.immowelt.de/expose/86611a24-fcd7-4d11-9bb6-fbdd66581c0b",
-            "https://www.immowelt.de/expose/2fab259",
-        ]
-    )
-    validator = Validator(proeprty_schema, allow_unknown=True)
+    # The former hard-coded samples now both return HTTP 410.
+    listings = await immowelt.scrape_search(SEARCH_URL, max_scrape_pages=1)
+    urls = immowelt.listing_urls(listings)[:2]
+    assert urls, "Expected at least one current Immowelt listing"
+    result = await immowelt.scrape_properties(urls)
+    validator = Validator(property_schema, allow_unknown=True)
     for item in result:
+        assert item.get("id") and item.get("sections")
         validate_or_fail(item, validator)
     assert len(result) >= 1
     if os.getenv("SAVE_TEST_RESULTS") == "true":
@@ -124,7 +125,7 @@ async def test_properties_scraping():
 @pytest.mark.asyncio
 async def test_search_scraping():
     result = await immowelt.scrape_search(
-        url="https://www.immowelt.de/classified-search?distributionTypes=Buy&estateTypes=Apartment&locations=AD08DE6345",
+        url=SEARCH_URL,
         max_scrape_pages=3,
     )
     validator = Validator(search_schema, allow_unknown=True)

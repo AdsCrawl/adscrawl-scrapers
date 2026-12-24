@@ -7,7 +7,6 @@ To run this script set the env variable $ADSCRAWL_API_KEY with your AdsCrawl API
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import run as run_scraper
-import asyncio
 import json
 from pathlib import Path
 import immowelt
@@ -17,15 +16,7 @@ output.mkdir(exist_ok=True)
 
 
 async def run():
-
-
     print("running Immowelt scrape and saving results to ./results directory")
-
-    properties_data = await immowelt.scrape_properties(
-        urls=["https://www.immowelt.de/expose/k2ag632", "https://www.immowelt.de/expose/k2bw932"]
-    )
-    with open(output.joinpath("properties.json"), "w", encoding="utf-8") as file:
-        json.dump(properties_data, file, indent=2, ensure_ascii=False)
 
     search_data = await immowelt.scrape_search(
         url="https://www.immowelt.de/classified-search?distributionTypes=Buy&estateTypes=Apartment&locations=AD08DE6345",
@@ -33,6 +24,10 @@ async def run():
     )
     with open(output.joinpath("search.json"), "w", encoding="utf-8") as file:
         json.dump(search_data, file, indent=2, ensure_ascii=False)
+
+    properties_data = await immowelt.scrape_properties(immowelt.listing_urls(search_data)[:2])
+    with open(output.joinpath("properties.json"), "w", encoding="utf-8") as file:
+        json.dump(properties_data, file, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":

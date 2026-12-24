@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlencode
 from typing import List, Literal, Optional, TypedDict
 
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
 
@@ -37,6 +37,8 @@ await clickUntilGone();
 """
 
 BASE_URL = "https://www.idealo.de"
+RESULT_LIST = '[class*="sr-resultList"], [data-testid="result-list"]'
+RESULT_ITEM = '[class*="sr-resultList__item"], [data-testid="result-item"]'
 SEARCH_PAGE_SIZE = 15
 MAX_RETRIES = 3
 RETRY_DELAY = 5
@@ -45,15 +47,15 @@ PeriodType = Literal["1Y", "3M", "6M", "1M"]
 
 @managed
 async def scrape_with_retry(config: Request, _retries: int = 0) -> Response:
-    """scrape a config and retry on any failure - idealo blocks requests intermittently"""
+    """Leave retries to the live runner. Locally retry only transport failures."""
     try:
         return await CLIENT.fetch(config)
-    except Exception as e:
-        if _retries < MAX_RETRIES:
-            log.debug(f"retrying failed request to {config.url}: {e}")
-            await asyncio.sleep(RETRY_DELAY)
-            return await scrape_with_retry(config, _retries=_retries + 1)
-        raise Exception(f"unable to scrape {config.url}, max retries exceeded") from e
+    except ScrapeError as error:
+        transient = {"TIMEOUT", "CONNECT_FAILED", "ERR_CONNECTION_CLOSED", "ERR_TUNNEL_CONNECTION_FAILED"}
+        if os.getenv("GITHUB_ACTIONS") or _retries >= MAX_RETRIES or error.code not in transient:
+            raise
+        await asyncio.sleep(RETRY_DELAY)
+        return await scrape_with_retry(config, _retries=_retries + 1)
 
 
 class IdealoOffer(TypedDict):
@@ -155,7 +157,7 @@ def _parse_int(text: Optional[str]) -> Optional[int]:
 def _parse_listing_item(card) -> IdealoListingItem:
     href = card.css('a[href*="OffersOfProduct"]::attr(href)').get()
     # cards come in two markups: the older `sr-*` classes and the newer `data-testid` attributes
-    name = card.css('[class*="sr-productSummary__title"]::text, [data-testid="product-summary-title"]::text').get()
+    name = card.css('[class*="sr-productSummary__title"], [data-testid="product-summary-title"]').xpath("string(.)").get()
     shop_name = card.css('[class*="sr-singleOffer__shopName"] span::text').get()
     wishlist_raw = card.css("[data-wishlist-heart]::attr(data-wishlist-heart)").get()
     wishlist = json.loads(wishlist_raw) if wishlist_raw else {}
@@ -192,11 +194,11 @@ def _parse_listing_item(card) -> IdealoListingItem:
 
 def _parse_total_pages(sel) -> int:
     pages = []
-    pagination = sel.css('[class*="sr-pagination"]')
+    pagination = sel.css('[class*="sr-pagination"], [data-testid="pagination"]')
     for value in pagination.css("[aria-label]::attr(aria-label)").getall():
         if value.strip().isdigit():
             pages.append(int(value.strip()))
-    for value in pagination.css('[class*="sr-pageElement"]::text, [class*="sr-textElement"]::text').getall():
+    for value in pagination.css('[class*="sr-pageElement"]::text, [class*="sr-textElement"]::text, a::text, button::text').getall():
         if value.strip().isdigit():
             pages.append(int(value.strip()))
     return max(pages) if pages else 1
@@ -205,7 +207,7 @@ def _parse_total_pages(sel) -> int:
 def parse_search(response: Response) -> dict:
     """parse search listings from idealo.de"""
     sel = response.selector
-    results = [_parse_listing_item(card) for card in sel.css('[class*="sr-resultList__item"]')]
+    results = [_parse_listing_item(card) for card in sel.css(RESULT_ITEM)]
     return {"results": results, "total_pages": _parse_total_pages(sel)}
 
 
@@ -221,7 +223,7 @@ def parse_manufacturer(response: Response) -> IdealoManufacturer:
             sel.css('[class*="sr-resultTitle__resultCount"]::text, [data-testid="result-count"]::text').get()
         ),
         products=[
-            _parse_listing_item(card) for card in sel.css('[class*="sr-resultList__item"], [data-testid="result-item"]')
+            _parse_listing_item(card) for card in sel.css(RESULT_ITEM)
         ],
     )
 
@@ -320,7 +322,7 @@ async def scrape_search(query: str, max_pages: int = 3) -> List[IdealoListingIte
     log.info(f"scraping the first search page {first_url}")
 
     first_page = await scrape_with_retry(
-        Request(first_url, waitForSelector='[class*="sr-resultList"]', **BASE_CONFIG)
+        Request(first_url, waitForSelector=RESULT_LIST, **BASE_CONFIG)
     )
     data = parse_search(first_page)
     results = data["results"]
@@ -330,9 +332,9 @@ async def scrape_search(query: str, max_pages: int = 3) -> List[IdealoListingIte
     if total_pages > 1:
         other_pages = []
         for page in range(2, total_pages + 1):
-            offset = (page - 1) * SEARCH_PAGE_SIZE
+            offset = (page - 1) * (len(data["results"]) or SEARCH_PAGE_SIZE)
             url = f"{BASE_URL}/preisvergleich/MainSearchProductCategory/100I16-{offset}.html?{params}"
-            other_pages.append(Request(url, waitForSelector='[class*="sr-resultList"]', **BASE_CONFIG))
+            other_pages.append(Request(url, waitForSelector=RESULT_LIST, **BASE_CONFIG))
 
         responses = await asyncio.gather(
             *[scrape_with_retry(config) for config in other_pages], return_exceptions=True
@@ -353,7 +355,7 @@ async def scrape_manufacturer(url: str) -> IdealoManufacturer:
     log.info(f"scraping manufacturer page {url}")
     # manufacturer pages now use the `data-testid` markup, search pages still the `sr-*` one
     response = await scrape_with_retry(
-        Request(url, waitForSelector='[class*="sr-resultList"], [data-testid="result-list"]', **BASE_CONFIG)
+        Request(url, waitForSelector=RESULT_LIST, **BASE_CONFIG)
     )
     manufacturer = parse_manufacturer(response)
     log.success(f"scraped manufacturer {manufacturer['name']} with {len(manufacturer['products'])} products")

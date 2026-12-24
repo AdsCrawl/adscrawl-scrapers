@@ -35,7 +35,7 @@ def parse_hidden_data(response: Response):
     selector = response.selector
     script = selector.xpath("//script[@id='__NEXT_DATA__']/text()").get()
     if not script:  # the page can come back without its data script (HTTP 200, cards rendered, no data)
-        raise ValueError(f"domain.com.au answered without its listing data for {response.url}")
+        raise ScrapeError("Missing Domain listing data", response=response, code="DATA_MISSING")
     data = json.loads(script)
     return data["props"]["pageProps"]["componentProps"]
 
@@ -45,7 +45,7 @@ def parse_repoerty_data(response: Response):
     selector = response.selector
     script = selector.xpath("//script[@id='__NEXT_DATA__']/text()").get()
     if not script:  # the page can come back without its data script (HTTP 200, no data)
-        raise ValueError(f"domain.com.au answered without its listing data for {response.url}")
+        raise ScrapeError("Missing Domain listing data", response=response, code="DATA_MISSING")
     json_data = json.loads(script)
     # property pages data are found in different structures
     try:  # listed property
@@ -149,9 +149,6 @@ async def scrape_properties(urls: List[str]) -> List[Dict]:
     properties = []
     # scrape all the property page concurrently
     async for response in CLIENT.fetch_many(to_scrape):
-        if isinstance(response, ScrapeError):  # a failed request comes back as the error object, not raised
-            log.error(f"skipping a property page that could not be scraped: {response}")
-            continue
         # parse the data from script tag and refine it
         data = parse_repoerty_data(response)
         data['url'] = response.url

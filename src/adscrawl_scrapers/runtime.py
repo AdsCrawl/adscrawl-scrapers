@@ -60,6 +60,7 @@ class Request:
     contentMode: str = "html"
     raiseOnHttpError: bool = True
     requireNetwork: bool = False
+    blockedTitle: str | None = None
 
     def __post_init__(self):
         parsed = urlsplit(self.url)
@@ -288,6 +289,15 @@ def _document_content(html: str) -> str:
     return html
 
 
+def _check_verification(request: Request, response: Response):
+    """Recognize explicit verification documents even when the server returns 200."""
+    html = response.content
+    if ("var chlgeId" in html and "Powered and protected by" in html) or (
+        request.blockedTitle and response.selector.css("title::text").get("").strip() == request.blockedTitle
+    ):
+        raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
+
+
 async def _fetch_document(sdk, request: Request) -> Response:
     """Recover a public document on a missing CDP route, without a local web request."""
     steps = _document_actions(request)
@@ -339,12 +349,11 @@ async def _fetch_document(sdk, request: Request) -> Response:
         raise ScrapeError("AdsCrawl document request failed", code=code) from None
     if not isinstance(content, str) or not content.strip():
         raise ScrapeError("Empty document", code="DATA_MISSING")
-    if "var chlgeId" in content and "Powered and protected by" in content:
-        raise ScrapeError("The target returned a verification page", code="TARGET_BLOCKED")
     content = _document_content(content)
     # Neither API returns the original HTTP status. Never invent a target 200.
     page = Response(url, content, status_code=0, request_url=request.url, raw=content.encode(),
                     diagnostics={"transport": transport})
+    _check_verification(request, page)
     if request.waitForSelector:
         selector = request.waitForSelector
         found = (page.selector.xpath(selector) if selector.startswith(("/", "("))
@@ -686,6 +695,8 @@ class ScraperClient:
                 response.content = await page.content()
                 response.raw = response.content.encode()
                 raise ScrapeError(f"Target returned HTTP {response.status_code}", response=response, code="HTTP_ERROR")
+            if request.blockedTitle and (await page.title()).strip() == request.blockedTitle:
+                raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
             if request.waitForResponse:
                 await asyncio.wait_for(response_ready.wait(), request.timeoutMs / 1000)
             if request.waitForSelector:
@@ -716,6 +727,8 @@ class ScraperClient:
             else:
                 response.content = await page.content()
                 response.raw = response.content.encode()
+            if request.render and response.status_code < 400 and (not content_type or "html" in content_type):
+                _check_verification(request, response)
             if request.contentMode == "markdown":
                 from markdownify import markdownify
                 root = Selector(response.content).css("main").get() or response.content

@@ -108,6 +108,7 @@ async def test_search_scraping():
     for item in data:
         validate_or_fail(item, validator)
     assert len(data) >= 5
+    assert sum(bool(item["name"]) for item in data) >= 5
 
 
 @pytest.mark.asyncio

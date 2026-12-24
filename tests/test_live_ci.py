@@ -220,3 +220,9 @@ async def test_bestbuy_propagates_failure_if_all_products_failed(monkeypatch):
     monkeypatch.setattr(bestbuy, "_fetch_product", AsyncMock(side_effect=ScrapeError("Offline", code="TIMEOUT")))
     with pytest.raises(ScrapeError, match="TIMEOUT"):
         await bestbuy.scrape_products(["https://example.org/product"])
+
+
+@pytest.mark.parametrize("status, code", [(410, "TARGET_GONE"), (404, "TARGET_NOT_FOUND"), (403, "TARGET_BLOCKED")])
+def test_terminal_target_responses(ci, status, code):
+    error = ScrapeError("HTTP error", code="HTTP_ERROR", response=SimpleNamespace(status_code=status))
+    assert ci.classify(error) == code and code in ci.STOP

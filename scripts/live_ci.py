@@ -18,10 +18,13 @@ OFFLINE = {
     "glassdoor-scraper": {"test_glassdoor_url", "test_salary_range_parsing"},
 }
 STOP = {"PASS", "CDP_UNAVAILABLE", "CLEANUP_FAILED", "AUTH", "QUOTA", "CONFIG", "SKIP",
-        "COLLECTION", "TARGET_BLOCKED", "NO_RESULT", "INVALID_REQUEST"}
+        "COLLECTION", "TARGET_BLOCKED", "NO_RESULT", "INVALID_REQUEST", "TARGET_GONE",
+        "TARGET_NOT_FOUND", "ERR_PROXY_AUTH_REQUESTED"}
 TRANSIENT = {"TIMEOUT", "CONNECT_FAILED", "RATE_LIMIT", "SERVER_ERROR", "BROWSER_ERROR",
              "QUEUE_FULL", "QUEUE_WAIT_TIMEOUT", "TASK_TIMEOUT", "NAVIGATION_TIMEOUT",
-             "PROXY_CONNECTION_TIMEOUT", "PROXY_UNREACHABLE", "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED", "ERR_CONNECTION_CLOSED"}
+             "PROXY_CONNECTION_TIMEOUT", "PROXY_UNREACHABLE", "ERR_HTTP2_PROTOCOL_ERROR",
+             "ERR_TUNNEL_CONNECTION_FAILED", "ERR_CONNECTION_CLOSED", "ERR_CONNECTION_RESET",
+             "ERR_TIMED_OUT", "ERR_NAME_NOT_RESOLVED", "ERR_PROXY_CONNECTION_FAILED", "ERR_ABORTED"}
 CODES = STOP | TRANSIENT | {
     "DATA_MISSING", "INVALID_RESPONSE", "SELECTOR_NOT_FOUND", "ACTION_FAILED", "HTTP_ERROR",
     "TARGET_HTTP_ERROR", "TASK_RESULT_TOO_LARGE", "SPA_REQUIRED_FIELDS_MISSING",
@@ -74,6 +77,8 @@ def classify(exc):
     code = getattr(exc, "code", None)
     if code == "HTTP_ERROR":
         upstream = getattr(getattr(exc, "response", None), "status_code", 0)
+        if upstream in {404, 410}:
+            return "TARGET_GONE" if upstream == 410 else "TARGET_NOT_FOUND"
         if upstream == 429:
             return "RATE_LIMIT"
         if upstream in {401, 403}:

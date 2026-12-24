@@ -352,33 +352,27 @@ async def scrape_serp(query: str, max_pages: int = None, resolve_goto_urls: bool
 
 @managed
 async def scrape_ai_mode(query: str, hl: str = "en", gl: str = "US") -> AiModeResult:
-    """Extract AI Mode answer markup with AdsCrawl's structured extraction API.
-
-    Unlike the upstream LLM prompt, this is deterministic DOM extraction.
-    Source cards are optional; a missing answer is an explicit failure.
-    """
-    from adscrawl import AsyncAdsCrawl
-    async with AsyncAdsCrawl() as sdk:
-        result = await sdk.spa.extract({
-            "url": f"https://www.google.com/search?q={quote(query)}&udm=50&hl={hl}&gl={gl}",
-            "countryCode": gl.upper(),
-            "waitFor": {"selector": AI_ANSWER_SELECTOR, "timeoutMs": 60_000},
-            "fields": {
-                "answer": {"source": "dom", "selector": AI_ANSWER_SELECTOR, "value": "text", "required": True},
-                "sourceTitles": {"source": "dom", "selector": AI_SOURCES_SELECTOR, "value": "text", "multiple": True},
-                "sourceUrls": {"source": "dom", "selector": AI_SOURCES_SELECTOR, "value": "attribute", "attribute": "href", "multiple": True},
-            },
-        })
-    answer = result["data"].get("answer")
-    if "answer" in result.get("missingFields", []) or not isinstance(answer, str) or not answer.strip():
-        raise ValueError("Google AI Mode answer was not found; inspect the current answer selector")
+    """Wait for an AI Mode answer or an explicit Google verification page."""
+    url = f"https://www.google.com/search?q={quote(query)}&udm=50&hl={hl}&gl={gl}"
+    response = await CLIENT.fetch(Request(
+        url, countryCode=gl.upper(), waitForSelector=f"{AI_ANSWER_SELECTOR}, form#captcha-form, #recaptcha",
+        waitMs=4500,
+    ))
+    selector = response.selector
+    if urlparse(response.url).path.startswith("/sorry/") or selector.css("form#captcha-form, #recaptcha"):
+        raise ScrapeError("Google returned a verification page", code="TARGET_BLOCKED", response=response)
+    answer = " ".join(selector.css(AI_ANSWER_SELECTOR).xpath(
+        ".//text()[normalize-space() and not(ancestor::script or ancestor::style)]"
+    ).getall()).strip()
+    if not answer:
+        raise ScrapeError("Missing Google AI Mode answer", code="EMPTY_ANSWER", response=response)
     sources, seen = [], set()
-    titles = result["data"].get("sourceTitles") or []
-    for index, url in enumerate(result["data"].get("sourceUrls") or []):
-        if not isinstance(url, str) or not url.startswith(("https://", "http://")) or url in seen:
+    for link in selector.css(AI_SOURCES_SELECTOR):
+        url = link.attrib.get("href", "")
+        if not url.startswith(("https://", "http://")) or url in seen:
             continue
         seen.add(url)
-        title = titles[index] if index < len(titles) else ""
+        title = link.xpath("normalize-space(.)").get("")
         sources.append({"title": title, "url": url, "snippet": None})
-    return {"query": query, "answer": answer.strip(), "sources": sources,
+    return {"query": query, "answer": answer, "sources": sources,
             "captured_at": datetime.now(timezone.utc).isoformat()}

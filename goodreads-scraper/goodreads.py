@@ -18,10 +18,8 @@ from parsel import Selector
 from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 
 CLIENT = ScraperClient()
-BASE_CONFIG = {
-
-
-}
+BASE_CONFIG = {}
+SEARCH_READY = '[data-testid="pagination-label"], [data-testid="no-results"], a[href*="/book/show/"]'
 # Review pages fail on about:blank with a tunnel error while the book page on
 # the same route has already loaded. One new browser.
 _TRANSIENT = {
@@ -141,9 +139,14 @@ def _series_title(book: Dict, flight: str) -> Optional[str]:
         for key in path:
             if isinstance(series, list):
                 # React elements are ["$", type, key, props]
-                series = series[3] if key == "props" else series[int(key)]
+                index = 3 if key == "props" else int(key) if key.isdecimal() else -1
+                if not 0 <= index < len(series):
+                    return None
+                series = series[index]
+            elif isinstance(series, dict):
+                series = series.get(key)
             else:
-                series = series[key]
+                return None
     return series.get("title") if isinstance(series, dict) else None
 
 
@@ -156,7 +159,8 @@ def _page_url(url: str, page: int) -> str:
 
 def _total_pages(response: Response) -> int:
     """read the page count out of the "Page 1 of 100" search pagination label"""
-    total = response.selector.css('[data-testid="pagination-label"] ::text').re_first(r"of\s+([\d,]+)")
+    label = response.selector.css('[data-testid="pagination-label"]')
+    total = label.xpath("string(.)").re_first(r"of\s+([\d,]+)")
     return _to_int(total) or 1
 
 
@@ -357,19 +361,14 @@ async def scrape_search(query: str, max_pages: int = 2) -> List[Dict]:
     base_url = f"https://www.goodreads.com/search?q={quote_plus(query)}"
 
     log.info(f"scraping the first search page for '{query}'")
-    first_page = await _fetch(Request(base_url, **BASE_CONFIG))
+    first_page = await _fetch(Request(base_url, waitForSelector=SEARCH_READY, **BASE_CONFIG))
     books = parse_search(first_page)
     total_pages = min(_total_pages(first_page), max_pages)
 
     log.info(f"scraping search pagination, remaining ({total_pages - 1}) more pages")
     for page in range(2, total_pages + 1):
-        result = await _fetch(Request(_page_url(base_url, page), **BASE_CONFIG))
-        if not isinstance(result, Response):
-            continue
-        try:
-            books.extend(parse_search(result))
-        except Exception as e:
-            log.error(f"failed to scrape search page: {e}")
+        result = await _fetch(Request(_page_url(base_url, page), waitForSelector=SEARCH_READY, **BASE_CONFIG))
+        books.extend(parse_search(result))
 
     # the same book can show up on more than one search page
     unique = list({book["url"]: book for book in books if book.get("url")}.values())

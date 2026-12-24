@@ -6,7 +6,7 @@ To run this scraper set env variable $ADSCRAWL_API_KEY with your AdsCrawl API ke
 $ export ADSCRAWL_API_KEY="your key from https://app.adscrawl.net/dashboard/keys/"
 """
 from adscrawl_scrapers import managed
-import os
+from urllib.parse import urljoin, urlsplit
 import json
 import math
 
@@ -14,13 +14,12 @@ import re
 from typing import Dict, List
 from pathlib import Path
 from loguru import logger as log
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 from lzstring import LZString
 
 CLIENT = ScraperClient()
 
 BASE_CONFIG = {
-    # bypass web scraping blocking
     'countryCode': "DE",
 }
 
@@ -28,23 +27,35 @@ output = Path(__file__).parent / "results"
 output.mkdir(exist_ok=True)
 
 
+def _page_state(response: Response, marker: str) -> Dict:
+    """Read one JSON.parse string at a time, preserving non-ASCII characters."""
+    scripts = response.selector.xpath("//script[contains(., $marker)]/text()", marker=marker)
+    for script in scripts.getall():
+        for match in re.finditer(r'JSON\.parse\(\s*(?=")', script):
+            payload, _ = json.JSONDecoder().raw_decode(script, match.end())
+            state = json.loads(payload)
+            if isinstance(state, dict) and ("app_demand_referral_cldp" in state or marker in payload):
+                return state
+    raise ScrapeError("Missing Immowelt page state", code="DATA_MISSING", response=response)
+
+
+def listing_urls(results: List[Dict]) -> List[str]:
+    """Keep only Immowelt property links from the live search."""
+    urls = []
+    for row in results:
+        url = urljoin("https://www.immowelt.de/", row.get("url") or "")
+        parts = urlsplit(url)
+        if parts.scheme == "https" and parts.netloc in {"www.immowelt.de", "immowelt.de"} and parts.path.startswith("/expose/"):
+            urls.append(url)
+    return list(dict.fromkeys(urls))
+
+
 def parse_property_pages(response: Response) -> Dict:
-    """parse lsiting data from property page"""
-    # get the property id from the page URL
-    # proeprty_id = str(response.url).split("expose/")[-1]
-    selector = response.selector
-    # extract the data from the script tag
-    data_script = selector.xpath("//script[contains(text(),'UFRN_LIFECYCLE_SERVERREQUEST')]/text()").get()
-    # find data in JSON.parse("<data>") pattern:
-    _hidden_datasets = re.findall(r'JSON.parse\("(.*)"\)', data_script)
-    # unescape escaped json characters like `\\"` to `"`
-    _property_datastring = _hidden_datasets[0].encode("utf-8").decode("unicode_escape")
-    property_data = json.loads(_property_datastring)
-    # the property page app was renamed from "app_cldp" to "app_demand_referral_cldp"
+    """Parse a current listing from its application state."""
+    property_data = _page_state(response, "UFRN_LIFECYCLE_SERVERREQUEST")
     page_data = property_data["app_demand_referral_cldp"]["data"]
-    # expired listings (HTTP 410) set an error and return a stub classified without listing data
-    if page_data.get("error"):
-        raise Exception(f"classified not available: {page_data['error']}")
+    if page_data.get("error") or not page_data.get("classified", {}).get("sections"):
+        raise ScrapeError("Missing Immowelt listing details", code="DATA_MISSING", response=response)
     # remove web app related keys
     parsed = {
         key: value
@@ -69,18 +80,18 @@ def parse_property_pages(response: Response) -> Dict:
 @managed
 async def scrape_properties(urls: List[str]) -> List[Dict]:
     """scrape listings data from property pages"""
-    # add all property pages to a scraping list
-    to_scrape = [Request(url, **BASE_CONFIG) for url in urls]
+    to_scrape = [Request(url, raiseOnHttpError=False, **BASE_CONFIG) for url in urls]
     properties = []
-    # scrape all property pages concurrently
+    expired = None
     async for response in CLIENT.fetch_many(to_scrape):
-        try:
-            data = parse_property_pages(response)
-            if "sections" not in data:
-                raise Exception("required schmea is not fullfilled")
-            properties.append(data)
-        except Exception as e:
-            log.warning("expired property page: {}", e)
+        if response.status_code in (404, 410):
+            expired = response
+            continue
+        if response.status_code >= 400:
+            raise ScrapeError("Immowelt property request failed", code="HTTP_ERROR", response=response)
+        properties.append(parse_property_pages(response))
+    if not properties and expired is not None:
+        raise ScrapeError("All requested Immowelt listings expired", code="HTTP_ERROR", response=expired)
     log.success(f"scraped {len(properties)} property listings")
     return properties
 
@@ -102,10 +113,7 @@ def find_json_objects(text: str, decoder=json.JSONDecoder()):
 
 def parse_search_pages(response: Response) -> Dict:
     """Parse search data from script tags using LZ-String decompression."""
-    selector = response.selector
-    script_content = selector.xpath('//script[contains(text(),"classified-serp-init-data")]/text()').get()
-    json_blob_string = script_content.split('JSON.parse("', 1)[1].rsplit('")', 1)[0]
-    outer_data = json.loads(json_blob_string.encode().decode("unicode_escape"))
+    outer_data = _page_state(response, "classified-serp-init-data")
     compressed_data = outer_data["data"]["classified-serp-init-data"]
     lz = LZString()
     decompressed_string = lz.decompressFromBase64(compressed_data)

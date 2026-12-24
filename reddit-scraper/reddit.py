@@ -18,6 +18,7 @@ CLIENT = ScraperClient()
 BASE_CONFIG = {
     'countryCode': "US",
     'render': True,
+    'blockedTitle': 'Reddit - Prove your humanity',
 
 }
 

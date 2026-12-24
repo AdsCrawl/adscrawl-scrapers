@@ -10,7 +10,7 @@ from adscrawl_scrapers import managed
 import os
 import re
 import math
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 from typing import Dict, List, Literal
 from loguru import logger as log
 from urllib.parse import urljoin
@@ -26,17 +26,14 @@ BASE_CONFIG = {
 
 def parse_search_page(response: Response):
     """Parse company data from search pages with updated selectors."""
-    try:
-        selector = response.selector
-    except Exception as e:
-        print(f"Failed to create selector: {e}")
-        return {"search_data": [], "total_pages": 0}
+    selector = response.selector
 
     data = []
 
     # Extract total results count
     total_results_text = selector.xpath("//span[normalize-space(text())='Products']/following-sibling::span[1]/text()").get()
-    total_results = int(re.search(r"\((\d+)\)", total_results_text).group(1)) if total_results_text else 0
+    count = re.search(r"\(([\d,]+)\)", total_results_text or "")
+    total_results = int(count.group(1).replace(",", "")) if count else 0
 
     _search_page_size = 20
     total_pages = math.ceil(total_results / _search_page_size) if total_results else 0
@@ -76,6 +73,8 @@ def parse_search_page(response: Response):
             }
         )
 
+    if not data and not count and not selector.css('a[href*="/products/"]') and selector.css("form.new_identity"):
+        raise ScrapeError("No product results on G2 sign-in page", response=response, code="DATA_MISSING")
     return {"search_data": data, "total_pages": total_pages}
 
 
@@ -92,19 +91,12 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     if max_scrape_pages and max_scrape_pages < total_pages:
         total_pages = max_scrape_pages
 
-    # scrape the remaining search pages concurrently and remove the successful request URLs
+    # Fetch all requested pages and propagate any failed page.
     log.info(f"scraping search pagination, remaining ({total_pages - 1}) more pages")
     remaining_urls = [url + f"&page={page_number}" for page_number in range(2, total_pages + 1)]
     to_scrape = [Request(url, **BASE_CONFIG) for url in remaining_urls]
     async for response in CLIENT.fetch_many(to_scrape):
-        try:
-            data = parse_search_page(response)
-            search_data.extend(data["search_data"])
-            # remove the successful requests from the URLs list
-            remaining_urls.remove(response.url)
-        except Exception as e:  # catch any exception
-            log.error(f"Error encountered: {e}")
-            continue
+        search_data.extend(parse_search_page(response)["search_data"])
 
     return search_data
 
@@ -224,10 +216,7 @@ async def scrape_reviews(url: str, max_review_pages: int = None) -> List[Dict]:
 
 def parse_alternatives(response: Response):
     """parse G2 alternative pages"""
-    try:
-        selector = response.selector
-    except:
-        return []
+    selector = response.selector
 
     data = []
 
@@ -292,12 +281,8 @@ async def scrape_alternatives(
     """scrape product alternatives from G2 alternative pages"""
     # the default alternative is top 10, which takes to argument
     url = f"https://www.g2.com/products/{product}/competitors/alternatives/{alternatives}"
-    data = []
-    try:
-        response = await CLIENT.fetch(Request(url, **BASE_CONFIG))
-        data = parse_alternatives(response)
-    except Exception as e:
-        log.error(f"An exception occurred during scraping: {e}")
+    response = await CLIENT.fetch(Request(url, **BASE_CONFIG))
+    data = parse_alternatives(response)
 
     log.success(f"Scraped {len(data)} company alternatives from G2 alternative pages")
     return data
