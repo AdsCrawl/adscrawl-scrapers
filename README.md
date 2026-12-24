@@ -117,7 +117,7 @@ Each row shows the **latest published site suite** and links to its dated report
 
 **29 Passed · 18 Partial · 1 Skipped · 33 Failed**
 
-108/215 tests passed in the latest site suites · [Test report](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+109/215 tests passed in the latest site suites · [Test report](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
 
 | Site | Data | Code | Site suite | Report date |
 | --- | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ Each row shows the **latest published site suite** and links to its dated report
 | [Crunchbase](crunchbase-scraper/) | [Companies and people](crunchbase-scraper/results/) | [Source](crunchbase-scraper/crunchbase.py) · [Run](crunchbase-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/2](docs/live-verification/latest.md#crunchbase-scraper) | [2026-12-24](docs/live-verification/latest.md#crunchbase-scraper) |
 | [eBay](ebay-scraper/) | [Products and variants](ebay-scraper/results/) | [Source](ebay-scraper/ebay.py) · [Run](ebay-scraper/run.py) | [![Partial](docs/assets/partial.svg) 2/3](docs/live-verification/latest.md#ebay-scraper) | [2026-12-24](docs/live-verification/latest.md#ebay-scraper) |
 | [G2](g2-scraper/) | [Software and reviews](g2-scraper/results/) | [Source](g2-scraper/g2.py) · [Run](g2-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/3](docs/live-verification/latest.md#g2-scraper) | [2026-12-24](docs/live-verification/latest.md#g2-scraper) |
-| [Google](google-scraper/) | [Search, Maps and AI Mode](google-scraper/results/) | [Source](google-scraper/google.py) · [Run](google-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
+| [Google](google-scraper/) | [Search, Maps and AI Mode](google-scraper/results/) | [Source](google-scraper/google.py) · [Run](google-scraper/run.py) | [![Partial](docs/assets/partial.svg) 2/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
 | [Immowelt](immowelt-scraper/) | [Property listings](immowelt-scraper/results/) | [Source](immowelt-scraper/immowelt.py) · [Run](immowelt-scraper/run.py) | [![Partial](docs/assets/partial.svg) 1/2](docs/live-verification/latest.md#immowelt-scraper) | [2026-12-24](docs/live-verification/latest.md#immowelt-scraper) |
 | [Instagram](instagram-scraper/) | [Profiles, posts and comments](instagram-scraper/results/) | [Source](instagram-scraper/instagram.py) · [Run](instagram-scraper/run.py) | [![Partial](docs/assets/partial.svg) 3/4](docs/live-verification/latest.md#instagram-scraper) | [2026-12-24](docs/live-verification/latest.md#instagram-scraper) |
 | [Pinterest](pinterest-scraper/) | [Pins, boards and profiles](pinterest-scraper/results/) | [Source](pinterest-scraper/pinterest.py) · [Run](pinterest-scraper/run.py) | [![Partial](docs/assets/partial.svg) 4/5](docs/live-verification/latest.md#pinterest-scraper) | [2026-12-24](docs/live-verification/latest.md#pinterest-scraper) |

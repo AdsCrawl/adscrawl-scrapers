@@ -117,7 +117,7 @@ python scripts/update_catalog.py --check
 
 **29 通过 · 18 部分通过 · 1 跳过 · 33 未通过**
 
-最近整站实测共通过 108/215 个用例 · [逐项报告](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
+最近整站实测共通过 109/215 个用例 · [逐项报告](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json)
 
 | 站点 | 采集内容 | 代码 | 整站结果 | 报告日期 |
 | --- | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ python scripts/update_catalog.py --check
 | [Crunchbase](crunchbase-scraper/) | [公司与人物](crunchbase-scraper/results/) | [源码](crunchbase-scraper/crunchbase.py) · [示例](crunchbase-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/2](docs/live-verification/latest.md#crunchbase-scraper) | [2026-12-24](docs/live-verification/latest.md#crunchbase-scraper) |
 | [eBay](ebay-scraper/) | [商品与规格](ebay-scraper/results/) | [源码](ebay-scraper/ebay.py) · [示例](ebay-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 2/3](docs/live-verification/latest.md#ebay-scraper) | [2026-12-24](docs/live-verification/latest.md#ebay-scraper) |
 | [G2](g2-scraper/) | [软件与评论](g2-scraper/results/) | [源码](g2-scraper/g2.py) · [示例](g2-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/3](docs/live-verification/latest.md#g2-scraper) | [2026-12-24](docs/live-verification/latest.md#g2-scraper) |
-| [Google](google-scraper/) | [搜索、地图与 AI 模式](google-scraper/results/) | [源码](google-scraper/google.py) · [示例](google-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
+| [Google](google-scraper/) | [搜索、地图与 AI 模式](google-scraper/results/) | [源码](google-scraper/google.py) · [示例](google-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 2/5](docs/live-verification/latest.md#google-scraper) | [2026-12-24](docs/live-verification/latest.md#google-scraper) |
 | [Immowelt](immowelt-scraper/) | [房源](immowelt-scraper/results/) | [源码](immowelt-scraper/immowelt.py) · [示例](immowelt-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 1/2](docs/live-verification/latest.md#immowelt-scraper) | [2026-12-24](docs/live-verification/latest.md#immowelt-scraper) |
 | [Instagram](instagram-scraper/) | [账号、帖子与评论](instagram-scraper/results/) | [源码](instagram-scraper/instagram.py) · [示例](instagram-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 3/4](docs/live-verification/latest.md#instagram-scraper) | [2026-12-24](docs/live-verification/latest.md#instagram-scraper) |
 | [Pinterest](pinterest-scraper/) | [图钉、画板与账号](pinterest-scraper/results/) | [源码](pinterest-scraper/pinterest.py) · [示例](pinterest-scraper/run.py) | [![部分通过](docs/assets/partial-zh.svg) 4/5](docs/live-verification/latest.md#pinterest-scraper) | [2026-12-24](docs/live-verification/latest.md#pinterest-scraper) |

@@ -786,27 +786,27 @@
   },
   "google-scraper": {
     "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470113,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "run_id": 51580059728,
+    "job_id": 159420023255,
+    "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_serp_scraping": [
         {
+          "code": "SELECTOR_NOT_FOUND",
+          "location": "google.py:371"
+        },
+        {
           "code": "TARGET_BLOCKED",
-          "location": "google.py:229",
+          "location": "google.py:185",
           "reason": "HUMAN_CHECK"
         }
       ],
       "test_keyword_scraping": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:124"
-        },
-        {
-          "code": "ASSERTION",
-          "location": "test.py:124"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_place_url_scraping": [
@@ -821,10 +821,6 @@
           "location": "google.py:90"
         },
         {
-          "code": "TIMEOUT",
-          "location": "google.py:90"
-        },
-        {
           "code": "ACTION_FAILED",
           "location": "google.py:90"
         }
@@ -832,7 +828,7 @@
       "test_ai_mode_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "google.py:369",
+          "location": "google.py:185",
           "reason": "HUMAN_CHECK"
         }
       ]
@@ -1510,37 +1506,38 @@
   },
   "reddit-scraper": {
     "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470180,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "run_id": 51580059728,
+    "job_id": 159420023236,
+    "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_subreddit_scraping": [
         {
-          "code": "ERR_PROXY_AUTH_REQUESTED",
-          "location": "reddit.py:182"
+          "code": "TARGET_BLOCKED",
+          "location": "reddit.py:182",
+          "reason": "HUMAN_CHECK"
         }
       ],
       "test_post_scraping": [
         {
           "code": "TARGET_BLOCKED",
           "location": "reddit.py:281",
-          "reason": "VERIFICATION_PAGE"
+          "reason": "HUMAN_CHECK"
         }
       ],
       "test_user_post_scraping": [
         {
           "code": "TARGET_BLOCKED",
           "location": "reddit.py:94",
-          "reason": "VERIFICATION_PAGE"
+          "reason": "HUMAN_CHECK"
         }
       ],
       "test_user_comment_scraping": [
         {
           "code": "TARGET_BLOCKED",
           "location": "reddit.py:94",
-          "reason": "VERIFICATION_PAGE"
+          "reason": "HUMAN_CHECK"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # Live scraper checks
 
-**108/215 tests passed** across 80 site suites.
+**109/215 tests passed** across 80 site suites.
 
 Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The last attempt determines each test result. CDP_UNAVAILABLE means a required temporary browser session could not be created. NO_RESULT means no result was recorded.
 
@@ -10,19 +10,19 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 | Result | Tests |
 | --- | ---: |
-| `PASS` | 108 |
-| `TARGET_BLOCKED` | 78 |
-| `ASSERTION` | 7 |
+| `PASS` | 109 |
+| `TARGET_BLOCKED` | 79 |
+| `ASSERTION` | 6 |
 | `TARGET_RATE_LIMIT` | 5 |
 | `ACTION_FAILED` | 3 |
 | `BROWSER_ERROR` | 2 |
 | `VALUE_ERROR` | 2 |
 | `RATE_LIMIT` | 2 |
 | `DATA_MISSING` | 2 |
-| `ERR_PROXY_AUTH_REQUESTED` | 2 |
 | `TIMEOUT` | 2 |
 | `EXCEPTION` | 1 |
 | `TASK_FAILED` | 1 |
+| `ERR_PROXY_AUTH_REQUESTED` | 1 |
 
 `TARGET_BLOCKED` indicates a site refusal or verification page. `TARGET_RATE_LIMIT` records a target HTTP 429. Older reports use `RATE_LIMIT` for both API and target throttling. A successful CDP probe only confirms browser availability.
 
@@ -302,15 +302,15 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## google-scraper
 
-2026-12-24 · **partial** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470113) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper)
+2026-12-24 · **partial** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023255) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_serp_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/google.py#L229) |
-| `test_keyword_scraping` | [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/test.py#L124) → [`ASSERTION`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/test.py#L124) |
+| `test_serp_scraping` | [`SELECTOR_NOT_FOUND`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper/google.py#L371) → [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper/google.py#L185) |
+| `test_keyword_scraping` | `PASS` |
 | `test_place_url_scraping` | `PASS` |
-| `test_place_scraping` | [`ACTION_FAILED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/google.py#L90) → [`TIMEOUT`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/google.py#L90) → [`ACTION_FAILED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/google.py#L90) |
-| `test_ai_mode_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/google-scraper/google.py#L369) |
+| `test_place_scraping` | [`ACTION_FAILED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper/google.py#L90) → [`ACTION_FAILED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper/google.py#L90) |
+| `test_ai_mode_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/google-scraper/google.py#L185) |
 
 ## homegate-scraper
 
@@ -546,14 +546,14 @@ Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The 
 
 ## reddit-scraper
 
-2026-12-24 · **failed** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470180) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/reddit-scraper)
+2026-12-24 · **failed** · CDP ready · [Actions log](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023236) · [Source](https://github.com/AdsCrawl/adscrawl-scrapers/tree/b0d59645cb021dc7a5720b3ff890de000cf0cc56/reddit-scraper)
 
 | Test | Attempts in order |
 | --- | --- |
-| `test_subreddit_scraping` | [`ERR_PROXY_AUTH_REQUESTED`](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/reddit-scraper/reddit.py#L182) |
-| `test_post_scraping` | [`TARGET_BLOCKED` (VERIFICATION_PAGE)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/reddit-scraper/reddit.py#L281) |
-| `test_user_post_scraping` | [`TARGET_BLOCKED` (VERIFICATION_PAGE)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/reddit-scraper/reddit.py#L94) |
-| `test_user_comment_scraping` | [`TARGET_BLOCKED` (VERIFICATION_PAGE)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/83ba15d611eb04e3fcf85440da0faa5b2f59eceb/reddit-scraper/reddit.py#L94) |
+| `test_subreddit_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/reddit-scraper/reddit.py#L182) |
+| `test_post_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/reddit-scraper/reddit.py#L281) |
+| `test_user_post_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/reddit-scraper/reddit.py#L94) |
+| `test_user_comment_scraping` | [`TARGET_BLOCKED` (HUMAN_CHECK)](https://github.com/AdsCrawl/adscrawl-scrapers/blob/b0d59645cb021dc7a5720b3ff890de000cf0cc56/reddit-scraper/reddit.py#L94) |
 
 ## redfin-scraper
 
