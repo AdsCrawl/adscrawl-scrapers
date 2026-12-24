@@ -25,7 +25,9 @@ async def run():
     result_search = await indeed.scrape_search(url, max_results=10)
     output.joinpath("search.json").write_text(json.dumps(result_search, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    jobs = ["851525cd1dc01964", "0e633abc66767644"]
+    jobs = list(dict.fromkeys(item["jobkey"] for item in result_search if item.get("jobkey")))[:2]
+    if not jobs:
+        raise ValueError("The current search returned no job keys")
     result_jobs = await indeed.scrape_jobs(jobs)
     output.joinpath("jobs.json").write_text(json.dumps(result_jobs, indent=2, ensure_ascii=False), encoding="utf-8")
 

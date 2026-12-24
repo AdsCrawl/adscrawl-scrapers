@@ -62,11 +62,14 @@ The [December 17 check](docs/live-verification/2026-12-17.md) returned `64483110
 
 | Date | Scope | Outcome |
 | --- | --- | --- |
+| [2026-12-24 · Follow-up](docs/live-verification/upstream-2026-12-24.md) | 48 open checks at 25 sites | All 48 matched passing reference jobs. AdsCrawl passed **3/48** on the default workflow and **2/48** on custom SOCKS5 via temporary CDP. [Case data](docs/live-verification/upstream-2026-12-24.json) |
 | [2026-12-24](docs/live-verification/2026-12-24.md) | 71 previously failed checks across 37 sites | **23/71 passed**, 43 were denied access, 4 were rate-limited by the target and G2 search returned no data. [Attempts and logs](docs/live-verification/2026-12-24.md#individual-checks) · [JSON](docs/live-verification/2026-12-24.json) |
 | [2026-12-17](docs/live-verification/2026-12-17.md) | 3 selected US checks | App Store metadata, Google Play search and Google Play metadata passed via HTML. Search returned 19 unique apps for `spotify`. [JSON](docs/live-verification/2026-12-17.json) |
 | [2026-11-11](docs/live-verification/2026-11-11.md) | 66 sites with earlier failures or partial results | 4 passed, 15 partial, 43 failed, 3 incomplete, DHL skipped. [JSON](docs/live-verification/2026-11-11.json) |
 | [2026-11-03](docs/live-verification/2026-11-03.md) | 3 site suites | Bing 2/2, Shopify 5/5 and ChatGPT 1/1 on their final attempts. |
 | [2026-10-27](docs/live-verification/2026-10-27.md) | All 81 sites | 15 passed, 11 partial and 55 failed. [JSON](docs/live-verification/2026-10-27.json) |
+
+**G2 search and Leboncoin ad details passed on both routes.** Immowelt property details also passed in Actions. Among the 45 remaining cases, 7 showed explicit human checks, 4 showed verification pages, 30 returned only 401 or 403 and 4 returned 429. The [case table](docs/live-verification/upstream-2026-12-24.md#individual-checks) separates explicit human checks, challenge pages, HTTP denials and rate limits. An HTTP 403 alone does not establish a CAPTCHA.
 
 The [December 24 US probe](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51564514246) confirmed temporary CDP creation, navigation and release. Of the 71 cases, 19 already passed before the edits. The [comparison](docs/live-verification/2026-12-24.md#changes-since-the-morning-run) shows which outcomes changed. The site directory below tracks the latest complete suite for each site.
 
@@ -90,7 +93,7 @@ Monthly credits expire at the end of the billing period. See [current prices](ht
 ## Limits
 
 - API jobs and temporary CDP sessions share one account pool across all keys. Cloud Browser has a separate pool. The client defaults to two concurrent sessions. Start with `ADSCRAWL_CONCURRENCY=1` and check active sessions and rate limits on HTTP 429.
-- The default route is US. Explicit site settings take precedence, including Bing’s GB route. Omit `countryCode` when supplying a custom proxy.
+- The default route is US. Explicit site settings take precedence, including Bing’s GB route. [Custom proxy settings](docs/MIGRATION.md#testing-with-a-custom-proxy) replace country routing and require temporary CDP. Keep credentials in separate environment variables.
 - Login requirements, regional availability, verification pages and layout changes can affect results. Check the example inputs and use only data you have permission to access.
 
 ## Validation

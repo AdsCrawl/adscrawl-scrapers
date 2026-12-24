@@ -22,6 +22,8 @@ Targeted US checks (December 17, 2026): App Store metadata and Google Play searc
 Evidence: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-12-17.json
 December 24, 2026 CDP recheck of 71 earlier failures at 37 sites. 23/71 passed, including 19 that already passed before edits. 43 were denied access, 4 were rate-limited by the target and G2 search returned no data.
 Per-case evidence with commit SHAs and job IDs https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/2026-12-24.json
+December 24 follow-up on 48 unresolved tests across 25 sites. All 48 matched successful upstream test jobs. AdsCrawl passed 3/48 in the workflow and 2/48 on a separate custom SOCKS5 route using temporary CDP. HTTP 403 alone does not confirm a CAPTCHA.
+Evidence for both routes https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/upstream-2026-12-24.json
 Daily live checks at 00:00 UTC (US default, DHL paused): https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml
 Latest full site runs, test names, retry sequence and job IDs: https://github.com/AdsCrawl/adscrawl-scrapers/blob/main/docs/live-verification/latest.json
 CDP_UNAVAILABLE means a required temporary session was unavailable. Exclude it from claims of verified success.

@@ -1,0 +1,2318 @@
+{
+  "date": "2026-12-24",
+  "scope": "Unresolved cases in 2026-12-24.json",
+  "baseline": "fa15a08054e5297b89174ba2d769752331b50716",
+  "reference": {
+    "run_id": 51470550570,
+    "sha": "c0fb40acff5304aaf56d884b374f564c6e4129e3",
+    "passed": 48
+  },
+  "test_commits": [
+    "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "b0d59645cb021dc7a5720b3ff890de000cf0cc56"
+  ],
+  "final_by_evidence": {
+    "actions": {
+      "HTTP_403": 27,
+      "VERIFICATION_PAGE": 4,
+      "PASS": 3,
+      "HUMAN_CHECK": 7,
+      "HTTP_401": 3,
+      "HTTP_429": 4
+    },
+    "custom_cdp": {
+      "HTTP_403": 27,
+      "VERIFICATION_PAGE": 9,
+      "PASS": 2,
+      "SELECTOR_NOT_FOUND": 1,
+      "HUMAN_CHECK": 2,
+      "HTTP_401": 3,
+      "HTTP_429": 4
+    }
+  },
+  "cases": [
+    {
+      "site": "crunchbase-scraper",
+      "test": "test_company_scraping",
+      "operations": [
+        "scrape_company"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058455430,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058455430",
+        "result": "PASS",
+        "pytest_seconds": 9.74,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/crunchbase-scraper/crunchbase.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470126,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470126",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "crunchbase.py:65",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "crunchbase.py:65",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:36:01Z",
+          "seconds": 12.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "domaincom-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058457841,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058457841",
+        "result": "PASS",
+        "pytest_seconds": 77.63,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/domaincom-scraper/domaincom.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470063,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470063",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "domaincom.py:151",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "domaincom.py:151",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:39:42Z",
+          "seconds": 13.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "domaincom-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058458191,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058458191",
+        "result": "PASS",
+        "pytest_seconds": 29.39,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/domaincom-scraper/domaincom.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470063,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470063",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "domaincom.py:163",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "domaincom.py:163",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:39:56Z",
+          "seconds": 14.2,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "g2-scraper",
+      "test": "test_review_scraping",
+      "operations": [
+        "scrape_reviews"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058461411,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058461411",
+        "result": "PASS",
+        "pytest_seconds": 75.89,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/g2-scraper/g2.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470080,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470080",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "g2.py:223",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "g2.py:223",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:11Z",
+          "seconds": 14.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "g2-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "DATA_MISSING",
+      "upstream": {
+        "job_id": 159058462996,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058462996",
+        "result": "PASS",
+        "pytest_seconds": 7.15,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/g2-scraper/g2.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470080,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470080",
+          "attempts": [
+            {
+              "code": "PASS",
+              "location": null
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "PASS",
+              "location": null
+            }
+          ],
+          "utc": "2026-12-24T11:40:34Z",
+          "seconds": 23.5,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "g2-scraper",
+      "test": "test_alternative_scraping",
+      "operations": [
+        "scrape_alternatives"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058463290,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058463290",
+        "result": "PASS",
+        "pytest_seconds": 31.94,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/g2-scraper/g2.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470080,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470080",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "g2.py:316",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "g2.py:316",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:46Z",
+          "seconds": 12.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "google-scraper",
+      "test": "test_serp_scraping",
+      "operations": [
+        "scrape_serp"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058468900,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058468900",
+        "result": "PASS",
+        "pytest_seconds": 235.4,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/google-scraper/google.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470113,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470113",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "google.py:229",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023255,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023255",
+          "attempts": [
+            {
+              "code": "SELECTOR_NOT_FOUND",
+              "location": "google.py:371"
+            },
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "google.py:185",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TIMEOUT",
+              "location": null
+            },
+            {
+              "code": "TIMEOUT",
+              "location": null
+            },
+            {
+              "code": "TIMEOUT",
+              "location": "google.py:340"
+            }
+          ],
+          "utc": "2026-12-24T11:49:01Z",
+          "seconds": 791.7,
+          "stage": "initial"
+        },
+        {
+          "attempts": [
+            {
+              "code": "TIMEOUT",
+              "location": "google.py:345"
+            }
+          ],
+          "utc": "2026-12-24T11:54:04Z",
+          "seconds": 216.0,
+          "stage": "intermediate"
+        },
+        {
+          "attempts": [
+            {
+              "code": "SELECTOR_NOT_FOUND",
+              "location": "google.py:371"
+            }
+          ],
+          "utc": "2026-12-24T11:58:42Z",
+          "seconds": 58.7,
+          "stage": "final"
+        }
+      ]
+    },
+    {
+      "site": "google-scraper",
+      "test": "test_ai_mode_scraping",
+      "operations": [
+        "scrape_ai_mode"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058469413,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058469413",
+        "result": "PASS",
+        "pytest_seconds": 37.1,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/google-scraper/google.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470113,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470113",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "google.py:369",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023255,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023255",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "google.py:185",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "google.py:366",
+              "reason": "HUMAN_CHECK"
+            }
+          ],
+          "utc": "2026-12-24T11:49:28Z",
+          "seconds": 27.5,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "homegate-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties",
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058469197,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058469197",
+        "result": "PASS",
+        "pytest_seconds": 74.65,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/homegate-scraper/homegate.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470026,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470026",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "homegate.py:81",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "homegate.py:81",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:36:01Z",
+          "seconds": 12.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "homegate-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058469613,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058469613",
+        "result": "PASS",
+        "pytest_seconds": 31.53,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/homegate-scraper/homegate.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470026,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470026",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "homegate.py:81",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "homegate.py:81",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:36:16Z",
+          "seconds": 15.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immobilienscout24-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties",
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058473609,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058473609",
+        "result": "PASS",
+        "pytest_seconds": 62.59,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immobilienscout24-scraper/immobilienscout24.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410469986,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410469986",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immobilienscout24.py:161",
+              "reason": "HTTP_401"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immobilienscout24.py:161",
+              "reason": "HTTP_401"
+            }
+          ],
+          "utc": "2026-12-24T11:36:18Z",
+          "seconds": 16.7,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immobilienscout24-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058474002,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058474002",
+        "result": "PASS",
+        "pytest_seconds": 40.18,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immobilienscout24-scraper/immobilienscout24.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410469986,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410469986",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immobilienscout24.py:161",
+              "reason": "HTTP_401"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immobilienscout24.py:161",
+              "reason": "HTTP_401"
+            }
+          ],
+          "utc": "2026-12-24T11:36:32Z",
+          "seconds": 14.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immoscout24-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties",
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058474315,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058474315",
+        "result": "PASS",
+        "pytest_seconds": 211.43,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immoscout24-scraper/immoscout24.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470140,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470140",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immoscout24.py:98",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immoscout24.py:98",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:36:35Z",
+          "seconds": 18.5,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immoscout24-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058474672,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058474672",
+        "result": "PASS",
+        "pytest_seconds": 62.01,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immoscout24-scraper/immoscout24.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470140,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470140",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immoscout24.py:98",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immoscout24.py:98",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:37:15Z",
+          "seconds": 40.4,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immowelt-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058474753,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058474753",
+        "result": "PASS",
+        "pytest_seconds": 61.73,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immowelt-scraper/immowelt.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470324,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470324",
+          "attempts": [
+            {
+              "code": "PASS",
+              "location": null
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immowelt.py:91",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:59Z",
+          "seconds": 12.9,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "immowelt-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058474638,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058474638",
+        "result": "PASS",
+        "pytest_seconds": 64.12,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/immowelt-scraper/immowelt.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470324,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470324",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immowelt.py:132",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "immowelt.py:132",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:41:12Z",
+          "seconds": 13.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "indeed-scraper",
+      "test": "test_job_scraping",
+      "operations": [
+        "scrape_jobs"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058475719,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058475719",
+        "result": "PASS",
+        "pytest_seconds": 14.96,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/indeed-scraper/indeed.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470181,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470181",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "indeed.py:114",
+              "reason": "HTTP_401"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "indeed.py:114",
+              "reason": "HTTP_401"
+            }
+          ],
+          "utc": "2026-12-24T11:41:26Z",
+          "seconds": 13.7,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "leboncoin-scraper",
+      "test": "test_ad_scraping",
+      "operations": [
+        "scrape_ad",
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058477827,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058477827",
+        "result": "PASS",
+        "pytest_seconds": 10.2,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/leboncoin-scraper/leboncoin.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470234,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470234",
+          "attempts": [
+            {
+              "code": "PASS",
+              "location": null
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "PASS",
+              "location": null
+            }
+          ],
+          "utc": "2026-12-24T11:38:39Z",
+          "seconds": 126.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "loopnet-scraper",
+      "test": "test_listing_scraping",
+      "operations": [
+        "scrape_listings"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058480282,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058480282",
+        "result": "PASS",
+        "pytest_seconds": 40.17,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/loopnet-scraper/loopnet.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470008,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470008",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "loopnet.py:141",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "loopnet.py:141",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:37:49Z",
+          "seconds": 33.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "loopnet-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058480672,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058480672",
+        "result": "PASS",
+        "pytest_seconds": 16.24,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/loopnet-scraper/loopnet.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470008,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470008",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "loopnet.py:201",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "loopnet.py:201",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:38:07Z",
+          "seconds": 18.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "lowes-scraper",
+      "test": "test_product_scraping",
+      "operations": [
+        "scrape_products"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058480606,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058480606",
+        "result": "PASS",
+        "pytest_seconds": 58.61,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/lowes-scraper/lowes.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470037,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470037",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "lowes.py:133",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "lowes.py:133",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:38:23Z",
+          "seconds": 15.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "lowes-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058480643,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058480643",
+        "result": "PASS",
+        "pytest_seconds": 34.78,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/lowes-scraper/lowes.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470037,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470037",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "lowes.py:190",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "lowes.py:190",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:38:39Z",
+          "seconds": 16.4,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "marriott-scraper",
+      "test": "test_hotel_scraping",
+      "operations": [
+        "scrape_hotels"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058481655,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058481655",
+        "result": "PASS",
+        "pytest_seconds": 25.01,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/marriott-scraper/marriott.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470142,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470142",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "marriott.py:157",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "marriott.py:157",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:38:53Z",
+          "seconds": 13.9,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "mouser-scraper",
+      "test": "test_product_scraping",
+      "operations": [
+        "scrape_product",
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058482371,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058482371",
+        "result": "PASS",
+        "pytest_seconds": 231.7,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/mouser-scraper/mouser.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470245,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470245",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "mouser.py:241",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "mouser.py:241",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:38:53Z",
+          "seconds": 14.1,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "mouser-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058482683,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058482683",
+        "result": "PASS",
+        "pytest_seconds": 146.63,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/mouser-scraper/mouser.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470245,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470245",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "mouser.py:241",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "mouser.py:241",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:39:08Z",
+          "seconds": 14.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "realestatecom-scraper",
+      "test": "test_properties_scraping",
+      "operations": [
+        "scrape_properties",
+        "scrape_search"
+      ],
+      "before": "TARGET_RATE_LIMIT",
+      "upstream": {
+        "job_id": 159058484941,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058484941",
+        "result": "PASS",
+        "pytest_seconds": 6.97,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/realestatecom-scraper/realestate.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470103,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470103",
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realestate.py:108",
+              "reason": "HTTP_429"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realestate.py:108",
+              "reason": "HTTP_429"
+            }
+          ],
+          "utc": "2026-12-24T11:39:10Z",
+          "seconds": 17.7,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "realestatecom-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_RATE_LIMIT",
+      "upstream": {
+        "job_id": 159058485317,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058485317",
+        "result": "PASS",
+        "pytest_seconds": 2.81,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/realestatecom-scraper/realestate.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470103,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470103",
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realestate.py:108",
+              "reason": "HTTP_429"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realestate.py:108",
+              "reason": "HTTP_429"
+            }
+          ],
+          "utc": "2026-12-24T11:39:24Z",
+          "seconds": 13.9,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "realtorcom-scraper",
+      "test": "test_property_scraping",
+      "operations": [
+        "scrape_property"
+      ],
+      "before": "TARGET_RATE_LIMIT",
+      "upstream": {
+        "job_id": 159058485728,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058485728",
+        "result": "PASS",
+        "pytest_seconds": 1.56,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/realtorcom-scraper/realtorcom.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470089,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470089",
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realtorcom.py:93",
+              "reason": "HTTP_429"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realtorcom.py:93",
+              "reason": "HTTP_429"
+            }
+          ],
+          "utc": "2026-12-24T11:39:22Z",
+          "seconds": 13.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "realtorcom-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_RATE_LIMIT",
+      "upstream": {
+        "job_id": 159058486048,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058486048",
+        "result": "PASS",
+        "pytest_seconds": 3.25,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/realtorcom-scraper/realtorcom.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470089,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470089",
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realtorcom.py:249",
+              "reason": "HTTP_429"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_RATE_LIMIT",
+              "location": "realtorcom.py:249",
+              "reason": "HTTP_429"
+            }
+          ],
+          "utc": "2026-12-24T11:39:39Z",
+          "seconds": 17.4,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "reddit-scraper",
+      "test": "test_subreddit_scraping",
+      "operations": [
+        "scrape_subreddit"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058486287,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058486287",
+        "result": "PASS",
+        "pytest_seconds": 35.53,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/reddit-scraper/reddit.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470180,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470180",
+          "attempts": [
+            {
+              "code": "ERR_PROXY_AUTH_REQUESTED",
+              "location": "reddit.py:182"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023236,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023236",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:182",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:182",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:41:39Z",
+          "seconds": 13.4,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "reddit-scraper",
+      "test": "test_post_scraping",
+      "operations": [
+        "scrape_post"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058486360,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058486360",
+        "result": "PASS",
+        "pytest_seconds": 32.11,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/reddit-scraper/reddit.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470180,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470180",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:281",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023236,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023236",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:281",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:281",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:41:52Z",
+          "seconds": 13.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "reddit-scraper",
+      "test": "test_user_post_scraping",
+      "operations": [
+        "scrape_user_posts"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058486621,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058486621",
+        "result": "PASS",
+        "pytest_seconds": 20.64,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/reddit-scraper/reddit.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470180,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470180",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023236,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023236",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:42:07Z",
+          "seconds": 14.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "reddit-scraper",
+      "test": "test_user_comment_scraping",
+      "operations": [
+        "scrape_user_comments"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058486959,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058486959",
+        "result": "PASS",
+        "pytest_seconds": 4.11,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/reddit-scraper/reddit.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470180,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470180",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        },
+        {
+          "run_id": 51580059728,
+          "job_id": 159420023236,
+          "cdp": "ready",
+          "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51580059728/job/159420023236",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "reddit.py:94",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:42:20Z",
+          "seconds": 13.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "rs-online-scraper",
+      "test": "test_product_scraping",
+      "operations": [
+        "scrape_products"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058488728,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058488728",
+        "result": "PASS",
+        "pytest_seconds": 56.18,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/rs-online-scraper/rs_online.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470189,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470189",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:214",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:214",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:39:37Z",
+          "seconds": 12.6,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "rs-online-scraper",
+      "test": "test_category_scraping",
+      "operations": [
+        "scrape_category"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058489006,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058489006",
+        "result": "PASS",
+        "pytest_seconds": 25.18,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/rs-online-scraper/rs_online.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470189,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470189",
+          "attempts": [
+            {
+              "code": "ERR_TUNNEL_CONNECTION_FAILED",
+              "location": "rs_online.py:229"
+            },
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:229",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:229",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:39:54Z",
+          "seconds": 17.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "rs-online-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058489280,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058489280",
+        "result": "PASS",
+        "pytest_seconds": 22.45,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/rs-online-scraper/rs_online.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470189,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470189",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:256",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "rs_online.py:256",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:07Z",
+          "seconds": 13.2,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "seloger-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058489365,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058489365",
+        "result": "PASS",
+        "pytest_seconds": 53.9,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/seloger-scraper/seloger.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470224,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470224",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "seloger.py:151",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "seloger.py:151",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:42:32Z",
+          "seconds": 12.2,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "seloger-scraper",
+      "test": "test_property_scraping",
+      "operations": [
+        "scrape_property"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058489555,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058489555",
+        "result": "PASS",
+        "pytest_seconds": 14.24,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/seloger-scraper/seloger.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470224,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470224",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "seloger.py:180",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "seloger.py:180",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:42:46Z",
+          "seconds": 13.4,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "tripadvisor-scraper",
+      "test": "test_hotel_scraping",
+      "operations": [
+        "scrape_hotel"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058497336,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058497336",
+        "result": "PASS",
+        "pytest_seconds": 52.57,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/tripadvisor-scraper/tripadvisor.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470170,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470170",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "tripadvisor.py:282",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "tripadvisor.py:282",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:39:54Z",
+          "seconds": 15.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "tripadvisor-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058497658,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058497658",
+        "result": "PASS",
+        "pytest_seconds": 7.93,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/tripadvisor-scraper/tripadvisor.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470170,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470170",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "tripadvisor.py:167",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "tripadvisor.py:167",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:07Z",
+          "seconds": 12.8,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "trustpilot-scraper",
+      "test": "test_company_scraping",
+      "operations": [
+        "scrape_company"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058498270,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058498270",
+        "result": "PASS",
+        "pytest_seconds": 70.04,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/trustpilot-scraper/trustpilot.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470445,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470445",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:50",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:50",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:21Z",
+          "seconds": 14.5,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "trustpilot-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058498551,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058498551",
+        "result": "PASS",
+        "pytest_seconds": 30.17,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/trustpilot-scraper/trustpilot.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470445,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470445",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:63",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:63",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:36Z",
+          "seconds": 14.3,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "trustpilot-scraper",
+      "test": "test_review_scraping",
+      "operations": [
+        "scrape_reviews"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058498826,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058498826",
+        "result": "PASS",
+        "pytest_seconds": 23.26,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/trustpilot-scraper/trustpilot.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470445,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470445",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:89",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "trustpilot.py:89",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:50Z",
+          "seconds": 14.5,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "youtube-scraper",
+      "test": "test_video_scraping",
+      "operations": [
+        "scrape_video"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058502107,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058502107",
+        "result": "PASS",
+        "pytest_seconds": 36.57,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/youtube-scraper/youtube.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410470556,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410470556",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "youtube.py:165",
+              "reason": "HUMAN_CHECK"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "youtube.py:165",
+              "reason": "HUMAN_CHECK"
+            }
+          ],
+          "utc": "2026-12-24T11:40:30Z",
+          "seconds": 22.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "zoominfo-scraper",
+      "test": "test_faq_scraping",
+      "operations": [
+        "scrape_faqs"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058505467,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058505467",
+        "result": "PASS",
+        "pytest_seconds": 1.36,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/zoominfo-scraper/zoominfo.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410472562,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410472562",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoominfo.py:137",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoominfo.py:137",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:40:45Z",
+          "seconds": 15.2,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "zoopla-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058505914,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058505914",
+        "result": "PASS",
+        "pytest_seconds": 24.3,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/zoopla-scraper/zoopla.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410472841,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410472841",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoopla.py:218",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoopla.py:218",
+              "reason": "VERIFICATION_PAGE"
+            }
+          ],
+          "utc": "2026-12-24T11:40:57Z",
+          "seconds": 11.8,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "zoro-scraper",
+      "test": "test_product_scraping",
+      "operations": [
+        "scrape_product",
+        "scrape_search_listing"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058507628,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058507628",
+        "result": "PASS",
+        "pytest_seconds": 114.61,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/zoro-scraper/zoro.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410472944,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410472944",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoro.py:439",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoro.py:439",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:41:03Z",
+          "seconds": 13.0,
+          "stage": "initial"
+        }
+      ]
+    },
+    {
+      "site": "zoro-scraper",
+      "test": "test_search_scraping",
+      "operations": [
+        "scrape_search_listing"
+      ],
+      "before": "TARGET_BLOCKED",
+      "upstream": {
+        "job_id": 159058507639,
+        "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/51470550570/job/159058507639",
+        "result": "PASS",
+        "pytest_seconds": 68.94,
+        "source": "https://github.com/scrapfly/scrapfly-scrapers/blob/c0fb40acff5304aaf56d884b374f564c6e4129e3/zoro-scraper/zoro.py"
+      },
+      "actions": [
+        {
+          "run_id": 51577182900,
+          "job_id": 159410472944,
+          "cdp": "ready",
+          "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+          "url": "https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51577182900/job/159410472944",
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoro.py:439",
+              "reason": "HTTP_403"
+            }
+          ]
+        }
+      ],
+      "custom_cdp": [
+        {
+          "attempts": [
+            {
+              "code": "TARGET_BLOCKED",
+              "location": "zoro.py:439",
+              "reason": "HTTP_403"
+            }
+          ],
+          "utc": "2026-12-24T11:41:16Z",
+          "seconds": 12.8,
+          "stage": "initial"
+        }
+      ]
+    }
+  ],
+  "custom_cdp_note": "Local SDK runs with a separate SOCKS5 route. Initial runs include work in progress. Google SERP includes intermediate and final checks. Times include cleanup and retries. Last recorded attempt determines outcome."
+}
