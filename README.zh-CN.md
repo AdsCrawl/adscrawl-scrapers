@@ -58,14 +58,17 @@ PY
 
 ## 在线验证
 
+[最新逐项结果](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json) · [GitHub Actions](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)
+
 | 日期 | 范围 | 结果 |
 | --- | --- | --- |
+| [2026-12-24](docs/live-verification/2026-12-24.md) | 37 个站点此前失败的 71 个用例 | **23/71 通过**，43 项访问受限，4 项被目标站限流，1 项未返回搜索数据（G2）。[逐项记录与日志](docs/live-verification/2026-12-24.md#individual-checks) · [JSON](docs/live-verification/2026-12-24.json) |
 | [2026-12-17](docs/live-verification/2026-12-17.md) | 美国线路 3 个指定用例 | App Store 详情、Google Play 搜索和详情均通过 HTML 接口验证。搜索 `spotify` 返回 19 个不同的应用。[JSON](docs/live-verification/2026-12-17.json) |
 | [2026-11-11](docs/live-verification/2026-11-11.md) | 复测之前失败或部分通过的 66 站 | 4 站通过，15 站部分通过，43 站未通过，3 站未完成，跳过 DHL。[JSON](docs/live-verification/2026-11-11.json) |
 | [2026-11-03](docs/live-verification/2026-11-03.md) | 3 个站点的整套测试 | 最后一次运行分别通过 Bing 2/2、Shopify 5/5、ChatGPT 1/1。 |
 | [2026-10-27](docs/live-verification/2026-10-27.md) | 全部 81 站 | 15 站通过，11 站部分通过，55 站未通过。[JSON](docs/live-verification/2026-10-27.json) |
 
-**验证范围说明**　12 月 17 日，CDP 会话接口在访问目标站点前返回 HTTP 404。这三项结果仅证明 HTML 备用路径能取得上述数据。评论和浏览器交互仍需单独测试。
+[12 月 24 日美国线路探测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51564514246)已确认临时 CDP 可创建会话、打开页面并释放资源。这 71 项中有 19 项在修改前已恢复通过。[对照报告](docs/live-verification/2026-12-24.md#changes-since-the-morning-run)列出了本次新增通过和回退的用例。下方站点目录按各站最近一次完整测试更新。
 
 ## 定价
 
@@ -100,7 +103,7 @@ python scripts/check_catalog.py
 python scripts/update_catalog.py --check
 ```
 
-[每日在线实测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)按北京时间每天 08:00 调度，默认使用美国线路。DHL 暂停测试。超时和连接错误最多重试两次，数据校验失败重试一次。创建临时 CDP 会话返回 404 时，兼容的公开页面改用 AdsCrawl HTML 或 SPA 接口，依赖会话的用例记为受阻。不会启用 Cloud Browser。
+[每日在线实测](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)按北京时间每天 08:00 调度，默认使用美国线路。DHL 暂停测试。超时和连接错误最多重试两次，数据校验失败重试一次。若目标站拒绝访问或返回 HTTP 429，该用例会停止重试，等待下一轮实测。创建临时 CDP 会话返回 404 时，兼容的公开页面改用 AdsCrawl HTML 或 SPA 接口，依赖会话的用例记为受阻。部分公开页面还支持[连接失败时使用 HTML 或 SPA](docs/MIGRATION.md#december-24-2026-update)。不会启用 Cloud Browser。
 
 在 Actions 中选择 **Run workflow**，输入 `all`、`google-play,amazon` 或 `cdp`。整站运行自动更新下方的通过数、用例总数和报告链接。指定 `tests` 只生成本次运行摘要。在线测试和重试会消耗积分。也可在本机设置密钥后运行 `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`。请勿公开 `artifacts/scrape-failures/` 中的网页内容。
 

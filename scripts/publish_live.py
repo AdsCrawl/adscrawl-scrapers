@@ -40,11 +40,19 @@ def outcome(cases):
 
 def render(rows):
     counts = Counter(row["status"] for row in rows.values())
+    checks = Counter(attempts[-1]["code"] for row in rows.values() for attempts in row["tests"].values())
     lines = ["# Live scraper checks", "",
+             f"**{checks['PASS']}/{sum(checks.values())} tests passed** across {len(rows)} site suites.", "",
              "Each site shows its most recent full suite. Dates are UTC. DHL is excluded. "
              "The last attempt determines each test result. CDP_UNAVAILABLE means a required "
              "temporary browser session could not be created. NO_RESULT means no result was recorded.", "",
-             " · ".join(f"{v} {k}" for k, v in sorted(counts.items())), ""]
+             " · ".join(f"{v} {k}" for k, v in sorted(counts.items())), "",
+             "## Results by final attempt", "",
+             "| Result | Tests |", "| --- | ---: |",
+             *[f"| `{code}` | {total} |" for code, total in checks.most_common()], "",
+             "`TARGET_BLOCKED` indicates a site refusal or verification page. "
+             "`TARGET_RATE_LIMIT` records a target HTTP 429. Older reports use `RATE_LIMIT` "
+             "for both API and target throttling. A successful CDP probe only confirms browser availability.", ""]
     for site, row in sorted(rows.items()):
         link = f"{REPO}/actions/runs/{row['run_id']}"
         if row.get("job_id"):

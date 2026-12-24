@@ -1,8 +1,29 @@
 # Live scraper checks
 
+**105/215 tests passed** across 80 site suites.
+
 Each site shows its most recent full suite. Dates are UTC. DHL is excluded. The last attempt determines each test result. CDP_UNAVAILABLE means a required temporary browser session could not be created. NO_RESULT means no result was recorded.
 
 35 failed · 17 partial · 28 passed
+
+## Results by final attempt
+
+| Result | Tests |
+| --- | ---: |
+| `PASS` | 105 |
+| `TARGET_BLOCKED` | 84 |
+| `ASSERTION` | 6 |
+| `TARGET_RATE_LIMIT` | 4 |
+| `DATA_MISSING` | 3 |
+| `ACTION_FAILED` | 3 |
+| `BROWSER_ERROR` | 2 |
+| `VALUE_ERROR` | 2 |
+| `RATE_LIMIT` | 2 |
+| `TIMEOUT` | 2 |
+| `EXCEPTION` | 1 |
+| `TASK_FAILED` | 1 |
+
+`TARGET_BLOCKED` indicates a site refusal or verification page. `TARGET_RATE_LIMIT` records a target HTTP 429. Older reports use `RATE_LIMIT` for both API and target throttling. A successful CDP probe only confirms browser availability.
 
 ## airbnb-scraper
 

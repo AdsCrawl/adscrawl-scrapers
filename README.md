@@ -58,14 +58,17 @@ The [December 17 check](docs/live-verification/2026-12-17.md) returned `64483110
 
 ## Live verification
 
+[Latest results by test](docs/live-verification/latest.md) · [JSON](docs/live-verification/latest.json) · [GitHub Actions](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml)
+
 | Date | Scope | Outcome |
 | --- | --- | --- |
+| [2026-12-24](docs/live-verification/2026-12-24.md) | 71 previously failed checks across 37 sites | **23/71 passed**, 43 were denied access, 4 were rate-limited by the target and G2 search returned no data. [Attempts and logs](docs/live-verification/2026-12-24.md#individual-checks) · [JSON](docs/live-verification/2026-12-24.json) |
 | [2026-12-17](docs/live-verification/2026-12-17.md) | 3 selected US checks | App Store metadata, Google Play search and Google Play metadata passed via HTML. Search returned 19 unique apps for `spotify`. [JSON](docs/live-verification/2026-12-17.json) |
 | [2026-11-11](docs/live-verification/2026-11-11.md) | 66 sites with earlier failures or partial results | 4 passed, 15 partial, 43 failed, 3 incomplete, DHL skipped. [JSON](docs/live-verification/2026-11-11.json) |
 | [2026-11-03](docs/live-verification/2026-11-03.md) | 3 site suites | Bing 2/2, Shopify 5/5 and ChatGPT 1/1 on their final attempts. |
 | [2026-10-27](docs/live-verification/2026-10-27.md) | All 81 sites | 15 passed, 11 partial and 55 failed. [JSON](docs/live-verification/2026-10-27.json) |
 
-**Scope matters.** On December 17 the CDP session endpoint returned HTTP 404 before navigation. The three checks verified the HTML fallback only. Reviews and interactive browser workflows still require separate checks.
+The [December 24 US probe](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51564514246) confirmed temporary CDP creation, navigation and release. Of the 71 cases, 19 already passed before the edits. The [comparison](docs/live-verification/2026-12-24.md#changes-since-the-morning-run) shows which outcomes changed. The site directory below tracks the latest complete suite for each site.
 
 ## Pricing
 
@@ -100,7 +103,7 @@ python scripts/check_catalog.py
 python scripts/update_catalog.py --check
 ```
 
-[Daily live checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml) are scheduled for 00:00 UTC with the US as the default country. DHL is paused. Timeouts and connection errors get up to two retries. Failed data assertions get one. If temporary CDP creation returns 404, compatible pages use AdsCrawl HTML or SPA. Tests that need a session are marked blocked. Cloud Browser is never started.
+[Daily live checks](https://github.com/AdsCrawl/adscrawl-scrapers/actions/workflows/live.yml) are scheduled for 00:00 UTC with the US as the default country. DHL is paused. Timeouts and connection errors get up to two retries. Failed data assertions get one. A target refusal or target HTTP 429 stops retries for that test until the next run. If temporary CDP creation returns 404, compatible pages use AdsCrawl HTML or SPA. Tests that need a session are marked blocked. Some public GETs also support a [document fallback after a connection error](docs/MIGRATION.md#december-24-2026-update). Cloud Browser is never started.
 
 Choose **Run workflow** with `all`, `google-play,amazon` or `cdp`. Full site suites update the pass counts and report links below. Setting `tests` generates a run summary only. Live tests and retries consume credits. To run locally, set your key and run `SELECTED_SCRAPER=google-play-scraper python scripts/live_test.py`. Keep page content from `artifacts/scrape-failures/` private.
 

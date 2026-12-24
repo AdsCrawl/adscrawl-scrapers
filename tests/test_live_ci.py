@@ -63,6 +63,9 @@ def test_public_report_filter_and_evidence(ci, monkeypatch, tmp_path):
     publish.main()
     report = tmp_path / "latest.md"
     assert "/runs/123/job/12345" in report.read_text() and "test.py#L22" in report.read_text()
+    assert f"1/{len(tests)} tests passed" in report.read_text()
+    assert "| `PASS` | 1 |" in report.read_text()
+    assert "| `TIMEOUT`" not in report.read_text()
     evidence = (tmp_path / "latest.json").read_text()
     assert "private" not in evidence
     monkeypatch.setenv("TESTS", tests[0])
