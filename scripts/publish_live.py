@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 
-from live_ci import CODES, ROOT, discover, selection
+from live_ci import ACCESS_REASONS, CODES, ROOT, discover, selection
 
 REPORTS = ROOT / "docs/live-verification"
 REPO = "https://github.com/AdsCrawl/adscrawl-scrapers"
@@ -21,7 +21,10 @@ def validate(attempts):
         location = item["location"]
         if code not in CODES or (location is not None and not re.fullmatch(r"[\w-]+\.py:\d{1,6}", location)):
             raise ValueError("Invalid test result")
-        rows.append({"code": code, "location": location})
+        row = {"code": code, "location": location}
+        if item.get("reason") in ACCESS_REASONS and code in {"TARGET_BLOCKED", "TARGET_RATE_LIMIT"}:
+            row["reason"] = item["reason"]
+        rows.append(row)
     return rows
 
 
@@ -65,6 +68,8 @@ def render(rows):
             parts = []
             for item in attempts:
                 value = f"`{item['code']}`"
+                if item.get("reason"):
+                    value += f" ({item['reason']})"
                 if item["location"]:
                     filename, line = item["location"].split(":")
                     value = f"[{value}]({REPO}/blob/{row['sha']}/{site}/{filename}#L{line})"

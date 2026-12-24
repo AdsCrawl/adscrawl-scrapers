@@ -35,11 +35,34 @@ _NETWORK_DRAIN_SECONDS = 2
 _DISCONNECT_TIMEOUT_SECONDS = 10
 
 
+def _custom_proxy() -> dict | None:
+    """Opt in for an entire run, including requests with a site-specific country."""
+    server = os.getenv("ADSCRAWL_PROXY_SERVER", "").strip()
+    username = os.getenv("ADSCRAWL_PROXY_USERNAME", "")
+    password = os.getenv("ADSCRAWL_PROXY_PASSWORD", "")
+    if not (server or username or password):
+        return None
+    if not server or bool(username) != bool(password):
+        raise ValueError("Set a proxy server and either both credentials or neither")
+    try:
+        parts = urlsplit(server)
+        valid = (parts.scheme in {"http", "https", "socks5"} and parts.hostname and parts.port
+                 and parts.username is None and not (parts.path or parts.query or parts.fragment))
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ValueError("Use protocol://host:port for ADSCRAWL_PROXY_SERVER and separate credentials")
+    proxy = {"server": server}
+    if username:
+        proxy.update(username=username, password=password)
+    return proxy
+
+
 @dataclass
 class Request:
     url: str
     countryCode: str | None = None
-    proxy: dict | None = None
+    proxy: dict | None = field(default=None, repr=False)
     locale: str | None = None
     userAgentOs: str | None = None
     render: bool = True
@@ -62,6 +85,7 @@ class Request:
     requireNetwork: bool = False
     blockedTitle: str | None = None
     documentOnConnectionError: bool = False
+    preferDocument: bool = False
 
     def __post_init__(self):
         parsed = urlsplit(self.url)
@@ -83,12 +107,14 @@ class Request:
 
     def browser_settings(self) -> dict:
         settings = {"viewport": {"width": 1440, "height": 900}}
-        country = self.countryCode
-        if country is None and self.proxy is None:
-            country = os.getenv("ADSCRAWL_DEFAULT_COUNTRY", "US")
-        if country:
-            settings['countryCode'] = country.upper()
-        for key in ("proxy", "locale", "userAgentOs"):
+        proxy = self.proxy or _custom_proxy()
+        if proxy:
+            settings["proxy"] = proxy
+        else:
+            country = self.countryCode or os.getenv("ADSCRAWL_DEFAULT_COUNTRY", "US")
+            if country:
+                settings["countryCode"] = country.upper()
+        for key in ("locale", "userAgentOs"):
             value = getattr(self, key)
             if value is not None:
                 settings[key] = value
@@ -312,6 +338,7 @@ def _check_verification(request: Request, response: Response):
     if ("var chlgeId" in html and "Powered and protected by" in html) or (
         request.blockedTitle and response.selector.css("title::text").get("").strip() == request.blockedTitle
     ):
+        response.diagnostics["access_reason"] = "VERIFICATION_PAGE"
         raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
 
 
@@ -543,11 +570,15 @@ class ScraperClient:
         self._active_requests[task] = _SCOPE.get()
         try:
             # The daily probe can detect a missing CDP route once for the whole run.
-            if os.getenv("ADSCRAWL_CDP_STATUS") != "unavailable":
+            custom_route = bool(request.proxy or _custom_proxy())
+            if custom_route and os.getenv("ADSCRAWL_CDP_STATUS") == "unavailable":
+                raise ScrapeError("Custom routing requires CDP", code="CDP_UNAVAILABLE")
+            document = request.preferDocument and not custom_route and not _needs_cdp(request)
+            if not document and os.getenv("ADSCRAWL_CDP_STATUS") != "unavailable":
                 try:
                     return await self._fetch(request)
                 except ScrapeError as error:
-                    if error.code != "CDP_UNAVAILABLE" and not _retry_as_document(request, error):
+                    if custom_route or (error.code != "CDP_UNAVAILABLE" and not _retry_as_document(request, error)):
                         raise
             self._bind_loop()
             async with self._gate:
@@ -720,6 +751,7 @@ class ScraperClient:
             if main:
                 response.headers = await main.all_headers()
             if request.blockedTitle and (await page.title()).strip() == request.blockedTitle:
+                response.diagnostics["access_reason"] = "VERIFICATION_PAGE"
                 raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
             if request.waitForResponse:
                 await asyncio.wait_for(response_ready.wait(), request.timeoutMs / 1000)

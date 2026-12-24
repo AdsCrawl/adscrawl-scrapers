@@ -9,6 +9,7 @@ from adscrawl_scrapers import managed
 
 import os
 import re
+from urllib.parse import urljoin, urlsplit
 from typing import Callable, Dict, List, Literal, Optional
 from loguru import logger as log
 from adscrawl_scrapers import Request, ScraperClient, Response
@@ -103,6 +104,27 @@ async def scrape_paginated(
     return data
 
 
+def _bookmarks(selector) -> dict:
+    bookmarks = {}
+    for item in selector.xpath("//div[faceplate-tracker[@source='community_menu']]/faceplate-tracker"):
+        name = item.xpath(".//a/span/span/span/text()").get()
+        link = item.xpath(".//a/@href").get()
+        if name and link:
+            bookmarks[name] = link
+    return bookmarks
+
+
+def _rail_url(response: Response) -> str | None:
+    src = response.selector.css("faceplate-partial#subreddit-right-rail__partial::attr(src)").get()
+    if not src:
+        return None
+    url = urljoin(REDDIT_URL, src)
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc == "www.reddit.com" and parts.path.startswith("/svc/shreddit/"):
+        return url
+    return None
+
+
 def parse_subreddit(response: Response) -> Dict:
     """parse subreddit info and post cards from HTML"""
     selector = response.selector
@@ -111,12 +133,7 @@ def parse_subreddit(response: Response) -> Dict:
     weekly_active = selector.xpath("//shreddit-subreddit-header/@weekly-active-users").get()
     rank = selector.xpath("//strong[@id='position']/text()").get()
 
-    bookmarks = {}
-    for item in selector.xpath("//div[faceplate-tracker[@source='community_menu']]/faceplate-tracker"):
-        name = item.xpath(".//a/span/span/span/text()").get()
-        link = item.xpath(".//a/@href").get()
-        if name and link:
-            bookmarks[name] = link
+    bookmarks = _bookmarks(selector)
 
     posts = []
     for article in selector.xpath("//article[@data-post-id]"):
@@ -167,6 +184,11 @@ async def scrape_subreddit(subreddit_id: str, max_pages: int = None) -> Dict:
     )
     data = parse_subreddit(response)
     subreddit_data = {"info": data["info"], "posts": data["post_data"]}
+    if data["post_data"] and not data["info"]["bookmarks"]:
+        rail_url = _rail_url(response)
+        if rail_url:
+            rail = await CLIENT.fetch(Request(rail_url, **BASE_CONFIG))
+            data["info"]["bookmarks"] = _bookmarks(rail.selector)
     cursor = data["cursor"]
 
     while cursor and (max_pages is None or max_pages > 0):

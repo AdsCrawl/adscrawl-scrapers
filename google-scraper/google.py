@@ -223,6 +223,9 @@ def parse_serp(response: Response) -> List[Dict]:
     results = []
     selector = response.selector
     if urlparse(response.url).path.startswith("/sorry/") or selector.css("form#captcha-form"):
+        response.diagnostics["access_reason"] = (
+            "HUMAN_CHECK" if selector.css("form#captcha-form, #recaptcha") else "VERIFICATION_PAGE"
+        )
         raise ScrapeError("Google returned a verification page instead of search results", code="TARGET_BLOCKED", response=response)
     has_data = selector.xpath("//h1[contains(text(),'Search Results')]").get()
     if not has_data:
@@ -360,6 +363,9 @@ async def scrape_ai_mode(query: str, hl: str = "en", gl: str = "US") -> AiModeRe
     ))
     selector = response.selector
     if urlparse(response.url).path.startswith("/sorry/") or selector.css("form#captcha-form, #recaptcha"):
+        response.diagnostics["access_reason"] = (
+            "HUMAN_CHECK" if selector.css("form#captcha-form, #recaptcha") else "VERIFICATION_PAGE"
+        )
         raise ScrapeError("Google returned a verification page", code="TARGET_BLOCKED", response=response)
     answer = " ".join(selector.css(AI_ANSWER_SELECTOR).xpath(
         ".//text()[normalize-space() and not(ancestor::script or ancestor::style)]"

@@ -18,6 +18,25 @@ browser state, network capture, scripts or binary data stay on their original
 route. Target throttling is reported as `TARGET_RATE_LIMIT` and waits for the next
 scheduled check. The live runner retries an API rate limit with backoff.
 
+### Testing with a custom proxy
+
+For a local run, set `ADSCRAWL_PROXY_SERVER` to a server such as
+`socks5://proxy.example:1080`. For authenticated routes, supply both
+`ADSCRAWL_PROXY_USERNAME` and `ADSCRAWL_PROXY_PASSWORD` in the process environment.
+Keep credentials out of URLs, command history, repository files and test reports.
+A per-request `proxy` takes precedence. The environment override replaces all
+country settings, including site-specific ones. Unset the three variables when done.
+
+This route requires temporary CDP. A failed session cannot silently fall back to
+a managed country. The HTML and SPA endpoints returned `CUSTOM_PROXY_DISABLED`
+during the December 24 test. With no custom route, `preferDocument=True` allows
+a compatible public GET such as G2 product search to use an uncached document.
+
+The live report retains only fixed evidence labels. `HUMAN_CHECK` indicates an
+explicit prompt or CAPTCHA form. `VERIFICATION_PAGE` indicates a challenge page
+that may complete automatically. `LOGIN_REQUIRED` indicates a sign-in request.
+An HTTP code alone does not establish that a human check occurred.
+
 ## December 17, 2026 update
 
 Compared the original snapshot against [65b97e6](https://github.com/scrapfly/scrapfly-scrapers/commit/65b97e6c54e716cd0120ff90144bc97a6870acb7).

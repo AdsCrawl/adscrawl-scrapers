@@ -113,13 +113,40 @@ def classify(exc):
     }.get(type(exc).__name__, "EXCEPTION")
 
 
+ACCESS_REASONS = {"HTTP_401", "HTTP_403", "HTTP_429", "HTTP_435", "VERIFICATION_PAGE",
+                  "HUMAN_CHECK", "LOGIN_REQUIRED"}
+
+
+def access_reason(exc, code):
+    """Keep only allowlisted evidence. A 403 alone does not establish a CAPTCHA."""
+    if code not in {"TARGET_BLOCKED", "TARGET_RATE_LIMIT"}:
+        return None
+    response = getattr(exc, "response", None)
+    diagnostics = getattr(response, "diagnostics", {})
+    reason = diagnostics.get("access_reason")
+    if reason in ACCESS_REASONS:
+        return reason
+    status = diagnostics.get("target_data_status", getattr(response, "status_code", 0))
+    html = (getattr(response, "content", "") or "")[:200_000].lower()
+    if any(text in html for text in ("verify you are human", "verify you are a human",
+                                     "prove your humanity", "confirm you're not a bot",
+                                     'id="captcha-form"')):
+        return "HUMAN_CHECK"
+    if any(text in html for text in ('id="challenge-form"', '<title>just a moment...',
+                                     'captcha-delivery.com/captcha/', "var chlgeid")):
+        return "VERIFICATION_PAGE"
+    return f"HTTP_{status}" if status in {401, 403, 429, 435} else None
+
+
 class Collector:
     result = "COLLECTION"
     location = None
+    reason = None
 
     def pytest_runtest_makereport(self, item, call):
         if call.excinfo is not None:
             self.result = classify(call.excinfo.value) if call.when != "teardown" else "TEARDOWN"
+            self.reason = access_reason(call.excinfo.value, self.result)
             for frame in call.excinfo.traceback:
                 path = Path(str(frame.path))
                 if path.parent == item.path.parent and re.fullmatch(r"[\w-]+\.py", path.name):
@@ -160,7 +187,7 @@ def attempt(site, test, directory):
                      plugins=[report])
     if rc and report.result == "PASS":
         report.result = "EXCEPTION"
-    (directory / "result").write_text(json.dumps([report.result, report.location]))
+    (directory / "result").write_text(json.dumps([report.result, report.location, report.reason]))
 
 
 def release(directory):
@@ -214,9 +241,12 @@ def run_case(site, test):
     for delay in (0, 10, 30):
         if delay:
             time.sleep(delay)
-        code, location = execute(site, test)
+        code, location, *extra = execute(site, test)
         print(site, test, len(attempts) + 1, code, location or "", flush=True)
-        attempts.append({"code": code, "location": location})
+        attempt = {"code": code, "location": location}
+        if extra and extra[0] in ACCESS_REASONS:
+            attempt["reason"] = extra[0]
+        attempts.append(attempt)
         if code in STOP or (code not in TRANSIENT and len(attempts) >= 2):
             break
     return attempts

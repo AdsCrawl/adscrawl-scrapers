@@ -105,16 +105,16 @@ search_schema = {
 
 @pytest.mark.asyncio
 async def test_properties_scraping():
-    # The former hard-coded samples now both return HTTP 410.
-    listings = await immowelt.scrape_search(SEARCH_URL, max_scrape_pages=1)
-    urls = immowelt.listing_urls(listings)[:2]
-    assert urls, "Expected at least one current Immowelt listing"
+    urls = [
+        "https://www.immowelt.de/expose/bbe6fce3-1563-4db1-8c7c-61d3fecdb56c",
+        "https://www.immowelt.de/projekte/expose/25nc2g9yp2dm",
+    ]
     result = await immowelt.scrape_properties(urls)
+    assert len(result) == len(urls), "Expected both the listing and the project"
     validator = Validator(property_schema, allow_unknown=True)
     for item in result:
         assert item.get("id") and item.get("sections")
         validate_or_fail(item, validator)
-    assert len(result) >= 1
     if os.getenv("SAVE_TEST_RESULTS") == "true":
         result.sort(key=lambda x: x["id"])
         (Path(__file__).parent / "results/properties.json").write_text(

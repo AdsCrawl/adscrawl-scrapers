@@ -17,6 +17,22 @@ def ci(monkeypatch):
     return live_ci
 
 
+@pytest.mark.parametrize("status,body,reason", [
+    (401, "", "HTTP_401"), (403, "<p>Forbidden</p>", "HTTP_403"), (429, "", "HTTP_429"),
+    (403, "<title>Just a moment...</title>", "VERIFICATION_PAGE"),
+    (403, '<form id="captcha-form"></form>', "HUMAN_CHECK"),
+])
+def test_access_evidence_is_allowlisted(ci, status, body, reason):
+    import publish_live as publish
+    from adscrawl_scrapers import Response
+    exc = ScrapeError("private", code="HTTP_ERROR", response=Response("https://example.com", body, status))
+    code = ci.classify(exc)
+    assert ci.access_reason(exc, code) == reason
+    row = {"code": code, "location": None}
+    assert publish.validate([{**row, "reason": reason}])[0]["reason"] == reason
+    assert publish.validate([{**row, "reason": "private"}]) == [row]
+
+
 def test_plan_excludes_offline_cases_and_dhl(ci):
     suites = ci.discover()
     assert len(suites) == len(json.loads((ROOT / "docs/catalog.json").read_text())) - 1

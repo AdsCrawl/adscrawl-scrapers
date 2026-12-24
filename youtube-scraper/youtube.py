@@ -161,7 +161,8 @@ def parse_video_details(response: Response) -> Dict:
             else f"youtube.com asked to sign in instead of returning the video: {reason}"
         )
         log.error(message)
-        raise ScrapeError(message, code="TARGET_BLOCKED")
+        response.diagnostics["access_reason"] = "HUMAN_CHECK" if "not a bot" in reason else "LOGIN_REQUIRED"
+        raise ScrapeError(message, code="TARGET_BLOCKED", response=response)
     return player_response.get("videoDetails")
 
 

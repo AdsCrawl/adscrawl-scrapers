@@ -77,12 +77,22 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
 
 def parse_job_page(result: Response):
     """parse job data from job listing page"""
-    match = re.search(r"window\._rootProps\s*=\s*", result.content)
-    if not match:
-        raise ValueError("could not find job data in page")
-    root_props, _ = json.JSONDecoder().raw_decode(result.content, match.end())
-    view = root_props.get("preloadedVJData") or {}
-    data = (view.get("jobInfoWrapperModel") or {}).get("jobInfoModel") or {}
+    view = {}
+    for variable in ("_rootProps", "_initialData"):
+        match = re.search(r"window\." + variable + r"\s*=\s*", result.content)
+        if not match:
+            continue
+        state, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+        view = state.get("preloadedVJData") or (state.get("autoOpenTwoPaneViewjobResponse") or {}).get("body")
+        if view:
+            break
+    data = ((view or {}).get("jobInfoWrapperModel") or {}).get("jobInfoModel") or {}
+    query = urllib.parse.urlsplit(result.request_url or result.url).query
+    expected = urllib.parse.parse_qs(query).get("vjk", [None])[0]
+    actual = (data.get("structuredDataJobSummaryModel") or {}).get("jobKey")
+    if expected and actual != expected:
+        # A stale two-pane link may silently select a different search result.
+        raise ScrapeError("Indeed did not open the requested job", code="DATA_MISSING", response=result)
     if not data.get("sanitizedJobDescription"):
         raise ScrapeError("Job details unavailable or expired", code="DATA_MISSING")
     return {
@@ -98,7 +108,8 @@ async def scrape_jobs(job_keys: List[str]):
     """scrape job page"""
     log.info(f"scraping {len(job_keys)} job listings")
     results = []
-    urls = [f"https://www.indeed.com/viewjob?jk={job_key}" for job_key in job_keys]
+    urls = ["https://www.indeed.com/jobs?" + urllib.parse.urlencode({"q": "jobs", "vjk": key})
+            for key in job_keys]
     to_scrape = [Request(url, render=True, **BASE_CONFIG) for url in urls]
     async for result in CLIENT.fetch_many(to_scrape):
         results.append(parse_job_page(result))

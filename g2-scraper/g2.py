@@ -13,7 +13,7 @@ import math
 from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 from typing import Dict, List, Literal
 from loguru import logger as log
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 
 CLIENT = ScraperClient()
 
@@ -80,27 +80,57 @@ def parse_search_page(response: Response):
     return {"search_data": data, "total_pages": total_pages}
 
 
+PAGE_SIZE = 30
+MAX_PRODUCTS = 220
+
+
+def _search_request(query: str, offset: int) -> Request:
+    params = urlencode({"q": query, "limit": PAGE_SIZE, "offset": offset, "type": "product"})
+    return Request("https://search.apps.g2.com/api/search?" + params, preferDocument=True)
+
+
+def parse_search_results(response: Response) -> tuple[list[dict], int]:
+    """Read the product data used by G2's embedded search, including true zero counts."""
+    try:
+        payload = response.json()
+        total = int(payload["typeCounts"]["product"])
+        items = payload["results"]
+        if total < 0 or not isinstance(items, list):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        raise ScrapeError("Missing G2 product results", response=response, code="DATA_MISSING") from None
+    products = []
+    for item in items:
+        if item.get("type") != "product" or not item.get("title") or not item.get("url"):
+            continue
+        products.append({
+            "name": item["title"].strip(),
+            "link": urljoin("https://www.g2.com/", item["url"]),
+            "image": item.get("image"),
+            "rate": float(item["rating"]) if item.get("rating") is not None else None,
+            "reviewsNumber": int(item["review_count"]) if item.get("review_count") is not None else None,
+            "description": (item.get("description") or "").strip() or None,
+            "categories": [cat.strip() for cat in item.get("categories") or []],
+        })
+    if total and not products:
+        raise ScrapeError("G2 returned no product rows", response=response, code="DATA_MISSING")
+    return products, total
+
+
 @managed
 async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
-    """scrape company listings from search pages"""
-    log.info(f"scraping search page {url}")
-    first_page = await CLIENT.fetch(Request(url, waitMs=4500, **BASE_CONFIG))
-    data = parse_search_page(first_page)
-    search_data = data["search_data"]
-    total_pages = data["total_pages"]
-
-    # get the total number of pages to scrape
-    if max_scrape_pages and max_scrape_pages < total_pages:
-        total_pages = max_scrape_pages
-
-    # Fetch all requested pages and propagate any failed page.
-    log.info(f"scraping search pagination, remaining ({total_pages - 1}) more pages")
-    remaining_urls = [url + f"&page={page_number}" for page_number in range(2, total_pages + 1)]
-    to_scrape = [Request(url, waitMs=4500, **BASE_CONFIG) for url in remaining_urls]
-    async for response in CLIENT.fetch_many(to_scrape):
-        search_data.extend(parse_search_page(response)["search_data"])
-
-    return search_data
+    """Fetch products in search rank order. Propagate failed pages."""
+    query = parse_qs(urlsplit(url).query).get("query", [""])[0]
+    first = await CLIENT.fetch(_search_request(query, 0))
+    products, total = parse_search_results(first)
+    limit = min(total, MAX_PRODUCTS)
+    if max_scrape_pages:
+        limit = min(limit, max_scrape_pages * PAGE_SIZE)
+    for offset in range(PAGE_SIZE, limit, PAGE_SIZE):
+        response = await CLIENT.fetch(_search_request(query, offset))
+        page, _ = parse_search_results(response)
+        products.extend(page)
+    return list({item["link"]: item for item in products}.values())[:limit]
 
 
 def parse_review_page(response: Response):

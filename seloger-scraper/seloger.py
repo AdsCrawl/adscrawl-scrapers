@@ -97,14 +97,14 @@ def parse_search(result: Response):
         )
 
     max_results = result.selector.xpath("//h1[contains(@data-testid, 'serp-title')]/text()").get()
-    max_results = int(re.sub(r"\D", "", max_results)) if re.search(r"\d", max_results) else max_results
+    max_results = int(re.sub(r"\D", "", max_results or "") or len(data))
     return {"results": data, "max_results": max_results}
 
 
 def parse_property_page(result: Response):
     """parse property data from the nextjs cache"""
     # select the script tag from the HTML
-    script_tags = result.selector.css("body > script::text").getall()
+    script_tags = result.selector.xpath("//script[contains(., '__UFRN_LIFECYCLE_SERVERREQUEST__')]/text()").getall()
     target_script = None
     for script_text in script_tags:
         if script_text and '["__UFRN_LIFECYCLE_SERVERREQUEST__"]' in script_text:
@@ -113,14 +113,12 @@ def parse_property_page(result: Response):
 
     if not target_script:
         raise ValueError("Could not find script tag containing '__UFRN_LIFECYCLE_SERVERREQUEST__'")
-    pattern = r'window\["__UFRN_LIFECYCLE_SERVERREQUEST__"\]=JSON\.parse\("(.+)"\);?'
-
-    match = re.search(pattern, script_text, re.DOTALL)
+    pattern = r'window\["__UFRN_LIFECYCLE_SERVERREQUEST__"\]\s*=\s*JSON\.parse\(\s*'
+    match = re.search(pattern, target_script)
     if not match:
-        raise ValueError("Could not extract JSON string from script tag")
-    json_str_escaped = match.group(1)
-    json_str = json_str_escaped.encode("utf-8").decode("unicode_escape")
-    listing_data = json.loads(json_str)
+        raise ValueError("Could not extract listing JSON from script tag")
+    encoded, _ = json.JSONDecoder().raw_decode(target_script, match.end())
+    listing_data = json.loads(encoded)
     app_data = listing_data["app_cldp"]["data"]
     listing_data = app_data["classified"]
     if listing_data is None:
@@ -155,7 +153,7 @@ async def scrape_search(
     # extract the property listing data
     search_data = search_page_result["results"]
     # get the max search pages number
-    total_search_pages = search_page_result["max_results"] // 30  # 30 results per page
+    total_search_pages = (search_page_result["max_results"] + 29) // 30  # 30 results per page
     # get the number of pages to scrape
     if max_pages and max_pages <= total_search_pages:
         total_search_pages = max_pages
