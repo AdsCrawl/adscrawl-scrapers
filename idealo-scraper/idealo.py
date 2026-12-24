@@ -25,15 +25,18 @@ BASE_CONFIG = {
 }
 
 LOAD_MORE_JS = """
-const clickUntilGone = async () => {
-  while (true) {
-    const btn = document.querySelector('button.productOffers-listLoadMore');
-    if (!btn) break;
-    btn.click();
-    await new Promise(r => setTimeout(r, 500));
+// Stop if the button stays on screen without adding offers.
+const countOffers = () => document.querySelectorAll('li.productOffers-listItem').length;
+for (let page = 0; page < 20; page++) {
+  const btn = document.querySelector('button.productOffers-listLoadMore');
+  if (!btn || btn.disabled || !btn.getClientRects().length) break;
+  const before = countOffers();
+  btn.click();
+  for (let poll = 0; poll < 10 && countOffers() === before; poll++) {
+    await new Promise(resolve => setTimeout(resolve, 250));
   }
-};
-await clickUntilGone();
+  if (countOffers() <= before) break;
+}
 """
 
 BASE_URL = "https://www.idealo.de"
@@ -301,14 +304,9 @@ def parse_product(response: Response) -> IdealoProduct:
 async def scrape_products(urls: List[str]) -> List[IdealoProduct]:
     """scrape product pages from idealo.de"""
     products = []
-    to_scrape = [Request(url, javascript=LOAD_MORE_JS, **BASE_CONFIG) for url in urls]
-    responses = await asyncio.gather(
-        *[scrape_with_retry(config) for config in to_scrape], return_exceptions=True
-    )
-    for response in responses:
-        if isinstance(response, Exception):
-            log.error(f"failed to scrape product: {response}")
-            continue
+    requests = [Request(url, waitForSelector='script[data-testid="Product"]',
+                        javascript=LOAD_MORE_JS, **BASE_CONFIG) for url in urls]
+    for response in await asyncio.gather(*(scrape_with_retry(req) for req in requests)):
         products.append(parse_product(response))
     log.success(f"scraped {len(products)} products")
     return products
@@ -336,13 +334,7 @@ async def scrape_search(query: str, max_pages: int = 3) -> List[IdealoListingIte
             url = f"{BASE_URL}/preisvergleich/MainSearchProductCategory/100I16-{offset}.html?{params}"
             other_pages.append(Request(url, waitForSelector=RESULT_LIST, **BASE_CONFIG))
 
-        responses = await asyncio.gather(
-            *[scrape_with_retry(config) for config in other_pages], return_exceptions=True
-        )
-        for response in responses:
-            if isinstance(response, Exception):
-                log.error(f"failed to scrape search page: {response}")
-                continue
+        for response in await asyncio.gather(*(scrape_with_retry(req) for req in other_pages)):
             results.extend(parse_search(response)["results"])
 
     log.success(f"scraped {len(results)} search results")

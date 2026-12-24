@@ -18,6 +18,7 @@ from adscrawl_scrapers import Request, ScraperClient, Response
 CLIENT = ScraperClient()
 
 BASE_CONFIG = {
+    'documentOnConnectionError': True,
     'render': True,
     'countryCode': "BR",
 }
@@ -111,10 +112,7 @@ async def scrape_properties(urls: List[str]) -> List[Dict]:
     log.info(f"Scraping {len(urls)} property pages")
     properties = []
     async for result in CLIENT.fetch_many([Request(url, **BASE_CONFIG) for url in urls]):
-        try:
-            properties.append(parse_property(result))
-        except Exception as e:
-            log.error(f"Error parsing {result.url}: {e}")
+        properties.append(parse_property(result))
     log.success(f"Scraped {len(properties)} properties")
     return properties
 

@@ -1,5 +1,4 @@
 # Adapted by AdsCrawl from scrapfly/scrapfly-scrapers. See NOTICE.
-import asyncio
 import json
 import os
 from pathlib import Path
@@ -111,12 +110,9 @@ async def test_ad_scraping():
     ad_urls = [i['url'] for i in ads if i and 'url' in i]
     assert ad_urls, 'No listing URLs to check'
 
-    to_scrape = [
-        leboncoin.scrape_ad(url)
-        for url in ad_urls[:3]
-    ]
-    for response in asyncio.as_completed(to_scrape):
-        result.append(await response)
+    for url in ad_urls[:3]:
+        result.append(await leboncoin.scrape_ad(url))
+    assert len(result) == min(len(ad_urls), 3) and all(result)
     validator = Validator(ad_schema, allow_unknown=True)
     for i in result:
         validate_or_fail(i, validator)

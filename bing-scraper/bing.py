@@ -17,9 +17,9 @@ from loguru import logger as log
 CLIENT = ScraperClient()
 
 BASE_CONFIG = {
-    # bypass Bing web scraping blocking
-    'countryCode': "GB",
-    'autoScroll':True,
+    'documentOnConnectionError': True,
+    'countryCode': "US",
+    'autoScroll': True,
 }
 
 

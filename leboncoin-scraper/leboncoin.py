@@ -9,7 +9,7 @@ from adscrawl_scrapers import managed
 from adscrawl_scrapers.urls import page_url
 import os
 import json
-from adscrawl_scrapers import Request, ScraperClient, Response
+from adscrawl_scrapers import Request, ScraperClient, Response, ScrapeError
 from typing import Dict, List
 from pathlib import Path
 from loguru import logger as log
@@ -44,8 +44,12 @@ def parse_ad(result: Response):
     """parse ad data from nextjs cache"""
     next_data = result.selector.css("script[id='__NEXT_DATA__']::text").get()
     # extract ad data from the ad page
-    ad_data = json.loads(next_data)["props"]["pageProps"]["ad"]
-    return ad_data
+    if not next_data:
+        raise ScrapeError("Missing Leboncoin page data", code="DATA_MISSING", response=result)
+    ad = json.loads(next_data)["props"]["pageProps"].get("ad")
+    if not ad:
+        raise ScrapeError("Missing Leboncoin ad", code="DATA_MISSING", response=result)
+    return ad
 
 
 @managed
@@ -83,15 +87,10 @@ async def scrape_search(
 async def scrape_ad(url: str, _retries: int = 0) -> Dict:
     """scrape ad page"""
     log.info("scraping ad {}", url)
-    ad_data = None
     try:
         result = await CLIENT.fetch(Request(url, **BASE_CONFIG))
-        ad_data = parse_ad(result)
-    except:
-        if _retries < 2:
-            # requests get blocked and redirected to homepage
-            log.debug("retrying failed request")
-            result = await scrape_ad(url, _retries=_retries + 1)
-        else:
-            return None
-    return ad_data
+    except ScrapeError as error:
+        if os.getenv("GITHUB_ACTIONS") or _retries >= 2 or error.code not in {"TIMEOUT", "CONNECT_FAILED", "ERR_CONNECTION_CLOSED"}:
+            raise
+        return await scrape_ad(url, _retries=_retries + 1)
+    return parse_ad(result)

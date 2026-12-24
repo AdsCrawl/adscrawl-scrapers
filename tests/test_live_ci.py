@@ -222,7 +222,25 @@ async def test_bestbuy_propagates_failure_if_all_products_failed(monkeypatch):
         await bestbuy.scrape_products(["https://example.org/product"])
 
 
-@pytest.mark.parametrize("status, code", [(410, "TARGET_GONE"), (404, "TARGET_NOT_FOUND"), (403, "TARGET_BLOCKED")])
+@pytest.mark.parametrize("status, code", [(410, "TARGET_GONE"), (404, "TARGET_NOT_FOUND"), (403, "TARGET_BLOCKED"), (429, "TARGET_RATE_LIMIT")])
 def test_terminal_target_responses(ci, status, code):
     error = ScrapeError("HTTP error", code="HTTP_ERROR", response=SimpleNamespace(status_code=status))
     assert ci.classify(error) == code and code in ci.STOP
+
+
+@pytest.mark.parametrize("path, parser", [("plp_search_v2", "parse_search"), ("store_location_v1", "_extract_redsky_credentials")])
+def test_target_keeps_subrequest_denials_distinct_from_page_status(ci, path, parser):
+    import target
+    from adscrawl_scrapers import Response
+    page = Response("https://www.target.com/s", "<html></html>", network=[{
+        "url": f"https://redsky.target.com/web/{path}", "response": {"status": 435},
+    }])
+    with pytest.raises(ScrapeError) as caught:
+        getattr(target, parser)(page)
+    assert caught.value.response.status_code == 200
+    assert ci.classify(caught.value) == "TARGET_BLOCKED"
+
+
+def test_rate_limit_source(ci):
+    assert ci.classify(ScrapeError("Limit", code="API_HTTP_429")) == "RATE_LIMIT"
+    assert "RATE_LIMIT" in ci.TRANSIENT and "TARGET_RATE_LIMIT" in ci.STOP

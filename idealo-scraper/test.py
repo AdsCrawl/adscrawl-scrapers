@@ -99,6 +99,7 @@ async def test_product_scraping():
     for item in data:
         validate_or_fail(item, validator)
     assert len(data) >= 1
+    assert data[0]["name"] and data[0]["product_id"] == "207644441"
 
 
 @pytest.mark.asyncio

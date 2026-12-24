@@ -154,7 +154,7 @@ _PRODUCT_TRANSIENT = {
 
 
 async def _fetch_product(url: str) -> Response:
-    request = Request(url, **BASE_CONFIG, render=True, timeoutMs=60_000)
+    request = Request(url, **BASE_CONFIG, render=True, timeoutMs=60_000, documentOnConnectionError=True)
     try:
         return await CLIENT.fetch(request)
     except ScrapeError as error:

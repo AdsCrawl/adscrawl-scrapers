@@ -3,6 +3,21 @@
 Source revision: `f8db50104853ca8db0d1c4685c616e8107751fd4`.
 All 81 directories and their parser/test/example files are retained.
 
+## December 24, 2026 update
+
+The [US probe](https://github.com/AdsCrawl/adscrawl-scrapers/actions/runs/51564514246)
+created a temporary CDP session, opened a page and confirmed release. Each live
+suite records its own probe result. A working session does not guarantee that a
+target returns data.
+
+`Request(documentOnConnectionError=True)` allows a public GET to use the
+AdsCrawl HTML or SPA API after a browser transport error without an HTTP status.
+It is opt-in. A target refusal, verification page, proxy authentication request
+or HTTP 429 stops that path. Requests with custom headers, actions, a body,
+browser state, network capture, scripts or binary data stay on their original
+route. Target throttling is reported as `TARGET_RATE_LIMIT` and waits for the next
+scheduled check. The live runner retries an API rate limit with backoff.
+
 ## December 17, 2026 update
 
 Compared the original snapshot against [65b97e6](https://github.com/scrapfly/scrapfly-scrapers/commit/65b97e6c54e716cd0120ff90144bc97a6870acb7).
@@ -33,7 +48,7 @@ require their original endpoints. See the [targeted live checks](live-verificati
 | Resource cleanup | SDK DELETE after completion, errors and cancellation |
 | Provider cache/debug/proxy-pool/ASP/retry switches | Removed; not accepted as silent no-ops |
 | ChatGPT Markdown | Convert rendered main content locally after browser actions |
-| Google AI Mode LLM extraction prompt | SDK SPA DOM extraction with required answer field |
+| Google AI Mode LLM extraction prompt | Temporary CDP or compatible SPA document, with a required answer and optional sources |
 
 The API's country routing is not a promise of a particular upstream proxy pool
 or anti-bot product. No automatic billing retries are added. Existing site-level

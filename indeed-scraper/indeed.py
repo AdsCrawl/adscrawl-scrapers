@@ -19,6 +19,7 @@ from adscrawl_scrapers import Response, Request, ScraperClient, ScrapeError
 
 CLIENT = ScraperClient()
 BASE_CONFIG = {
+    'documentOnConnectionError': True,
 
     'countryCode': "US",
 }
@@ -70,11 +71,7 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
     log.info(f"scraping remaining {remaining_pages} pages")
 
     async for result in CLIENT.fetch_many(other_pages):
-        if not isinstance(result, ScrapeError):
-            data = parse_search_page(result)
-            results.extend(data["results"])
-        else:
-            log.error(f"failed to scrape {result.response.request_url}, got: {result.message}")
+        results.extend(parse_search_page(result)["results"])
     return results[:max_results]
 
 

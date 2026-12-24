@@ -276,18 +276,8 @@ async def scrape_product(urls: List[str]) -> List[ZoroProduct]:
         async with limit:
             return await _scrape_product_page(url)
 
-    responses = await asyncio.gather(
-        *[scrape_one(url) for url in urls], return_exceptions=True
-    )
-    products = []
-    for url, response in zip(urls, responses):
-        if isinstance(response, Exception):
-            log.error(f"Error scraping product page {url}: {response}")
-            continue
-        try:
-            products.append(parse_product(response))
-        except Exception as e:
-            log.error(f"Error parsing product page {url}: {e}")
+    responses = await asyncio.gather(*(scrape_one(url) for url in urls))
+    products = [parse_product(response) for response in responses]
     log.info(f"Scraped {len(products)} product pages")
 
     return products
@@ -447,7 +437,7 @@ async def scrape_search_listing(
     base_url = build_search_url(query, sort_by=sort_by, sort_order=sort_order, filters=filters)
     log.info(f"Scraping first page of search listing: {base_url}")
     first_page = await CLIENT.fetch(
-        Request(base_url, autoScroll=True, **BASE_CONFIG, waitMs=5000)
+        Request(base_url, autoScroll=True, **BASE_CONFIG, waitMs=5000, documentOnConnectionError=True)
     )
 
     # first page data
@@ -467,15 +457,11 @@ async def scrape_search_listing(
     scraped_pages = 1
     if pages_to_scrape > 1:
         other_pages = [
-            Request(f"{base_url}&page={page}", autoScroll=True, **BASE_CONFIG, waitMs=5000)
+            Request(f"{base_url}&page={page}", autoScroll=True, **BASE_CONFIG, waitMs=5000, documentOnConnectionError=True)
             for page in range(2, pages_to_scrape + 1)
         ]
         async for response in CLIENT.fetch_many(other_pages):
             scraped_pages += 1
-            if isinstance(response, Exception):
-                url = getattr(getattr(response, "request", None), "url", "unknown url")
-                log.error(f"Error scraping page {scraped_pages} ({url}): {response}")
-                continue
             log.info(f"Scraped page {scraped_pages} of {pages_to_scrape}")
             page_data = parse_search_listing(response)
             products.extend(page_data["products"])

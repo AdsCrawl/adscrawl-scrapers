@@ -61,6 +61,7 @@ class Request:
     raiseOnHttpError: bool = True
     requireNetwork: bool = False
     blockedTitle: str | None = None
+    documentOnConnectionError: bool = False
 
     def __post_init__(self):
         parsed = urlsplit(self.url)
@@ -238,12 +239,28 @@ async def _finish(coro):
     return result
 
 
+def _needs_cdp(request: Request) -> bool:
+    return bool(request.method != "GET" or request.binary or request.session
+                or any(name.lower() != "cookie" for name in request.headers)
+                or request.body is not None or request.data is not None or request.waitForResponse
+                or request.requireNetwork or request.javascript or request.waitUntil == "commit" or not request.render)
+
+
+def _retry_as_document(request: Request, error: ScrapeError) -> bool:
+    """Opt in for public GETs only. Never replay a refusal or an interaction."""
+    if not request.documentOnConnectionError or request.actions or request.headers or _needs_cdp(request):
+        return False
+    if error.response and error.response.status_code:
+        return False
+    return error.code in {
+        "BROWSER_ERROR", "CONNECT_FAILED", "ERR_CONNECTION_CLOSED",
+        "ERR_CONNECTION_RESET", "ERR_HTTP2_PROTOCOL_ERROR", "ERR_TUNNEL_CONNECTION_FAILED",
+    }
+
+
 def _document_actions(request: Request) -> list[dict]:
     """Translate only operations that the SPA endpoint can execute faithfully."""
-    if (request.method != "GET" or request.binary or request.session
-            or any(name.lower() != "cookie" for name in request.headers)
-            or request.body is not None or request.data is not None or request.waitForResponse or request.requireNetwork
-            or request.javascript or request.waitUntil == "commit" or not request.render):
+    if _needs_cdp(request):
         raise ScrapeError("This request requires an interactive session", code="CDP_UNAVAILABLE")
     steps = []
     for action in request.actions:
@@ -530,7 +547,7 @@ class ScraperClient:
                 try:
                     return await self._fetch(request)
                 except ScrapeError as error:
-                    if error.code != "CDP_UNAVAILABLE":
+                    if error.code != "CDP_UNAVAILABLE" and not _retry_as_document(request, error):
                         raise
             self._bind_loop()
             async with self._gate:

@@ -19,7 +19,7 @@ OFFLINE = {
 }
 STOP = {"PASS", "CDP_UNAVAILABLE", "CLEANUP_FAILED", "AUTH", "QUOTA", "CONFIG", "SKIP",
         "COLLECTION", "TARGET_BLOCKED", "NO_RESULT", "INVALID_REQUEST", "TARGET_GONE",
-        "TARGET_NOT_FOUND", "ERR_PROXY_AUTH_REQUESTED"}
+        "TARGET_NOT_FOUND", "ERR_PROXY_AUTH_REQUESTED", "TARGET_RATE_LIMIT"}
 TRANSIENT = {"TIMEOUT", "CONNECT_FAILED", "RATE_LIMIT", "SERVER_ERROR", "BROWSER_ERROR",
              "QUEUE_FULL", "QUEUE_WAIT_TIMEOUT", "TASK_TIMEOUT", "NAVIGATION_TIMEOUT",
              "PROXY_CONNECTION_TIMEOUT", "PROXY_UNREACHABLE", "ERR_HTTP2_PROTOCOL_ERROR",
@@ -76,11 +76,19 @@ def classify(exc):
         return "CDP_UNAVAILABLE"
     code = getattr(exc, "code", None)
     if code == "HTTP_ERROR":
-        upstream = getattr(getattr(exc, "response", None), "status_code", 0)
+        response = getattr(exc, "response", None)
+        diagnostics = getattr(response, "diagnostics", {})
+        upstream = diagnostics.get("target_data_status", getattr(response, "status_code", 0))
+        if upstream == 435:
+            from urllib.parse import urlsplit
+            host = urlsplit(getattr(response, "url", "")).hostname or ""
+            if "target_data_status" in diagnostics or host == "target.com" or host.endswith(".target.com"):
+                return "TARGET_BLOCKED"
         if upstream in {404, 410}:
             return "TARGET_GONE" if upstream == 410 else "TARGET_NOT_FOUND"
         if upstream == 429:
-            return "RATE_LIMIT"
+            # Respect target throttling. The next daily run will check again.
+            return "TARGET_RATE_LIMIT"
         if upstream in {401, 403}:
             return "TARGET_BLOCKED"
         if upstream in {500, 502, 503, 504}:

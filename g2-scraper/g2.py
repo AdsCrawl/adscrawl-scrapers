@@ -73,8 +73,10 @@ def parse_search_page(response: Response):
             }
         )
 
-    if not data and not count and not selector.css('a[href*="/products/"]') and selector.css("form.new_identity"):
-        raise ScrapeError("No product results on G2 sign-in page", response=response, code="DATA_MISSING")
+    if not data and not count and not selector.css('a[href*="/products/"]') and selector.css(
+        'form#new_identity[action*="/identities/start_login"]'
+    ):
+        raise ScrapeError("G2 returned navigation without search data", response=response, code="DATA_MISSING")
     return {"search_data": data, "total_pages": total_pages}
 
 
@@ -82,7 +84,7 @@ def parse_search_page(response: Response):
 async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     """scrape company listings from search pages"""
     log.info(f"scraping search page {url}")
-    first_page = await CLIENT.fetch(Request(url, **BASE_CONFIG))
+    first_page = await CLIENT.fetch(Request(url, waitMs=4500, **BASE_CONFIG))
     data = parse_search_page(first_page)
     search_data = data["search_data"]
     total_pages = data["total_pages"]
@@ -94,7 +96,7 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     # Fetch all requested pages and propagate any failed page.
     log.info(f"scraping search pagination, remaining ({total_pages - 1}) more pages")
     remaining_urls = [url + f"&page={page_number}" for page_number in range(2, total_pages + 1)]
-    to_scrape = [Request(url, **BASE_CONFIG) for url in remaining_urls]
+    to_scrape = [Request(url, waitMs=4500, **BASE_CONFIG) for url in remaining_urls]
     async for response in CLIENT.fetch_many(to_scrape):
         search_data.extend(parse_search_page(response)["search_data"])
 

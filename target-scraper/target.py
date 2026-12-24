@@ -52,6 +52,13 @@ MODULE_WITH_STORE = "ProductDetailWebDatasourceWithStore"
 MODULE_REVIEWS = "ProductDetailReviewsAndQuestions"
 
 
+def _data_error(page: Response, status: int):
+    # Keep the document and its HTTP status intact. The subrequest can fail
+    # even when navigation returned 200.
+    page.diagnostics["target_data_status"] = status
+    raise ScrapeError(f"Target data API returned HTTP {status}", response=page, code="HTTP_ERROR")
+
+
 def _extract_deferred_modules(response: Response, required=()) -> Dict[str, Dict]:
     """collect deferred_enrichment module payloads from captured XHR calls"""
     modules = {}
@@ -75,7 +82,7 @@ def _extract_deferred_modules(response: Response, required=()) -> Dict[str, Dict
             if module_type := module.get("module_type"):
                 modules[module_type] = module.get("module_data", {})
     if errors and (not modules or any(name not in modules for name in required)):
-        raise ScrapeError(f'Target data API returned HTTP {errors[-1]}', response=response, code='HTTP_ERROR')
+        _data_error(response, errors[-1])
     return modules
 
 
@@ -85,6 +92,9 @@ def _extract_redsky_credentials(response: Response) -> Dict[str, str]:
     for xhr in xhr_calls:
         if "store_location_v1" not in xhr.get("url", ""):
             continue
+        status = (xhr.get("response") or {}).get("status", 0)
+        if status >= 400:
+            _data_error(response, status)
         params = parse_qs(urlparse(xhr["url"]).query)
         key = params.get("key", [None])[0]
         visitor_id = params.get("visitor_id", [None])[0]
@@ -334,6 +344,14 @@ def parse_search(response: Response) -> List[Dict]:
     cards = response.selector.css(
         '[data-test="@web/site-top-of-funnel/ProductCardWrapper"], [data-test="ListingPageProductListing"]'
     )
+    if not cards:
+        for xhr in reversed(response.network):
+            url = urlparse(xhr.get("url", ""))
+            if url.hostname == "redsky.target.com" and url.path.rsplit("/", 1)[-1].startswith("plp_search_"):
+                status = (xhr.get("response") or {}).get("status", 0)
+                if status >= 400:
+                    _data_error(response, status)
+                break
     for card in cards:
         link = card.css('a[href*="/A-"]::attr(href)').get()
         if not link:
@@ -395,9 +413,8 @@ async def scrape_search(
             Request(
                 url,
                 render=True,
-                # wait for the product cards (current and older layout); XPath because the old name contains "/"
-                waitForSelector='//*[@data-test="ListingPageProductListing" '
-                'or @data-test="@web/site-top-of-funnel/ProductCardWrapper"]',
+                # Capture the search response even if no product cards can render.
+                waitMs=15000,
                 **BASE_CONFIG,
             )
         )
