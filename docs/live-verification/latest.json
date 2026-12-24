@@ -195,24 +195,20 @@
   },
   "bestbuy-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208512,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172731,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "ERR_HTTP2_PROTOCOL_ERROR",
-          "location": "bestbuy.py:164"
+          "code": "TASK_FAILED",
+          "location": "bestbuy.py:159"
         },
         {
-          "code": "ERR_HTTP2_PROTOCOL_ERROR",
-          "location": "bestbuy.py:164"
-        },
-        {
-          "code": "ERR_HTTP2_PROTOCOL_ERROR",
-          "location": "bestbuy.py:164"
+          "code": "TASK_FAILED",
+          "location": "bestbuy.py:159"
         }
       ],
       "test_sitemap_scraping": [
@@ -237,30 +233,38 @@
   },
   "bing-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208544,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172762,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
-    "status": "partial",
+    "status": "failed",
     "tests": {
       "test_serp_scraping": [
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:108"
+          "location": "bing.py:97"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:108"
+          "location": "bing.py:97"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:108"
+          "location": "bing.py:97"
         }
       ],
       "test_keyword_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "BROWSER_ERROR",
+          "location": "bing.py:122"
+        },
+        {
+          "code": "BROWSER_ERROR",
+          "location": "bing.py:122"
+        },
+        {
+          "code": "BROWSER_ERROR",
+          "location": "bing.py:122"
         }
       ]
     }
@@ -579,32 +583,32 @@
   },
   "g2-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208427,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172739,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_review_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "g2.py:191"
+          "location": "g2.py:193"
         }
       ],
       "test_search_scraping": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:108"
+          "code": "DATA_MISSING",
+          "location": "g2.py:79"
         },
         {
-          "code": "ASSERTION",
-          "location": "test.py:108"
+          "code": "DATA_MISSING",
+          "location": "g2.py:79"
         }
       ],
       "test_alternative_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "g2.py:284"
+          "location": "g2.py:286"
         }
       ]
     }
@@ -887,20 +891,16 @@
   },
   "idealo-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208630,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172768,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
-    "status": "partial",
+    "status": "passed",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:101"
-        },
-        {
-          "code": "ASSERTION",
-          "location": "test.py:101"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_search_scraping": [
@@ -1035,11 +1035,11 @@
   },
   "imovelweb-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208421,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172860,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
-    "status": "partial",
+    "status": "passed",
     "tests": {
       "test_search_scraping": [
         {
@@ -1049,46 +1049,46 @@
       ],
       "test_property_scraping": [
         {
-          "code": "ERR_PROXY_AUTH_REQUESTED",
-          "location": "imovelweb.py:113"
+          "code": "PASS",
+          "location": null
         }
       ]
     }
   },
   "indeed-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208529,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172819,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_search_scraping": [
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         }
       ],
       "test_job_scraping": [
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "indeed.py:53"
+          "location": "indeed.py:54"
         }
       ]
     }
@@ -1149,26 +1149,22 @@
   },
   "leboncoin-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208495,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172748,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "leboncoin.py:57"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_ad_scraping": [
         {
-          "code": "EXCEPTION",
-          "location": "test.py:18"
-        },
-        {
-          "code": "PASS",
-          "location": null
+          "code": "TARGET_BLOCKED",
+          "location": "leboncoin.py:61"
         }
       ]
     }
@@ -1463,37 +1459,21 @@
   },
   "realestatecom-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208403,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172803,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_properties_scraping": [
         {
-          "code": "RATE_LIMIT",
-          "location": "realestate.py:108"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "realestate.py:108"
-        },
-        {
-          "code": "RATE_LIMIT",
+          "code": "TARGET_RATE_LIMIT",
           "location": "realestate.py:108"
         }
       ],
       "test_search_scraping": [
         {
-          "code": "RATE_LIMIT",
-          "location": "realestate.py:108"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "realestate.py:108"
-        },
-        {
-          "code": "RATE_LIMIT",
+          "code": "TARGET_RATE_LIMIT",
           "location": "realestate.py:108"
         }
       ]
@@ -1501,37 +1481,21 @@
   },
   "realtorcom-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374211389,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172799,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_property_scraping": [
         {
-          "code": "RATE_LIMIT",
-          "location": "realtorcom.py:93"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "realtorcom.py:93"
-        },
-        {
-          "code": "RATE_LIMIT",
+          "code": "TARGET_RATE_LIMIT",
           "location": "realtorcom.py:93"
         }
       ],
       "test_search_scraping": [
         {
-          "code": "RATE_LIMIT",
-          "location": "realtorcom.py:249"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "realtorcom.py:249"
-        },
-        {
-          "code": "RATE_LIMIT",
+          "code": "TARGET_RATE_LIMIT",
           "location": "realtorcom.py:249"
         }
       ],
@@ -1799,44 +1763,28 @@
   },
   "target-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374212562,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172855,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "HTTP_ERROR",
-          "location": "target.py:78"
-        },
-        {
-          "code": "HTTP_ERROR",
-          "location": "target.py:78"
+          "code": "TARGET_BLOCKED",
+          "location": "target.py:59"
         }
       ],
       "test_search_scraping": [
         {
-          "code": "TIMEOUT",
-          "location": "target.py:394"
-        },
-        {
-          "code": "TIMEOUT",
-          "location": "target.py:394"
-        },
-        {
-          "code": "TIMEOUT",
-          "location": "target.py:394"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_availability_scraping": [
         {
-          "code": "HTTP_ERROR",
-          "location": "target.py:245"
-        },
-        {
-          "code": "HTTP_ERROR",
-          "location": "target.py:245"
+          "code": "TARGET_BLOCKED",
+          "location": "target.py:59"
         }
       ],
       "test_store_locations_sitemap": [
@@ -1847,12 +1795,8 @@
       ],
       "test_store_locations": [
         {
-          "code": "TIMEOUT",
-          "location": "target.py:298"
-        },
-        {
-          "code": "HTTP_ERROR",
-          "location": "target.py:324"
+          "code": "TARGET_BLOCKED",
+          "location": "target.py:59"
         }
       ]
     }
@@ -2317,26 +2261,22 @@
   },
   "zoro-scraper": {
     "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374215205,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "run_id": 51569911638,
+    "job_id": 159386172798,
+    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "ERR_TUNNEL_CONNECTION_FAILED",
-          "location": "zoro.py:449"
-        },
-        {
-          "code": "ERR_PROXY_AUTH_REQUESTED",
-          "location": "zoro.py:449"
+          "code": "TARGET_BLOCKED",
+          "location": "zoro.py:439"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "zoro.py:449"
+          "location": "zoro.py:439"
         }
       ]
     }
