@@ -465,11 +465,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "partial",
+    "live_verification": "passed",
     "live_verification_report": "docs/live-verification/latest.md#goodreads-scraper",
     "live_date": "2026-12-24",
     "live_total": 4,
-    "live_passed": 3
+    "live_passed": 4
   },
   {
     "name": "Google Flights",
@@ -682,11 +682,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "passed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#imovelweb-scraper",
     "live_date": "2026-12-24",
     "live_total": 2,
-    "live_passed": 2
+    "live_passed": 1
   },
   {
     "name": "Indeed",
@@ -751,11 +751,11 @@
       "scrape_ad"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#leboncoin-scraper",
     "live_date": "2026-12-24",
     "live_total": 2,
-    "live_passed": 0
+    "live_passed": 1
   },
   {
     "name": "LinkedIn",
@@ -1129,11 +1129,11 @@
       "scrape_search"
     ],
     "migration": "AdsCrawl SDK",
-    "live_verification": "failed",
+    "live_verification": "partial",
     "live_verification_report": "docs/live-verification/latest.md#stockx-scraper",
     "live_date": "2026-12-24",
     "live_total": 2,
-    "live_passed": 0
+    "live_passed": 1
   },
   {
     "name": "Target",
@@ -1153,7 +1153,7 @@
     "live_verification_report": "docs/live-verification/latest.md#target-scraper",
     "live_date": "2026-12-24",
     "live_total": 5,
-    "live_passed": 3
+    "live_passed": 1
   },
   {
     "name": "Threads",
@@ -1371,7 +1371,7 @@
     "live_verification_report": "docs/live-verification/latest.md#youtube-scraper",
     "live_date": "2026-12-24",
     "live_total": 7,
-    "live_passed": 4
+    "live_passed": 2
   },
   {
     "name": "Zillow",
