@@ -168,19 +168,45 @@ def parse_rich_snippets(response: Response):
     return data
 
 
+def _check_google_page(response: Response) -> None:
+    """Keep challenges distinct from empty results, including intermediate redirects."""
+    selector = response.selector
+    if selector.css("form#captcha-form, #recaptcha"):
+        reason = "HUMAN_CHECK"
+    elif (urlparse(response.url).path.startswith("/sorry/")
+          or selector.css("form[action^='/sorry/'], meta[http-equiv='refresh'][content*='/sorry/']")
+          or (not selector.css("#search h3") and re.search(
+              r"""(?:location(?:\.href)?\s*=|location\.(?:assign|replace)\()\s*["'](?:https://www\.google\.com)?/sorry/""",
+              response.content))):
+        reason = "VERIFICATION_PAGE"
+    else:
+        return
+    response.diagnostics["access_reason"] = reason
+    raise ScrapeError("Google returned a verification page", code="TARGET_BLOCKED", response=response)
+
+
 def parse_keywords(response: Response) -> Dict[str, List[str]]:
     """parse keywords from google search pages"""
     selector = response.selector
+    _check_google_page(response)
     related_search = []
 
-    for suggestion in selector.xpath("//div[.//span[contains(text(), 'search for')]]/following-sibling::div//a[contains(@href, '/search')]"):
+    for suggestion in selector.xpath(
+        "//div[.//span[contains(text(), 'search for') or contains(text(), 'Related searches')]]"
+        "/following-sibling::div//a[contains(@href, '/search')]"
+        " | //*[@id='bres']//a[starts-with(@href, '/search?')]"
+    ):
         params = parse_qs(urlparse(suggestion.attrib["href"]).query)
         text = "".join(suggestion.xpath(".//text()").getall()).strip()
         if text and "start" not in params and text not in related_search:
             related_search.append(text)
 
 
-    people_ask_for = [question.strip() for question in selector.css(".related-question-pair .CSkcDe::text").getall() if question.strip()]
+    people_ask_for = []
+    for pair in selector.css(".related-question-pair"):
+        question = pair.attrib.get("data-q") or "".join(pair.css(".CSkcDe").xpath(".//text()").getall())
+        if question.strip() and question.strip() not in people_ask_for:
+            people_ask_for.append(question.strip())
     return {"related_search": related_search, "people_ask_for": people_ask_for}
 
 
@@ -222,11 +248,7 @@ def parse_serp(response: Response) -> List[Dict]:
     """parse search results from google search page"""
     results = []
     selector = response.selector
-    if urlparse(response.url).path.startswith("/sorry/") or selector.css("form#captcha-form"):
-        response.diagnostics["access_reason"] = (
-            "HUMAN_CHECK" if selector.css("form#captcha-form, #recaptcha") else "VERIFICATION_PAGE"
-        )
-        raise ScrapeError("Google returned a verification page instead of search results", code="TARGET_BLOCKED", response=response)
+    _check_google_page(response)
     has_data = selector.xpath("//h1[contains(text(),'Search Results')]").get()
     if not has_data:
         raise NoResults("No search results found")
@@ -288,33 +310,30 @@ def parse_date(box) -> str:
 async def resolve_goto_redirects(results: List[Dict]) -> List[Dict]:
     """resolve Google's /goto?url= redirects into the real destination URLs"""
 
-    # dedupe: the same redirect can show up on more than one page
-    resolved = {result["url"]: None for result in results if GOTO_PREFIX in result["url"]}
+    # Resolve only Google's own redirect links. Use one browser for the batch.
+    resolved = {}
+    for result in results:
+        url = result["url"]
+        parsed = urlparse(url)
+        if (parsed.scheme == "https" and parsed.netloc == "www.google.com"
+                and parsed.path == "/goto" and "url" in parse_qs(parsed.query)):
+            resolved[url] = None
     if not resolved:
         return results
-
-    config = {**BASE_CONFIG, 'render': False}
-    to_scrape = [
-        # a blocked or dead destination mustn't abort the batch, and it's not worth
-        # retrying - the redirect Google returned is all we're after here
-        Request(url, **config, raiseOnHttpError=False, )
+    requests = [
+        Request(url, **BASE_CONFIG, session="google-serp", redirectOnly=True, timeoutMs=15_000)
         for url in resolved
     ]
-    log.info(f"resolving {len(to_scrape)} google /goto redirect URLs")
-    async for response in CLIENT.fetch_many(to_scrape):
-        if isinstance(response, Exception):
-            # the redirect is already followed by the time the destination errors,
-            # so the failed response still tells us where it pointed to
-            error, response = response, getattr(response, "response", None)
-            if response is None:
-                log.warning(f"failed to resolve a goto URL: {error}")
-                continue
-        requested = response.request_url
+    async for response in CLIENT.fetch_many(requests):
         destination = response.url
-        if GOTO_PREFIX in destination:  # no redirect happened
-            log.warning(f"goto URL did not redirect: {requested}")
+        parsed = urlparse(destination)
+        if parsed.hostname in {"www.google.com", "google.com", "consent.google.com", "accounts.google.com"}:
+            if parsed.path.startswith("/sorry/"):
+                response.diagnostics["access_reason"] = "VERIFICATION_PAGE"
+                raise ScrapeError("Google returned a verification page", code="TARGET_BLOCKED", response=response)
             continue
-        resolved[requested] = destination
+        if parsed.scheme in {"https", "http"} and parsed.hostname:
+            resolved[response.request_url] = destination
 
     for result in results:
         destination = resolved.get(result["url"])
@@ -331,22 +350,33 @@ async def scrape_serp(query: str, max_pages: int = None, resolve_goto_urls: bool
     results = []
     results_per_page = 10
     offset = (1 if max_pages is None else max_pages) * results_per_page
+    config = dict(BASE_CONFIG)
+    if os.getenv("ADSCRAWL_CDP_STATUS") != "unavailable":
+        # Wait for results or a challenge instead of unrelated subresources on a slow route.
+        config.update(
+            session="google-serp", waitUntil="commit", selectorTimeoutMs=25_000,
+            waitForSelector=("#search h3, form#captcha-form, #recaptcha, #topstuff, "
+                             "form[action^='/sorry/'], meta[http-equiv='refresh'][content*='/sorry/']"),
+        )
     to_scrape = [
         Request(
             f"https://www.google.com/search?hl=en&q={quote(query)}&start={cursor}",
-            **BASE_CONFIG,
+            **config,
         )
         for cursor in range(0, offset, 10)
     ]
 
     log.info(f"scraping {len(to_scrape)} search pages for the query: {query}")
-    async for response in CLIENT.fetch_many(to_scrape):
-        try:
-            data = parse_serp(response)
-            results.extend(data)
-        except NoResults:
-            log.warning("Encountered a search page without results")
-            continue
+    try:
+        async for response in CLIENT.fetch_many(to_scrape):
+            try:
+                results.extend(parse_serp(response))
+            except NoResults:
+                log.warning("Encountered a search page without results")
+    except ScrapeError as error:
+        if error.code == "SELECTOR_NOT_FOUND" and error.response is not None:
+            _check_google_page(error.response)
+        raise
     log.success(f"scraped {len(results)} SERP results of the query: {query}")
     if resolve_goto_urls:
         results = await resolve_goto_redirects(results)
@@ -362,11 +392,7 @@ async def scrape_ai_mode(query: str, hl: str = "en", gl: str = "US") -> AiModeRe
         waitMs=4500,
     ))
     selector = response.selector
-    if urlparse(response.url).path.startswith("/sorry/") or selector.css("form#captcha-form, #recaptcha"):
-        response.diagnostics["access_reason"] = (
-            "HUMAN_CHECK" if selector.css("form#captcha-form, #recaptcha") else "VERIFICATION_PAGE"
-        )
-        raise ScrapeError("Google returned a verification page", code="TARGET_BLOCKED", response=response)
+    _check_google_page(response)
     answer = " ".join(selector.css(AI_ANSWER_SELECTOR).xpath(
         ".//text()[normalize-space() and not(ancestor::script or ancestor::style)]"
     ).getall()).strip()

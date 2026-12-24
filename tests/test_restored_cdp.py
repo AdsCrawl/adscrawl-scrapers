@@ -79,8 +79,9 @@ async def test_reddit_challenge_stops_before_selector_timeout():
     )
     session = SimpleNamespace(context=SimpleNamespace(new_page=AsyncMock(return_value=page)))
     req = Request(URL, waitForSelector="//shreddit-post", **reddit.BASE_CONFIG)
-    with pytest.raises(ScrapeError, match="TARGET_BLOCKED"):
+    with pytest.raises(ScrapeError, match="TARGET_BLOCKED") as caught:
         await ScraperClient(sdk=object())._fetch_page(session, req)
+    assert caught.value.response.diagnostics["access_reason"] == "HUMAN_CHECK"
     page.wait_for_selector.assert_not_awaited()
     page.close.assert_awaited_once()
     _check_verification(req, Response(URL, "<title>Reddit</title><shreddit-post/>"))

@@ -1,4 +1,5 @@
 """Offline checks for product search, detail pages, and explicit CDP routes."""
+import asyncio
 import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -9,6 +10,7 @@ from adscrawl import AdsCrawlAPIError
 from adscrawl_scrapers import Request, Response, ScrapeError, ScraperClient
 
 import g2
+import google
 import indeed
 import reddit
 import seloger
@@ -78,6 +80,86 @@ async def test_product_search_pagination_and_zero_values(monkeypatch):
     for shell in ("<html></html>", "{}", '{"typeCounts":{"product":2},"results":[]}'):
         with pytest.raises(ScrapeError, match="DATA_MISSING"):
             g2.parse_search_results(Response(URL, shell))
+
+
+@pytest.mark.parametrize("body", [
+    '<meta http-equiv="refresh" content="0;url=/sorry/index">',
+    '<script>location.replace("https://www.google.com/sorry/index");</script>',
+    '<form action="/sorry/index"></form>',
+])
+def test_google_verification_redirect_is_not_a_missing_result(body):
+    with pytest.raises(ScrapeError, match="TARGET_BLOCKED") as exc:
+        google.parse_serp(Response(URL, body))
+    assert exc.value.response.diagnostics["access_reason"] == "VERIFICATION_PAGE"
+
+
+async def test_google_classifies_a_challenge_on_selector_timeout(monkeypatch):
+    async def pages(requests):
+        assert requests[0].selectorTimeoutMs < requests[0].timeoutMs
+        raise ScrapeError("wait", code="SELECTOR_NOT_FOUND", response=Response("https://www.google.com/sorry/"))
+        yield
+
+    monkeypatch.setenv("ADSCRAWL_CDP_STATUS", "ready")
+    monkeypatch.setattr(google.CLIENT, "fetch_many", pages)
+    with pytest.raises(ScrapeError, match="TARGET_BLOCKED"):
+        await google.scrape_serp("query")
+    with pytest.raises(ValueError):
+        Request(URL, timeoutMs=30, selectorTimeoutMs=50)
+
+
+def test_google_keywords_read_current_related_search_and_question_labels():
+    response = Response(URL, """<div id="bres"><a href="/search?q=a">One</a>
+        <a href="/search?q=b&start=10">Next</a></div>
+        <div class="related-question-pair" data-q="First question?"></div>
+        <div class="related-question-pair"><span class="CSkcDe">Second <b>question?</b></span></div>""")
+    assert google.parse_keywords(response) == {"related_search": ["One"],
+                                               "people_ask_for": ["First question?", "Second question?"]}
+    with pytest.raises(ScrapeError, match="TARGET_BLOCKED"):
+        google.parse_keywords(Response(URL, '<form id="captcha-form"></form>'))
+
+
+async def test_redirect_returns_before_destination_load():
+    source = "https://www.google.com/goto?url=opaque"
+    handlers = {}
+    page = SimpleNamespace(main_frame=object(), on=handlers.__setitem__, remove_listener=lambda event, cb: handlers.pop(event))
+    cancelled = asyncio.Event()
+
+    async def goto(url, **kwargs):
+        assert url == source and kwargs["wait_until"] == "commit"
+        req = SimpleNamespace(frame=page.main_frame, redirected_from=SimpleNamespace(redirected_from=None),
+                              is_navigation_request=lambda: True, url=URL)
+        handlers["request"](req)
+        try:
+            await asyncio.Future()
+        finally:
+            cancelled.set()
+
+    page.goto = goto
+    response = await asyncio.wait_for(ScraperClient._redirect(page, Request(source, redirectOnly=True)), 1)
+    assert response.url == URL and response.request_url == source
+    assert cancelled.is_set() and not handlers
+    with pytest.raises(ValueError):
+        Request(source, redirectOnly=True, method="POST")
+
+
+async def test_google_uses_one_session_and_rejects_challenge_destinations(monkeypatch):
+    source = "https://www.google.com/goto?url=opaque"
+    unrelated = "https://example.org/goto?url=opaque"
+    destination = "https://www.google.com/sorry/index"
+
+    async def pages(requests):
+        assert len(requests) == 1 and requests[0].url == source
+        assert requests[0].session == "google-serp" and requests[0].redirectOnly
+        yield Response(destination, request_url=source)
+
+    monkeypatch.setattr(google.CLIENT, "fetch_many", pages)
+    results = [{"url": source}, {"url": source}, {"url": unrelated}]
+    with pytest.raises(ScrapeError, match="TARGET_BLOCKED"):
+        await google.resolve_goto_redirects(results)
+    destination = URL
+    resolved = await google.resolve_goto_redirects(results)
+    assert [row["url"] for row in resolved] == [URL, URL, unrelated]
+    assert resolved[0]["domain"] == "example.org"
 
 
 def test_indeed_does_not_return_a_different_job():

@@ -86,6 +86,8 @@ class Request:
     blockedTitle: str | None = None
     documentOnConnectionError: bool = False
     preferDocument: bool = False
+    redirectOnly: bool = False
+    selectorTimeoutMs: int | None = None
 
     def __post_init__(self):
         parsed = urlsplit(self.url)
@@ -97,6 +99,8 @@ class Request:
             self.countryCode = self.countryCode.upper()
         if self.timeoutMs <= 0 or self.waitMs < 0:
             raise ValueError("timeoutMs must be positive and waitMs non-negative")
+        if self.selectorTimeoutMs is not None and not (0 < self.selectorTimeoutMs <= self.timeoutMs):
+            raise ValueError("Selector wait must be positive and within the request timeout")
         if self.waitUntil not in {"load", "domcontentloaded", "networkidle", "commit"}:
             raise ValueError("Unsupported waitUntil")
         if self.contentMode not in {"html", "markdown"}:
@@ -104,6 +108,10 @@ class Request:
         if self.body is not None and self.data is not None:
             raise ValueError("Set body or data, not both")
         self.method = self.method.upper()
+        if self.redirectOnly and (self.method != "GET" or self.headers or self.body is not None or self.data is not None
+                                  or self.actions or self.javascript or self.waitForSelector or self.waitForResponse
+                                  or self.requireNetwork or self.binary or self.autoScroll or self.waitMs):
+            raise ValueError("redirectOnly requires a plain GET")
 
     def browser_settings(self) -> dict:
         settings = {"viewport": {"width": 1440, "height": 900}}
@@ -269,7 +277,7 @@ def _needs_cdp(request: Request) -> bool:
     return bool(request.method != "GET" or request.binary or request.session
                 or any(name.lower() != "cookie" for name in request.headers)
                 or request.body is not None or request.data is not None or request.waitForResponse
-                or request.requireNetwork or request.javascript or request.waitUntil == "commit" or not request.render)
+                or request.requireNetwork or request.javascript or request.redirectOnly or request.waitUntil == "commit" or not request.render)
 
 
 def _retry_as_document(request: Request, error: ScrapeError) -> bool:
@@ -332,13 +340,16 @@ def _document_content(html: str) -> str:
     return html
 
 
+def _title_reason(title: str | None) -> str:
+    return "HUMAN_CHECK" if "prove your humanity" in (title or "").lower() else "VERIFICATION_PAGE"
+
+
 def _check_verification(request: Request, response: Response):
     """Recognize explicit verification documents even when the server returns 200."""
     html = response.content
-    if ("var chlgeId" in html and "Powered and protected by" in html) or (
-        request.blockedTitle and response.selector.css("title::text").get("").strip() == request.blockedTitle
-    ):
-        response.diagnostics["access_reason"] = "VERIFICATION_PAGE"
+    matched = request.blockedTitle and response.selector.css("title::text").get("").strip() == request.blockedTitle
+    if ("var chlgeId" in html and "Powered and protected by" in html) or matched:
+        response.diagnostics["access_reason"] = _title_reason(request.blockedTitle if matched else None)
         raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
 
 
@@ -671,6 +682,34 @@ class ScraperClient:
                 await self.close()
         return asyncio.run(once())
 
+    @staticmethod
+    async def _redirect(page, request):
+        """Read the first HTTP redirect from the browser without parsing destination content."""
+        redirected = asyncio.get_running_loop().create_future()
+
+        def observe(req):
+            parent = req.redirected_from
+            if (parent and not parent.redirected_from and req.is_navigation_request()
+                    and req.frame == page.main_frame and not redirected.done()):
+                redirected.set_result(req.url)
+
+        page.on("request", observe)
+        navigation = asyncio.create_task(page.goto(request.url, wait_until="commit", timeout=request.timeoutMs))
+        try:
+            await asyncio.wait({redirected, navigation}, return_when=asyncio.FIRST_COMPLETED)
+            if redirected.done():
+                return Response(redirected.result(), request_url=request.url, status_code=0)
+            main = navigation.result()
+            response = Response(page.url, request_url=request.url, status_code=main.status if main else 0)
+            if request.raiseOnHttpError and response.status_code >= 400:
+                raise ScrapeError(f"Target returned HTTP {response.status_code}", response=response, code="HTTP_ERROR")
+            return response
+        finally:
+            page.remove_listener("request", observe)
+            if not navigation.done():
+                navigation.cancel()
+            await asyncio.gather(navigation, return_exceptions=True)
+
     async def _fetch_page(self, session, request):
         page = await session.context.new_page()
         network, collectors = [], set()
@@ -700,6 +739,8 @@ class ScraperClient:
             collectors.add(task)
         page.on("response", on_response)
         try:
+            if request.redirectOnly:
+                return await self._redirect(page, request)
             # Replayed XHR metadata must not override browser-managed routing or
             # stale payload lengths; cookies are installed into the context below.
             headers = {k.lower(): v for k, v in request.headers.items()
@@ -751,13 +792,14 @@ class ScraperClient:
             if main:
                 response.headers = await main.all_headers()
             if request.blockedTitle and (await page.title()).strip() == request.blockedTitle:
-                response.diagnostics["access_reason"] = "VERIFICATION_PAGE"
+                response.diagnostics["access_reason"] = _title_reason(request.blockedTitle)
                 raise ScrapeError("The target returned a verification page", response=response, code="TARGET_BLOCKED")
             if request.waitForResponse:
                 await asyncio.wait_for(response_ready.wait(), request.timeoutMs / 1000)
             if request.waitForSelector:
                 try:
-                    await page.wait_for_selector(request.waitForSelector, state="attached", timeout=request.timeoutMs)
+                    await page.wait_for_selector(request.waitForSelector, state="attached",
+                                                 timeout=request.selectorTimeoutMs or request.timeoutMs)
                 except BrowserTimeout:
                     response.url, response.content = page.url, await page.content()
                     raise ScrapeError("Required page selector was not found", response=response, code="SELECTOR_NOT_FOUND") from None
