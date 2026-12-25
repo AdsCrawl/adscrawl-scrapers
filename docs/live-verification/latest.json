@@ -1,9 +1,9 @@
 {
   "airbnb-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920489,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314073,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -15,8 +15,8 @@
       ],
       "test_property_scraping": [
         {
-          "code": "API_ERROR",
-          "location": "airbnb.py:406"
+          "code": "ASSERTION",
+          "location": "test.py:29"
         },
         {
           "code": "ASSERTION",
@@ -26,10 +26,10 @@
     }
   },
   "airfrance-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920529,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314056,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -46,28 +46,20 @@
     }
   },
   "aliexpress-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920566,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906313991,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_product_scraping": [
-        {
-          "code": "DATA_MISSING",
-          "location": "aliexpress.py:145"
-        },
         {
           "code": "PASS",
           "location": null
         }
       ],
       "test_search_scraping": [
-        {
-          "code": "INDEX_ERROR",
-          "location": "aliexpress.py:49"
-        },
         {
           "code": "PASS",
           "location": null
@@ -92,43 +84,45 @@
     }
   },
   "allegro-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920748,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314055,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "allegro.py:196"
+          "location": "allegro.py:196",
+          "reason": "HTTP_403"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "allegro.py:196"
+          "location": "allegro.py:196",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "amazon-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920630,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314083,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:34"
+          "code": "VALUE_ERROR",
+          "location": "amazon.py:1075"
         },
         {
-          "code": "ASSERTION",
-          "location": "test.py:34"
+          "code": "VALUE_ERROR",
+          "location": "amazon.py:1075"
         }
       ],
       "test_search_scraping": [
@@ -150,10 +144,10 @@
     }
   },
   "app-store-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920565,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314011,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -172,32 +166,36 @@
     }
   },
   "autoscout24-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920605,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314042,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "failed",
     "tests": {
       "test_listings_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "TIMEOUT",
+          "location": "autoscout24.py:98"
+        },
+        {
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "autoscout24.py:98"
         }
       ],
       "test_car_details_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "autoscout24.py:171"
         }
       ]
     }
   },
   "bestbuy-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172731,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314110,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -232,10 +230,10 @@
     }
   },
   "bing-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51571553010,
-    "job_id": 159391577688,
-    "sha": "0a849a242e213a6e5aa2955fb55a4f08cf18c5f9",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314031,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -246,11 +244,11 @@
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:111"
+          "location": "bing.py:100"
         },
         {
           "code": "BROWSER_ERROR",
-          "location": "bing.py:100"
+          "location": "bing.py:111"
         }
       ],
       "test_keyword_scraping": [
@@ -262,42 +260,47 @@
     }
   },
   "bookingcom-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920543,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314043,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "partial",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:27"
+          "code": "ACTION_FAILED",
+          "location": "bookingcom.py:81"
         },
         {
-          "code": "VALUE_ERROR",
-          "location": "bookingcom.py:112"
+          "code": "ACTION_FAILED",
+          "location": "bookingcom.py:81"
         }
       ],
       "test_hotel_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "bookingcom.py:574"
+          "location": "bookingcom.py:574",
+          "reason": "HTTP_403"
         }
       ],
       "test_hotel_reviews_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "bookingcom.py:713"
+          "code": "TIMEOUT",
+          "location": "bookingcom.py:698"
+        },
+        {
+          "code": "PASS",
+          "location": null
         }
       ]
     }
   },
   "capterra-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920599,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314037,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -310,16 +313,17 @@
       "test_review_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "capterra.py:295"
+          "location": "capterra.py:295",
+          "reason": "VERIFICATION_PAGE"
         }
       ]
     }
   },
   "chatgpt-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920607,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314028,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -332,12 +336,12 @@
     }
   },
   "crunchbase-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470126,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906313989,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "partial",
+    "status": "failed",
     "tests": {
       "test_company_scraping": [
         {
@@ -348,45 +352,48 @@
       ],
       "test_person_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "TARGET_BLOCKED",
+          "location": "crunchbase.py:72",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "digikey-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920611,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314234,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "TARGET_BLOCKED",
+          "code": "ERR_PROXY_AUTH_REQUESTED",
           "location": "digikey.py:276"
         }
       ],
       "test_category_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "digikey.py:292"
+          "location": "digikey.py:292",
+          "reason": "VERIFICATION_PAGE"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "digikey.py:378"
+          "location": "digikey.py:378",
+          "reason": "VERIFICATION_PAGE"
         }
       ]
     }
   },
   "domaincom-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470063,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314177,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -401,16 +408,16 @@
         {
           "code": "TARGET_BLOCKED",
           "location": "domaincom.py:163",
-          "reason": "VERIFICATION_PAGE"
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "ebay-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920719,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314156,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -422,112 +429,107 @@
       ],
       "test_product_variants_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "TARGET_BLOCKED",
+          "location": "ebay.py:119",
+          "reason": "HTTP_403"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "ebay.py:119"
+          "location": "ebay.py:119",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "emirates-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920627,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314113,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "failed",
     "tests": {
       "test_scrape_flights": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "VALUE_ERROR",
+          "location": "emirates.py:246"
+        },
+        {
+          "code": "VALUE_ERROR",
+          "location": "emirates.py:409"
         }
       ]
     }
   },
   "etsy-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920537,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314222,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "etsy.py:88"
+          "location": "etsy.py:88",
+          "reason": "HTTP_403"
         }
       ],
       "test_shop_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "etsy.py:88"
+          "location": "etsy.py:88",
+          "reason": "HTTP_403"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "etsy.py:88"
+          "location": "etsy.py:88",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "expedia-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920659,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314236,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_scrape_hotel_search": [
         {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:257"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:257"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:257"
+          "code": "TARGET_RATE_LIMIT",
+          "location": "expedia.py:257",
+          "reason": "HTTP_429"
         }
       ],
       "test_scrape_flight_search": [
         {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:304"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:304"
-        },
-        {
-          "code": "RATE_LIMIT",
-          "location": "expedia.py:304"
+          "code": "TARGET_RATE_LIMIT",
+          "location": "expedia.py:304",
+          "reason": "HTTP_429"
         }
       ]
     }
   },
   "facebook-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200920597,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314103,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_page_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "facebook.py:303"
         }
       ],
       "test_marketplace_scraping": [
@@ -538,8 +540,16 @@
       ],
       "test_events_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_TUNNEL_CONNECTION_FAILED",
+          "location": "facebook.py:261"
+        },
+        {
+          "code": "ERR_TUNNEL_CONNECTION_FAILED",
+          "location": "facebook.py:261"
+        },
+        {
+          "code": "ASSERTION",
+          "location": "test.py:162"
         }
       ],
       "test_group_posts_scraping": [
@@ -551,10 +561,10 @@
     }
   },
   "fashionphile-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208420,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314134,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -573,10 +583,10 @@
     }
   },
   "g2-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470080,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906314158,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -603,52 +613,49 @@
     }
   },
   "glassdoor-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200922430,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316604,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "partial",
     "tests": {
       "test_find_companies": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "glassdoor.py:311"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_job_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "glassdoor.py:66"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_salary_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "glassdoor.py:277"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_review_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "glassdoor.py:146"
+          "location": "glassdoor.py:146",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "goat-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200922810,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316532,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
       "test_product_scraping": [
-        {
-          "code": "API_ERROR",
-          "location": "goat.py:41"
-        },
         {
           "code": "PASS",
           "location": null
@@ -663,10 +670,10 @@
     }
   },
   "goibibo-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200922853,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316507,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -685,10 +692,10 @@
     }
   },
   "goodreads-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208490,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316597,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -719,17 +726,21 @@
     }
   },
   "google-flights-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200922927,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316813,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_scrape_flights": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ASSERTION",
+          "location": "test.py:83"
+        },
+        {
+          "code": "ASSERTION",
+          "location": "test.py:83"
         }
       ],
       "test_scrape_price_insights": [
@@ -741,26 +752,27 @@
     }
   },
   "google-jobs-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200922777,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316835,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "google_jobs.py:176"
+          "location": "google_jobs.py:176",
+          "reason": "HUMAN_CHECK"
         }
       ]
     }
   },
   "google-play-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200923112,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316830,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -785,22 +797,21 @@
     }
   },
   "google-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51580059728,
-    "job_id": 159420023255,
-    "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316872,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_serp_scraping": [
         {
-          "code": "SELECTOR_NOT_FOUND",
+          "code": "ERR_TUNNEL_CONNECTION_FAILED",
           "location": "google.py:371"
         },
         {
-          "code": "TARGET_BLOCKED",
-          "location": "google.py:185",
-          "reason": "HUMAN_CHECK"
+          "code": "SELECTOR_NOT_FOUND",
+          "location": "google.py:371"
         }
       ],
       "test_keyword_scraping": [
@@ -835,10 +846,10 @@
     }
   },
   "homegate-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470026,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316771,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -846,7 +857,7 @@
         {
           "code": "TARGET_BLOCKED",
           "location": "homegate.py:81",
-          "reason": "VERIFICATION_PAGE"
+          "reason": "HTTP_403"
         }
       ],
       "test_search_scraping": [
@@ -859,40 +870,40 @@
     }
   },
   "idealista-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200923221,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906316816,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "passed",
     "tests": {
       "test_idealista_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "test.py:95"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_provinces_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "idealista.py:114"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_search_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "idealista.py:188"
+          "code": "PASS",
+          "location": null
         }
       ]
     }
   },
   "idealo-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172768,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318266,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_product_scraping": [
         {
@@ -908,23 +919,27 @@
       ],
       "test_manufacturer_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "idealo.py:55"
         }
       ],
       "test_price_history_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "API_ERROR",
+          "location": "idealo.py:55"
+        },
+        {
+          "code": "API_ERROR",
+          "location": "idealo.py:55"
         }
       ]
     }
   },
   "imdb-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374208599,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318373,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -961,10 +976,10 @@
     }
   },
   "immobilienscout24-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410469986,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318390,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -985,10 +1000,10 @@
     }
   },
   "immoscout24-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470140,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318478,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1009,10 +1024,10 @@
     }
   },
   "immowelt-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470324,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318503,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -1032,10 +1047,10 @@
     }
   },
   "imovelweb-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172860,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318847,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1054,10 +1069,10 @@
     }
   },
   "indeed-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470181,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906319137,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1078,10 +1093,10 @@
     }
   },
   "instagram-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200924889,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318895,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -1100,29 +1115,30 @@
       "test_user_post_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "instagram.py:276"
+          "location": "instagram.py:276",
+          "reason": "HTTP_401"
         }
       ],
       "test_post_comments_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "instagram.py:325"
         }
       ]
     }
   },
   "kayak-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200925068,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318947,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
       "test_scrape_roundtrip": [
         {
-          "code": "ASSERTION",
-          "location": "test.py:42"
+          "code": "ERR_TUNNEL_CONNECTION_FAILED",
+          "location": "kayak.py:151"
         },
         {
           "code": "PASS",
@@ -1132,10 +1148,10 @@
     }
   },
   "leboncoin-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470234,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906318945,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1154,18 +1170,14 @@
     }
   },
   "linkedin-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200926328,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906319818,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
       "test_profile_scraping": [
-        {
-          "code": "BROWSER_ERROR",
-          "location": "linkedin.py:93"
-        },
         {
           "code": "PASS",
           "location": null
@@ -1198,10 +1210,10 @@
     }
   },
   "loopnet-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470008,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320047,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1222,10 +1234,10 @@
     }
   },
   "lowes-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470037,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320210,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1240,23 +1252,23 @@
         {
           "code": "TARGET_BLOCKED",
           "location": "lowes.py:190",
-          "reason": "HTTP_403"
+          "reason": "VERIFICATION_PAGE"
         }
       ],
       "test_store_locations_scraping": [
         {
-          "code": "TARGET_RATE_LIMIT",
+          "code": "TARGET_BLOCKED",
           "location": "lowes.py:257",
-          "reason": "HTTP_429"
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "maersk-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200926709,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320237,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1275,34 +1287,33 @@
     }
   },
   "marriott-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470142,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320300,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "partial",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "marriott.py:274",
-          "reason": "HTTP_403"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_hotel_scraping": [
         {
           "code": "TARGET_BLOCKED",
           "location": "marriott.py:157",
-          "reason": "HTTP_403"
+          "reason": "VERIFICATION_PAGE"
         }
       ]
     }
   },
   "mouser-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470245,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320606,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1317,18 +1328,18 @@
         {
           "code": "TARGET_BLOCKED",
           "location": "mouser.py:241",
-          "reason": "HTTP_403"
+          "reason": "VERIFICATION_PAGE"
         }
       ]
     }
   },
   "naver-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200927015,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320763,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_web_search_scraping": [
         {
@@ -1350,17 +1361,17 @@
       ],
       "test_news_article_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "naver.py:653"
         }
       ]
     }
   },
   "nordstorm-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200927127,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320728,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1387,10 +1398,10 @@
     }
   },
   "perplexity-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200927174,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320757,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1407,10 +1418,10 @@
     }
   },
   "pinterest-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200927318,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906320956,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -1440,8 +1451,8 @@
       ],
       "test_download_images": [
         {
-          "code": "ERR_TUNNEL_CONNECTION_FAILED",
-          "location": "pinterest.py:402"
+          "code": "ASSERTION",
+          "location": "test.py:125"
         },
         {
           "code": "ASSERTION",
@@ -1451,10 +1462,10 @@
     }
   },
   "realestatecom-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470103,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906321634,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1475,12 +1486,12 @@
     }
   },
   "realtorcom-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470089,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906321914,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "partial",
     "tests": {
       "test_property_scraping": [
         {
@@ -1498,17 +1509,17 @@
       ],
       "test_feed_scraping": [
         {
-          "code": "ERR_PROXY_AUTH_REQUESTED",
-          "location": "realtorcom.py:279"
+          "code": "PASS",
+          "location": null
         }
       ]
     }
   },
   "reddit-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51580059728,
-    "job_id": 159420023236,
-    "sha": "b0d59645cb021dc7a5720b3ff890de000cf0cc56",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322058,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1543,17 +1554,18 @@
     }
   },
   "redfin-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374212147,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322202,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_properties_for_sale_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "TARGET_BLOCKED",
+          "location": "redfin.py:253",
+          "reason": "HTTP_403"
         }
       ],
       "test_properties_for_rent_scraping": [
@@ -1571,10 +1583,10 @@
     }
   },
   "rightmove-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200928716,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322253,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1593,10 +1605,10 @@
     }
   },
   "rs-online-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470189,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322486,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1608,10 +1620,6 @@
         }
       ],
       "test_category_scraping": [
-        {
-          "code": "ERR_TUNNEL_CONNECTION_FAILED",
-          "location": "rs_online.py:229"
-        },
         {
           "code": "TARGET_BLOCKED",
           "location": "rs_online.py:229",
@@ -1628,10 +1636,10 @@
     }
   },
   "seloger-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470224,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322503,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1652,10 +1660,10 @@
     }
   },
   "shopify-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200929011,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322457,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1692,10 +1700,10 @@
     }
   },
   "similarweb-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374212156,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322523,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1726,10 +1734,10 @@
     }
   },
   "skyscanner-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200929041,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906322703,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1750,39 +1758,41 @@
     }
   },
   "stockx-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374212036,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906323301,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "partial",
+    "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "stockx.py:71"
+          "location": "stockx.py:71",
+          "reason": "VERIFICATION_PAGE"
         }
       ],
       "test_search_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "stockx.py:123"
         }
       ]
     }
   },
   "target-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51569911638,
-    "job_id": 159386172855,
-    "sha": "0b24a010a3379a92a524a469cf45fd913ba37377",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324052,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_product_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "target.py:59"
+          "location": "target.py:59",
+          "reason": "HTTP_435"
         }
       ],
       "test_search_scraping": [
@@ -1794,7 +1804,8 @@
       "test_availability_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "target.py:59"
+          "location": "target.py:59",
+          "reason": "HTTP_435"
         }
       ],
       "test_store_locations_sitemap": [
@@ -1806,16 +1817,17 @@
       "test_store_locations": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "target.py:59"
+          "location": "target.py:59",
+          "reason": "HTTP_435"
         }
       ]
     }
   },
   "threads-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200930622,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324179,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1834,10 +1846,10 @@
     }
   },
   "ticketmaster-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200930773,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324392,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -1849,10 +1861,6 @@
       ],
       "test_discovery_scraping": [
         {
-          "code": "ERR_TUNNEL_CONNECTION_FAILED",
-          "location": "ticketmaster.py:286"
-        },
-        {
           "code": "PASS",
           "location": null
         }
@@ -1860,18 +1868,14 @@
     }
   },
   "tiktok-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200930942,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324369,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
       "test_comment_scraping": [
-        {
-          "code": "ACTION_FAILED",
-          "location": "tiktok.py:115"
-        },
         {
           "code": "PASS",
           "location": null
@@ -1879,16 +1883,8 @@
       ],
       "test_post_scraping": [
         {
-          "code": "BROWSER_ERROR",
-          "location": "tiktok.py:63"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "tiktok.py:63"
-        },
-        {
-          "code": "BROWSER_ERROR",
-          "location": "tiktok.py:63"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_profile_scraping": [
@@ -1899,16 +1895,8 @@
       ],
       "test_search_scraping": [
         {
-          "code": "TIMEOUT",
-          "location": "tiktok.py:205"
-        },
-        {
-          "code": "TIMEOUT",
-          "location": "tiktok.py:205"
-        },
-        {
-          "code": "TIMEOUT",
-          "location": "tiktok.py:205"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_channel_scraping": [
@@ -1924,10 +1912,10 @@
     }
   },
   "tripadvisor-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470170,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324411,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1958,10 +1946,10 @@
     }
   },
   "trustpilot-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470445,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324610,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -1989,10 +1977,10 @@
     }
   },
   "twitter-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51566337928,
-    "job_id": 159374214150,
-    "sha": "11c220f1540cbe1ee131aa22bd88bab79d0d7e44",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324554,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -2011,17 +1999,21 @@
     }
   },
   "vestiairecollective-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200931558,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324547,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "partial",
+    "status": "failed",
     "tests": {
       "test_product_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "vestiairecollective.py:88"
+          "code": "EXCEPTION",
+          "location": "vestiairecollective.py:129"
+        },
+        {
+          "code": "VALUE_ERROR",
+          "location": "vestiairecollective.py:44"
         }
       ],
       "test_search_scraping": [
@@ -2030,17 +2022,17 @@
           "location": "vestiairecollective.py:44"
         },
         {
-          "code": "PASS",
-          "location": null
+          "code": "VALUE_ERROR",
+          "location": "vestiairecollective.py:44"
         }
       ]
     }
   },
   "walmart-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200931511,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906324799,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -2059,10 +2051,10 @@
     }
   },
   "wellfound-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200931799,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906325134,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "passed",
     "tests": {
@@ -2081,60 +2073,65 @@
     }
   },
   "yellowpages-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200932182,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906325978,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_page_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "yellowpages.py:136"
+          "location": "yellowpages.py:136",
+          "reason": "VERIFICATION_PAGE"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "yellowpages.py:100"
+          "location": "yellowpages.py:123",
+          "reason": "VERIFICATION_PAGE"
         }
       ]
     }
   },
   "yelp-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200932587,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326077,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
       "test_review_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "yelp.py:84"
+          "location": "yelp.py:84",
+          "reason": "HTTP_403"
         }
       ],
       "test_page_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "yelp.py:84"
+          "location": "yelp.py:84",
+          "reason": "HTTP_403"
         }
       ],
       "test_search_scraping": [
         {
           "code": "TARGET_BLOCKED",
-          "location": "yelp.py:84"
+          "location": "yelp.py:84",
+          "reason": "HTTP_403"
         }
       ]
     }
   },
   "youtube-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410470556,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326261,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "partial",
     "tests": {
@@ -2147,9 +2144,8 @@
       ],
       "test_comment_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "youtube.py:165",
-          "reason": "HUMAN_CHECK"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_channel_scraping": [
@@ -2176,11 +2172,16 @@
       ],
       "test_shorts_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "TARGET_BLOCKED",
+          "location": "youtube.py:165",
+          "reason": "HUMAN_CHECK"
         }
       ],
       "test_transcript_scraping": [
+        {
+          "code": "ASSERTION",
+          "location": "test.py:306"
+        },
         {
           "code": "TARGET_BLOCKED",
           "location": "youtube.py:165",
@@ -2190,17 +2191,17 @@
     }
   },
   "zillow-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51513558799,
-    "job_id": 159200932806,
-    "sha": "2721a4fd0e8f0675375a36e3737fc3bdcc1ebaab",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326425,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "passed",
+    "status": "partial",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "PASS",
-          "location": null
+          "code": "ERR_PROXY_AUTH_REQUESTED",
+          "location": "zillow.py:55"
         }
       ],
       "test_property_scraping": [
@@ -2212,10 +2213,10 @@
     }
   },
   "zoominfo-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410472562,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326409,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
@@ -2243,34 +2244,32 @@
     }
   },
   "zoopla-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410472841,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326499,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
-    "status": "failed",
+    "status": "passed",
     "tests": {
       "test_search_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "zoopla.py:218",
-          "reason": "VERIFICATION_PAGE"
+          "code": "PASS",
+          "location": null
         }
       ],
       "test_properties_scraping": [
         {
-          "code": "TARGET_BLOCKED",
-          "location": "zoopla.py:154",
-          "reason": "VERIFICATION_PAGE"
+          "code": "PASS",
+          "location": null
         }
       ]
     }
   },
   "zoro-scraper": {
-    "date": "2026-12-24",
-    "run_id": 51577182900,
-    "job_id": 159410472944,
-    "sha": "83ba15d611eb04e3fcf85440da0faa5b2f59eceb",
+    "date": "2026-12-25",
+    "run_id": 51726739942,
+    "job_id": 159906326565,
+    "sha": "4dac1a88e11a867b3754125b001a87cf9e9fd3a5",
     "cdp": "ready",
     "status": "failed",
     "tests": {
